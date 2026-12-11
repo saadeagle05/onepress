@@ -1,0 +1,97 @@
+{
+  "infoLastUpdated": "Last updated {date}",
+  "@infoLastUpdated": {
+    "description": "Above a policy; date is already formatted for the language, e.g. 26 November 2026.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "infoBack": "Back",
+  "infoAboutEyebrow": "About",
+  "infoAboutTitle": "Shopping in one press",
+  "infoAboutIntro": "OnePress puts Amazon.com.tr, Trendyol and Shein in one search, so you can compare prices in Turkish lira and build a whole outfit without opening three apps.",
+  "infoAboutWhatHeading": "What we do",
+  "infoAboutWhatBody": "Search once and see matching products from all three stores side by side. Dress the model in the Outfit Builder to see how pieces go together, then buy each one from the store that sells it.",
+  "infoAboutNotHeading": "What we don’t do",
+  "infoAboutNotBody": "OnePress is not a shop. We don’t take payments, hold stock or ship orders. When you buy, you check out on the store’s own site, and that store handles payment, delivery and returns.",
+  "infoAboutPaidHeading": "How we’re paid",
+  "infoAboutPaidBody": "Some links to stores are affiliate links. If you buy after following one, the store may pay us a small commission. It never changes the price you pay, and it never decides which store we show first.",
+  "infoAboutTurkeyHeading": "Based in Turkey",
+  "infoAboutTurkeyBody": "OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).",
+  "infoContactEyebrow": "Contact",
+  "infoContactTitle": "Get in touch",
+  "infoContactIntro": "Questions, feedback or a partnership idea? Email us and a person will reply within two working days.",
+  "@infoContactIntro": {
+    "description": "Contact page intro. 'Within two working days' is how quickly we aim to answer emails."
+  },
+  "infoContactOrderHeading": "About an order",
+  "infoContactOrderBody": "Orders are placed with the store, not with OnePress, so the store can help fastest with payment, delivery, sizes and returns. Look for the help or contact link on the store’s site.",
+  "infoContactDataHeading": "Your data",
+  "infoContactDataBody": "To ask what we hold about you or to have it deleted, email us from the address on your OnePress account.",
+  "infoContactEmailUs": "Email us",
+  "infoContactCopyAddress": "Copy address",
+  "infoContactCopied": "Email address copied",
+  "infoPrivacyEyebrow": "Privacy Policy",
+  "infoPrivacyTitle": "Your privacy",
+  "infoPrivacyIntro": "This policy explains what OnePress keeps about you, where it is kept and what happens when you follow a link to a store.",
+  "infoPrivacyKeepHeading": "What we keep",
+  "infoPrivacyKeepBody": "To remember your choices between visits, OnePress stores:",
+  "infoPrivacyKeepAccount": "Your name and email, if you create an account.",
+  "infoPrivacyKeepItems": "Items you save, looks you build and your recent searches.",
+  "infoPrivacyKeepSettings": "Settings such as dark mode, sizes, preferred stores and price-drop alerts.",
+  "infoPrivacyWhereHeading": "Where it is kept",
+  "infoPrivacyWhereBody": "This information is saved in your browser or on your device. Clearing your browser or app data removes all of it; logging out removes your sign-in. We do not sell it, and we do not share it with advertisers.",
+  "infoPrivacyLinksHeading": "Links to stores",
+  "infoPrivacyLinksBody": "When you open a product on Amazon.com.tr, Trendyol or Shein, you leave OnePress. The store may set its own cookies, including an affiliate cookie that tells it OnePress sent you. What happens next is covered by that store’s privacy policy.",
+  "infoPrivacyChoicesHeading": "Your choices",
+  "infoPrivacyChoicesBody": "You can use OnePress as a guest without an account. You can ask us what we hold about you, or ask us to delete it, by emailing {email}.",
+  "@infoPrivacyChoicesBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoPrivacyChangesHeading": "Changes",
+  "infoPrivacyChangesBody": "If this policy changes, we will update the date at the top of this page.",
+  "infoTermsEyebrow": "Terms of Use",
+  "infoTermsTitle": "Terms of use",
+  "infoTermsIntro": "By using OnePress you agree to these terms. Please read them together with our Privacy Policy.",
+  "infoTermsServiceHeading": "Our service",
+  "infoTermsServiceBody": "OnePress helps you find and compare products sold by Amazon.com.tr, Trendyol and Shein. We are not the seller of any product and are not a party to your purchase.",
+  "infoTermsPricesHeading": "Prices and stock",
+  "infoTermsPricesBody": "We show prices and availability as we last saw them. Stores change them often, so the price and stock on the store’s site at checkout are the ones that apply.",
+  "infoTermsBuyingHeading": "Buying from a store",
+  "infoTermsBuyingBody": "Payment, delivery, returns, refunds and warranties are handled by the store you buy from, under that store’s own terms.",
+  "infoTermsAccountHeading": "Your account",
+  "infoTermsAccountBody": "Keep your login details private. You are responsible for activity on your account. You can stop using OnePress at any time.",
+  "infoTermsFairUseHeading": "Fair use",
+  "infoTermsFairUseBody": "Don’t misuse OnePress, for example by copying the catalogue in bulk, interfering with the site or using it for anything unlawful.",
+  "infoTermsLiabilityHeading": "Liability",
+  "infoTermsLiabilityBody": "OnePress is provided as it is. We work to keep it accurate and available but cannot promise it will always be. We are not responsible for products, orders or services provided by stores.",
+  "infoTermsContactHeading": "Contact",
+  "infoTermsContactBody": "Questions about these terms: {email}.",
+  "@infoTermsContactBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoAffiliateEyebrow": "Affiliate disclosure",
+  "infoAffiliateTitle": "How OnePress is paid",
+  "infoAffiliateIntro": "OnePress is free to use. We are paid through affiliate links, and we want you to know exactly how that works.",
+  "infoAffiliateLinksHeading": "Affiliate links",
+  "infoAffiliateLinksBody": "Many “Buy on …” buttons and store links on OnePress are affiliate links. If you follow one and buy something, the store may pay us a commission. You pay the same price either way.",
+  "infoAffiliateAmazonHeading": "Amazon Associates",
+  "infoAffiliateAmazonBody": "As an Amazon Associate, we earn from qualifying purchases.",
+  "@infoAffiliateAmazonBody": {
+    "description": "The sentence Amazon Associates requires members to display. English must match OPSite.amazonDisclosure exactly."
+  },
+  "infoAffiliateOtherHeading": "Other stores",
+  "infoAffiliateOtherBody": "OnePress may also take part in affiliate programmes run by Trendyol and Shein, or by networks that work with them.",
+  "infoAffiliateFairHeading": "Our results stay fair",
+  "infoAffiliateFairBody": "Commissions never change which products we show or the order of prices. The cheapest offer is marked as the best price, whichever store it comes from."
+}

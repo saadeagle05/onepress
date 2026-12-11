@@ -1,0 +1,111 @@
+{
+ "gender": "woman",
+ "model": "woman.glb",
+ "height": 1.695,
+ "hair": [
+  "long",
+  "ponytail",
+  "bob",
+  "braid"
+ ],
+ "skinTones": {
+  "light": "textures/woman_light.webp",
+  "light_medium": "textures/woman_light_medium.webp",
+  "medium": "textures/woman_medium.webp",
+  "medium_deep": "textures/woman_medium_deep.webp",
+  "deep": "textures/woman_deep.webp"
+ },
+ "animations": {
+  "idle": 4.0,
+  "weight_shift": 5.0,
+  "hand_on_hip": 5.5,
+  "turn": 4.0,
+  "look_down": 4.5
+ },
+ "garments": {
+  "base_top": {
+   "node": "G_base_top",
+   "slot": "base_top",
+   "color": "#8f9196"
+  },
+  "base_bottom": {
+   "node": "G_base_bottom",
+   "slot": "base_bottom",
+   "color": "#7d8086"
+  },
+  "tshirt": {
+   "node": "G_tshirt",
+   "slot": "top",
+   "color": "#f2f0eb"
+  },
+  "shirt": {
+   "node": "G_shirt",
+   "slot": "top",
+   "color": "#dfe8f3"
+  },
+  "hoodie": {
+   "node": "G_hoodie",
+   "slot": "top",
+   "color": "#3b3f46"
+  },
+  "blazer": {
+   "node": "G_blazer",
+   "slot": "outer",
+   "color": "#1f2a3c"
+  },
+  "jacket": {
+   "node": "G_jacket",
+   "slot": "outer",
+   "color": "#5a4a3a"
+  },
+  "dress": {
+   "node": "G_dress",
+   "slot": "full",
+   "color": "#8c2f39"
+  },
+  "jeans_straight": {
+   "node": "G_jeans_straight",
+   "slot": "bottom",
+   "color": "#3a5a85"
+  },
+  "jeans_skinny": {
+   "node": "G_jeans_skinny",
+   "slot": "bottom",
+   "color": "#2c3e5c"
+  },
+  "trousers": {
+   "node": "G_trousers",
+   "slot": "bottom",
+   "color": "#2d2d30"
+  },
+  "skirt": {
+   "node": "G_skirt",
+   "slot": "bottom",
+   "color": "#c9a27e"
+  },
+  "shorts": {
+   "node": "G_shorts",
+   "slot": "bottom",
+   "color": "#b8a88a"
+  },
+  "sneakers": {
+   "node": "G_sneakers",
+   "slot": "shoes",
+   "color": "#f4f4f2"
+  },
+  "heels": {
+   "node": "G_heels",
+   "slot": "shoes",
+   "color": "#1c1c1c"
+  },
+  "boots": {
+   "node": "G_boots",
+   "slot": "shoes",
+   "color": "#3b2a20"
+  }
+ },
+ "heels": {
+  "lift": 0.0408,
+  "footAngle": 25.0
+ }
+}

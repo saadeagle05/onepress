@@ -1,0 +1,256 @@
+{
+  "accountEyebrow": "Account",
+  "accountTitleDesktop": "Account and settings",
+  "accountTitle": "Account",
+  "accountGuestName": "Guest",
+  "accountShopperName": "Shopper",
+  "accountBrowsingAsGuest": "Browsing as a guest",
+  "accountYourStyle": "Your style",
+  "accountLogInOrCreate": "Log in or create account",
+  "accountEditProfile": "Edit profile",
+  "accountGroupAccount": "Account",
+  "accountPersonalDetails": "Personal details",
+  "accountLogInToAddDetails": "Log in to add your details",
+  "accountPreferences": "Preferences",
+  "accountSizesSummary": "Size {clothing} · Shoes EU {shoe}",
+  "@accountSizesSummary": {
+    "description": "Preferences row subtitle.",
+    "placeholders": {
+      "clothing": {
+        "type": "String",
+        "example": "M"
+      },
+      "shoe": {
+        "type": "String",
+        "example": "41"
+      }
+    }
+  },
+  "accountPreferredStores": "Preferred stores",
+  "accountGroupNotifications": "Notifications",
+  "accountPriceDropAlerts": "Price-drop alerts",
+  "accountPriceDropAlertsSubtitle": "Tell me when saved items get cheaper",
+  "accountAlertsNeedEmail": "We need somewhere to send your alerts. Log in, or leave your email and we’ll tell you when a saved item gets cheaper.",
+  "accountAlertsTurnOn": "Turn on alerts",
+  "accountAlertsLogIn": "Log in instead",
+  "accountPriceDropAlertsOn": "Price-drop alerts on",
+  "accountPriceDropAlertsOff": "Price-drop alerts off",
+  "accountGroupAppearance": "Appearance",
+  "accountDarkMode": "Dark mode",
+  "accountDarkModeSubtitle": "Easier on the eyes at night",
+  "accountLanguage": "Language",
+  "accountGroupSupport": "Support",
+  "accountHelp": "Help",
+  "accountHelpSubtitle": "Payments, delivery and returns",
+  "accountContactUs": "Contact us",
+  "accountContactUsSubtitle": "We reply within two working days",
+  "accountAboutOnePress": "About OnePress",
+  "accountAboutSubtitle": "How it works and how we’re paid",
+  "accountGroupLegal": "Legal",
+  "accountPrivacyPolicy": "Privacy Policy",
+  "accountTermsOfUse": "Terms of Use",
+  "accountAffiliateDisclosure": "Affiliate disclosure",
+  "accountLogIn": "Log in",
+  "accountLogOut": "Log out",
+  "accountDetailsUpdated": "Details updated",
+  "accountName": "Name",
+  "accountEmail": "Email",
+  "accountSaveChanges": "Save changes",
+  "accountSizesIntro": "We’ll pre-select these sizes on product pages.",
+  "accountClothingSize": "Clothing size",
+  "accountShoeSize": "Shoe size (EU)",
+  "accountStoresIntro": "Search and compare prices from these stores. Keep at least one on.",
+  "accountKeepOneStore": "Keep at least one store on.",
+  "accountFaqPayQuestion": "Where do I pay?",
+  "accountFaqPayAnswer": "On the store’s own site. OnePress finds the item and the best price, then the “Buy on …” button opens Amazon.com.tr, Trendyol or Shein to check out.",
+  "accountFaqMoneyQuestion": "How does OnePress make money?",
+  "accountFaqMoneyAnswer": "Stores may pay us a small commission when you buy through our links. It never changes the price you pay.",
+  "accountFaqAlertsQuestion": "How do price-drop alerts work?",
+  "accountFaqAlertsAnswer": "Save an item with the heart. If its price drops at any of the three stores, we’ll let you know.",
+  "accountFaqReturnsQuestion": "Returns and delivery",
+  "accountFaqReturnsAnswer": "Each store handles its own delivery and returns. Check the store’s policy before you buy.",
+  "loginErrorNameEmpty": "Enter your name.",
+  "loginErrorEmailEmpty": "Enter your email address.",
+  "loginErrorEmailInvalid": "That email doesn’t look right. Check it and try again.",
+  "loginErrorPasswordEmpty": "Enter your password.",
+  "loginErrorPasswordShort": "Use at least 8 characters.",
+  "authErrorWrongCredentials": "That email and password don’t match. Check them and try again.",
+  "authErrorEmailInUse": "There’s already an account with this email. Log in instead.",
+  "authErrorWeakPassword": "That password is too easy to guess. Try a longer one.",
+  "authErrorTooManyRequests": "Too many tries. Wait a moment, then try again.",
+  "authErrorNetwork": "No connection. Check your internet and try again.",
+  "authErrorDisabled": "This account has been turned off. Contact support for help.",
+  "authErrorUnknown": "Something went wrong. Please try again.",
+  "loginContinueWithGoogle": "Continue with Google",
+  "authErrorGoogleUnavailable": "Google sign-in isn’t available right now. Use your email instead.",
+  "loginWelcome": "Welcome, {name}.",
+  "@loginWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginHeroTitleSplit": "Your whole look,\none press away.",
+  "loginHeroBodySplit": "Search Amazon.com.tr, Trendyol and Shein in one place, dress the model and buy the whole look.",
+  "loginHeroTitle": "Your whole look, one press away.",
+  "loginHeroBody": "Amazon.com.tr, Trendyol and Shein in one place.",
+  "loginSwitchToLightMode": "Switch to light mode",
+  "loginSwitchToDarkMode": "Switch to dark mode",
+  "loginSkip": "Skip",
+  "loginSkipForNow": "Skip for now",
+  "loginWelcomeNew": "Welcome to OnePress, {name}.",
+  "@loginWelcomeNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginWelcomeBack": "Welcome back, {name}.",
+  "@loginWelcomeBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginResetTitle": "Reset your password",
+  "loginResetSent": "Reset link sent to {email}.",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginEyebrowNew": "New to OnePress",
+  "loginEyebrowWelcomeBack": "Welcome back",
+  "loginTitleSignUp": "Create your account.",
+  "loginTitleLogIn": "Log in to OnePress.",
+  "loginIntroSignUp": "Save looks, get price-drop alerts and pick up where you left off on any device.",
+  "loginIntroLogIn": "Your saved looks and price alerts are waiting.",
+  "loginName": "Name",
+  "loginNameHint": "What should we call you?",
+  "loginEmail": "Email",
+  "loginEmailHint": "you@example.com",
+  "loginPassword": "Password",
+  "loginPasswordHintNew": "At least 8 characters",
+  "loginPasswordHint": "Your password",
+  "loginTabLogIn": "Log in",
+  "loginTabSignUp": "Create account",
+  "loginForgotPassword": "Forgot password?",
+  "loginSubmitSignUp": "Create account",
+  "loginSubmitLogIn": "Log in",
+  "loginContinueAsGuest": "Continue as guest",
+  "loginLegalPrefix": "By continuing you agree to the OnePress ",
+  "@loginLegalPrefix": {
+    "description": "Sentence around two links: prefix + Terms + and + Privacy + suffix. Keep spaces."
+  },
+  "loginLegalTerms": "Terms of Use",
+  "loginLegalAnd": " and ",
+  "loginLegalPrivacy": "Privacy Policy",
+  "loginLegalSuffix": ". ",
+  "@loginLegalSuffix": {
+    "description": "Ends the legal sentence; keep the trailing space."
+  },
+  "loginLegalStoreSite": "Every purchase happens on the store’s own site.",
+  "loginAdminLink": "Admin sign-in",
+  "loginResetIntro": "Enter the email you signed up with and we’ll send you a link to set a new password.",
+  "loginSendResetLink": "Send reset link",
+  "loginModelIllustration": "Illustration of a model wearing a complete look",
+  "savedLoadErrorTitle": "Couldn’t load your saved items",
+  "savedLoadErrorMessage": "Check your connection and try again.",
+  "savedTryAgain": "Try again",
+  "savedEyebrow": "Your list",
+  "savedTitle": "Saved",
+  "savedItemsTab": "Items ({count})",
+  "@savedItemsTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedLooksTab": "Looks ({count})",
+  "@savedLooksTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedItemsEmptyTitle": "Nothing saved yet",
+  "savedItemsEmptyMessage": "Tap the heart on anything you like. We’ll keep it here and tell you when the price drops.",
+  "savedStartBrowsing": "Start browsing",
+  "savedPriceDropBanner": "{count, plural, =1{{count} item dropped in price. You’d save {savings} buying now.} other{{count} items dropped in price. You’d save {savings} buying now.}}",
+  "@savedPriceDropBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "savings": {
+        "type": "String",
+        "description": "Formatted price"
+      }
+    }
+  },
+  "savedItemsSummary": "{count, plural, =1{{count} item · cheapest total {total}} other{{count} items · cheapest total {total}}}",
+  "@savedItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String",
+        "description": "Formatted price"
+      }
+    }
+  },
+  "savedCompare": "Compare",
+  "savedRemoveItem": "Remove {title} from Saved",
+  "@savedRemoveItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "savedRemovedToast": "Removed from Saved.",
+  "savedUndo": "Undo",
+  "savedLooksEmptyTitle": "No saved looks yet",
+  "savedLooksEmptyMessage": "Dress the model in the Outfit Builder and tap Save look. Your looks will wait for you here.",
+  "savedOpenOutfitBuilder": "Open Outfit Builder",
+  "savedDeleteLook": "Delete {name}",
+  "@savedDeleteLook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLookDeleted": "{name} deleted.",
+  "@savedLookDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLookFromStores": "from {stores}",
+  "@savedLookFromStores": {
+    "placeholders": {
+      "stores": {
+        "type": "String",
+        "description": "Store names, comma separated"
+      }
+    }
+  },
+  "savedOpenLook": "Open look",
+  "splashSemanticLabel": "OnePress. Shopping in one press.",
+  "splashTagline": "Shopping in one press.",
+  "notFoundTitle": "We couldn’t find that page",
+  "notFoundMessage": "The link may be old or mistyped. Search for what you wanted, or start again from the home page.",
+  "notFoundGoHome": "Go to home",
+  "notFoundSearchProducts": "Search products"
+}

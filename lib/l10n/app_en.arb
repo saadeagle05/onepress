@@ -1,0 +1,2685 @@
+{
+  "@@locale": "en",
+  "accountEyebrow": "Account",
+  "accountTitleDesktop": "Account and settings",
+  "accountTitle": "Account",
+  "accountGuestName": "Guest",
+  "accountShopperName": "Shopper",
+  "accountBrowsingAsGuest": "Browsing as a guest",
+  "accountYourStyle": "Your style",
+  "accountLogInOrCreate": "Log in or create account",
+  "accountEditProfile": "Edit profile",
+  "accountGroupAccount": "Account",
+  "accountPersonalDetails": "Personal details",
+  "accountLogInToAddDetails": "Log in to add your details",
+  "accountPreferences": "Preferences",
+  "accountSizesSummary": "Size {clothing} · Shoes EU {shoe}",
+  "@accountSizesSummary": {
+    "description": "Preferences row subtitle.",
+    "placeholders": {
+      "clothing": {
+        "type": "String",
+        "example": "M"
+      },
+      "shoe": {
+        "type": "String",
+        "example": "41"
+      }
+    }
+  },
+  "accountPreferredStores": "Preferred stores",
+  "accountGroupNotifications": "Notifications",
+  "accountPriceDropAlerts": "Price-drop alerts",
+  "accountPriceDropAlertsSubtitle": "Tell me when saved items get cheaper",
+  "accountAlertsNeedEmail": "We need somewhere to send your alerts. Log in, or leave your email and we’ll tell you when a saved item gets cheaper.",
+  "accountAlertsTurnOn": "Turn on alerts",
+  "accountAlertsLogIn": "Log in instead",
+  "accountPriceDropAlertsOn": "Price-drop alerts on",
+  "accountPriceDropAlertsOff": "Price-drop alerts off",
+  "accountGroupAppearance": "Appearance",
+  "accountDarkMode": "Dark mode",
+  "accountDarkModeSubtitle": "Easier on the eyes at night",
+  "accountLanguage": "Language",
+  "accountGroupSupport": "Support",
+  "accountHelp": "Help",
+  "accountHelpSubtitle": "Payments, delivery and returns",
+  "accountContactUs": "Contact us",
+  "accountContactUsSubtitle": "We reply within two working days",
+  "accountAboutOnePress": "About OnePress",
+  "accountAboutSubtitle": "How it works and how we’re paid",
+  "accountGroupLegal": "Legal",
+  "accountPrivacyPolicy": "Privacy Policy",
+  "accountTermsOfUse": "Terms of Use",
+  "accountAffiliateDisclosure": "Affiliate disclosure",
+  "accountLogIn": "Log in",
+  "accountLogOut": "Log out",
+  "accountDetailsUpdated": "Details updated",
+  "accountName": "Name",
+  "accountEmail": "Email",
+  "accountSaveChanges": "Save changes",
+  "accountSizesIntro": "We’ll pre-select these sizes on product pages.",
+  "accountClothingSize": "Clothing size",
+  "accountShoeSize": "Shoe size (EU)",
+  "accountStoresIntro": "Search and compare prices from these stores. Keep at least one on.",
+  "accountKeepOneStore": "Keep at least one store on.",
+  "accountFaqPayQuestion": "Where do I pay?",
+  "accountFaqPayAnswer": "On the store’s own site. OnePress finds the item and the best price, then the “Buy on …” button opens Amazon.com.tr, Trendyol or Shein to check out.",
+  "accountFaqMoneyQuestion": "How does OnePress make money?",
+  "accountFaqMoneyAnswer": "Stores may pay us a small commission when you buy through our links. It never changes the price you pay.",
+  "accountFaqAlertsQuestion": "How do price-drop alerts work?",
+  "accountFaqAlertsAnswer": "Save an item with the heart. If its price drops at any of the three stores, we’ll let you know.",
+  "accountFaqReturnsQuestion": "Returns and delivery",
+  "accountFaqReturnsAnswer": "Each store handles its own delivery and returns. Check the store’s policy before you buy.",
+  "loginErrorNameEmpty": "Enter your name.",
+  "loginErrorEmailEmpty": "Enter your email address.",
+  "loginErrorEmailInvalid": "That email doesn’t look right. Check it and try again.",
+  "loginErrorPasswordEmpty": "Enter your password.",
+  "loginErrorPasswordShort": "Use at least 8 characters.",
+  "authErrorWrongCredentials": "That email and password don’t match. Check them and try again.",
+  "authErrorEmailInUse": "There’s already an account with this email. Log in instead.",
+  "authErrorWeakPassword": "That password is too easy to guess. Try a longer one.",
+  "authErrorTooManyRequests": "Too many tries. Wait a moment, then try again.",
+  "authErrorNetwork": "No connection. Check your internet and try again.",
+  "authErrorDisabled": "This account has been turned off. Contact support for help.",
+  "authErrorUnknown": "Something went wrong. Please try again.",
+  "loginContinueWithGoogle": "Continue with Google",
+  "authErrorGoogleUnavailable": "Google sign-in isn’t available right now. Use your email instead.",
+  "loginWelcome": "Welcome, {name}.",
+  "@loginWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginHeroTitleSplit": "Your whole look,\none press away.",
+  "loginHeroBodySplit": "Search Amazon.com.tr, Trendyol and Shein in one place, dress the model and buy the whole look.",
+  "loginHeroTitle": "Your whole look, one press away.",
+  "loginHeroBody": "Amazon.com.tr, Trendyol and Shein in one place.",
+  "loginSwitchToLightMode": "Switch to light mode",
+  "loginSwitchToDarkMode": "Switch to dark mode",
+  "loginSkip": "Skip",
+  "loginSkipForNow": "Skip for now",
+  "loginWelcomeNew": "Welcome to OnePress, {name}.",
+  "@loginWelcomeNew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginWelcomeBack": "Welcome back, {name}.",
+  "@loginWelcomeBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loginResetTitle": "Reset your password",
+  "loginResetSent": "Reset link sent to {email}.",
+  "@loginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginEyebrowNew": "New to OnePress",
+  "loginEyebrowWelcomeBack": "Welcome back",
+  "loginTitleSignUp": "Create your account.",
+  "loginTitleLogIn": "Log in to OnePress.",
+  "loginIntroSignUp": "Save looks, get price-drop alerts and pick up where you left off on any device.",
+  "loginIntroLogIn": "Your saved looks and price alerts are waiting.",
+  "loginName": "Name",
+  "loginNameHint": "What should we call you?",
+  "loginEmail": "Email",
+  "loginEmailHint": "you@example.com",
+  "loginPassword": "Password",
+  "loginPasswordHintNew": "At least 8 characters",
+  "loginPasswordHint": "Your password",
+  "loginTabLogIn": "Log in",
+  "loginTabSignUp": "Create account",
+  "loginForgotPassword": "Forgot password?",
+  "loginSubmitSignUp": "Create account",
+  "loginSubmitLogIn": "Log in",
+  "loginContinueAsGuest": "Continue as guest",
+  "loginLegalPrefix": "By continuing you agree to the OnePress ",
+  "@loginLegalPrefix": {
+    "description": "Sentence around two links: prefix + Terms + and + Privacy + suffix. Keep spaces."
+  },
+  "loginLegalTerms": "Terms of Use",
+  "loginLegalAnd": " and ",
+  "loginLegalPrivacy": "Privacy Policy",
+  "loginLegalSuffix": ". ",
+  "@loginLegalSuffix": {
+    "description": "Ends the legal sentence; keep the trailing space."
+  },
+  "loginLegalStoreSite": "Every purchase happens on the store’s own site.",
+  "loginAdminLink": "Admin sign-in",
+  "loginResetIntro": "Enter the email you signed up with and we’ll send you a link to set a new password.",
+  "loginSendResetLink": "Send reset link",
+  "loginModelIllustration": "Illustration of a model wearing a complete look",
+  "savedLoadErrorTitle": "Couldn’t load your saved items",
+  "savedLoadErrorMessage": "Check your connection and try again.",
+  "savedTryAgain": "Try again",
+  "savedEyebrow": "Your list",
+  "savedTitle": "Saved",
+  "savedItemsTab": "Items ({count})",
+  "@savedItemsTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedLooksTab": "Looks ({count})",
+  "@savedLooksTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedItemsEmptyTitle": "Nothing saved yet",
+  "savedItemsEmptyMessage": "Tap the heart on anything you like. We’ll keep it here and tell you when the price drops.",
+  "savedStartBrowsing": "Start browsing",
+  "savedPriceDropBanner": "{count, plural, =1{{count} item dropped in price. You’d save {savings} buying now.} other{{count} items dropped in price. You’d save {savings} buying now.}}",
+  "@savedPriceDropBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "savings": {
+        "type": "String",
+        "description": "Formatted price"
+      }
+    }
+  },
+  "savedItemsSummary": "{count, plural, =1{{count} item · cheapest total {total}} other{{count} items · cheapest total {total}}}",
+  "@savedItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String",
+        "description": "Formatted price"
+      }
+    }
+  },
+  "savedCompare": "Compare",
+  "savedRemoveItem": "Remove {title} from Saved",
+  "@savedRemoveItem": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "savedRemovedToast": "Removed from Saved.",
+  "savedUndo": "Undo",
+  "savedLooksEmptyTitle": "No saved looks yet",
+  "savedLooksEmptyMessage": "Dress the model in the Outfit Builder and tap Save look. Your looks will wait for you here.",
+  "savedOpenOutfitBuilder": "Open Outfit Builder",
+  "savedDeleteLook": "Delete {name}",
+  "@savedDeleteLook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLookDeleted": "{name} deleted.",
+  "@savedLookDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedLookFromStores": "from {stores}",
+  "@savedLookFromStores": {
+    "placeholders": {
+      "stores": {
+        "type": "String",
+        "description": "Store names, comma separated"
+      }
+    }
+  },
+  "savedOpenLook": "Open look",
+  "splashSemanticLabel": "OnePress. Shopping in one press.",
+  "splashTagline": "Shopping in one press.",
+  "notFoundTitle": "We couldn’t find that page",
+  "notFoundMessage": "The link may be old or mistyped. Search for what you wanted, or start again from the home page.",
+  "notFoundGoHome": "Go to home",
+  "notFoundSearchProducts": "Search products",
+  "admLoading": "Loading…",
+  "admErrorTitle": "Something went wrong",
+  "admErrorMessage": "We couldn't load this. Check your connection and try again.",
+  "admErrorDeniedTitle": "You don't have access",
+  "admErrorDeniedMessage": "Your role doesn't allow this. Ask an owner if you need it.",
+  "admErrorWithDetail": "Couldn't save: {detail}",
+  "@admErrorWithDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "admCancel": "Cancel",
+  "admDelete": "Delete",
+  "admSaved": "Saved",
+  "admMissing": "missing",
+  "admPickDate": "Pick a date",
+  "admClear": "Clear",
+  "admColumns": "Columns",
+  "admDone": "Done",
+  "admSearchTable": "Search…",
+  "admExportCsv": "Export CSV",
+  "admSelectedCount": "{count} selected",
+  "@admSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admClearSelection": "Clear selection",
+  "admEmptyTitle": "Nothing here yet",
+  "admEmptyMessage": "When there is something to show, it will appear here.",
+  "admNoMatches": "Nothing matches “{query}”.",
+  "@admNoMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "admPageRange": "{from}–{to} of {total}",
+  "@admPageRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "admPrevPage": "Previous page",
+  "admNextPage": "Next page",
+  "admPanelTitle": "Admin",
+  "admNavOverview": "Overview",
+  "admNavDashboard": "Dashboard",
+  "admNavReports": "Reports",
+  "admNavCatalog": "Catalog",
+  "admNavProducts": "Products",
+  "admNavCategories": "Categories",
+  "admNavCollections": "Collections",
+  "admNavBrands": "Brands",
+  "admNavContent": "Content",
+  "admNavHome": "Home page",
+  "admNavPages": "Pages",
+  "admNavSeo": "SEO",
+  "admNavTranslations": "Translations",
+  "admNavMarketing": "Marketing",
+  "admNavCoupons": "Deals & coupons",
+  "admNavCampaigns": "Campaigns",
+  "admNavNewsletter": "Newsletter",
+  "admNavNotifications": "Notifications",
+  "admNavStoresGroup": "Stores",
+  "admNavStores": "Stores & sync",
+  "admNavEarnings": "Clicks & earnings",
+  "admNavSyncLogs": "Sync logs",
+  "admNavPeople": "People",
+  "admNavUsers": "Users",
+  "admNavLogins": "Login history",
+  "admNavSupport": "Support inbox",
+  "admNavTeam": "Admin team",
+  "admNavSystem": "System",
+  "admNavSettings": "Settings",
+  "admNavAudit": "Audit log",
+  "admExpandMenu": "Expand menu",
+  "admCollapseMenu": "Collapse menu",
+  "admOpenMenu": "Open menu",
+  "admSignedOutIdle": "You were signed out after 30 minutes without activity.",
+  "admSearchProducts": "Search products…",
+  "admLanguage": "Language",
+  "admLightMode": "Light mode",
+  "admDarkMode": "Dark mode",
+  "admNotifications": "Notifications",
+  "admNoNotifications": "Nothing needs you right now.",
+  "admAlertNewMessage": "New support message",
+  "admAlertSyncError": "Sync error",
+  "admProfileMenu": "Your account",
+  "admTwoStep": "Two-step verification",
+  "admOpenShop": "Open the shop",
+  "admSignOut": "Sign out",
+  "admRoleOwner": "Owner",
+  "admRoleManager": "Manager",
+  "admRoleEditor": "Editor",
+  "admRoleSupport": "Support",
+  "admRoleViewer": "Viewer",
+  "admLoginTitle": "Admin sign-in",
+  "admLoginSubtitle": "For the OnePress team only.",
+  "admLoginWrong": "That email and password don't match.",
+  "admLoginTooMany": "Too many attempts. Try again in 15 minutes.",
+  "admLoginLockedUntil": "This account is locked after too many failed attempts. Try again after {time}.",
+  "@admLoginLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admLoginNotAdmin": "This account has no admin access.",
+  "admLoginBadCode": "That code isn't right. Check your authenticator app and try again.",
+  "admLoginNetwork": "No connection. Check your internet and try again.",
+  "admLoginUnknown": "Sign-in didn't work. Please try again.",
+  "admLoginNeedMfa": "Please sign in again with your two-step code.",
+  "admMfaEnterCode": "Enter the 6-digit code from your authenticator app.",
+  "admMfaCode": "6-digit code",
+  "admMfaNoApp": "This account uses a second step this panel doesn't support yet. Ask an owner to reset it.",
+  "admVerify": "Verify",
+  "admEmail": "Email",
+  "admPassword": "Password",
+  "admSignIn": "Sign in",
+  "admSignInGoogle": "Sign in with Google",
+  "admMfaRequiredTitle": "Set up two-step verification",
+  "admMfaIntro": "Owners and managers sign in with a password and a code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). It keeps the shop safe even if a password leaks.",
+  "admMfaStart": "Show the QR code",
+  "admMfaScan": "Scan this code with your authenticator app, then type the 6-digit code it shows.",
+  "admMfaKeyInstead": "Can't scan? Type this key into the app instead:",
+  "admMfaDone": "Two-step verification is on",
+  "admMfaSignInAgain": "Sign in again to finish: this time you'll be asked for the code.",
+  "admMfaRecentLogin": "For safety, sign out and in again, then set up two-step verification straight away.",
+  "admMfaNotEnabled": "Authenticator apps aren't switched on for this project yet. See \"Two-step verification\" in the README admin guide.",
+  "admCopy": "Copy",
+  "admNotFoundTitle": "Page not found",
+  "admNotFoundMessage": "This admin page doesn't exist. Pick one from the menu.",
+  "admLast7Days": "Last 7 days",
+  "admLast30Days": "Last 30 days",
+  "admLast90Days": "Last 90 days",
+  "admCustomRange": "Custom range…",
+  "admUnknown": "Unknown",
+  "admDevicePhone": "Phone",
+  "admDeviceTablet": "Tablet",
+  "admDeviceComputer": "Computer",
+  "admUnisex": "Unisex",
+  "admRefreshed": "Numbers updated",
+  "admVisitorsNow": "Visitors now",
+  "admVisitorsNowNote": "On the site in the last 5 minutes",
+  "admVisitorsTodayWeekMonth": "Visitors today",
+  "admWeekMonth": "7 days: {week} · 30 days: {month}",
+  "@admWeekMonth": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "admTotalUsers": "Registered users",
+  "admNewThisWeek": "{count} new this week",
+  "@admNewThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admTotalProducts": "Products",
+  "admOutOfStock": "Out of stock",
+  "admBuyClicks": "“Buy on store” clicks today",
+  "admLast7And30": "7 days: {week} · 30 days: {month}",
+  "@admLast7And30": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "admEstimatedEarnings": "Estimated earnings",
+  "admForSelectedRange": "For the selected dates",
+  "admLastPriceSync": "Last price sync",
+  "admNever": "Never",
+  "admNoSyncErrors": "No errors",
+  "admSyncErrorsIn": "Errors: {stores}",
+  "@admSyncErrorsIn": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "admDate": "Date",
+  "admVisitors": "Visitors",
+  "admSignups": "Sign-ups",
+  "admSearches": "Searches",
+  "admSummary": "Summary",
+  "admMetric": "Metric",
+  "admValue": "Value",
+  "admClicksPerStore": "Clicks per store",
+  "admStore": "Store",
+  "admTopProducts": "Top 10 clicked products",
+  "admProduct": "Product",
+  "admTopSearches": "Top searches",
+  "admSearch": "Search",
+  "admCount": "Count",
+  "admDashboardSubtitle": "How the shop is doing. Numbers update every 30 minutes.",
+  "admRefresh": "Refresh",
+  "admExport": "Export",
+  "admExportPdf": "Export PDF",
+  "admVisitorsAndSignups": "Visitors and sign-ups",
+  "admNoDataYet": "No data for these dates yet.",
+  "admTopCategories": "Top categories (by clicks)",
+  "admVisitsByCountry": "Visits by country",
+  "admVisitsByDevice": "Visits by device",
+  "admAttnSyncErrors": "Price sync failed for {stores}",
+  "@admAttnSyncErrors": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnNoImages": "{count} products have no picture",
+  "@admAttnNoImages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnNoTranslations": "{count} products are missing translations",
+  "@admAttnNoTranslations": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnBrokenLinks": "{count} store links look broken",
+  "@admAttnBrokenLinks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnFeaturedOut": "{count} featured products are out of stock everywhere",
+  "@admAttnFeaturedOut": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnSupport": "{count} new support messages",
+  "@admAttnSupport": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admNeedsAttention": "Needs attention",
+  "admAllGood": "All good",
+  "admNothingToFix": "Nothing needs fixing right now.",
+  "admAddProduct": "Add product",
+  "admApply": "Apply",
+  "admBrand": "Brand",
+  "admCategory": "Category",
+  "admDeleteDemo": "Delete demo products",
+  "admDeleteProductsTitle": "Delete {count} products?",
+  "@admDeleteProductsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDeleteProductsMessage": "They disappear from the shop at once. This can't be undone.",
+  "admDeleted": "Deleted",
+  "admDemo": "Demo",
+  "admDraft": "Draft",
+  "admDuplicateFinder": "Find duplicates",
+  "admFeatured": "Featured",
+  "admGender": "For",
+  "admImage": "Picture",
+  "admImportCsv": "Import CSV",
+  "admInStock": "In stock",
+  "admLinkChecker": "Check store links",
+  "admLowestPrice": "Lowest price",
+  "admMakeFeatured": "Feature",
+  "admMissingData": "Missing data",
+  "admMissingImage": "No picture",
+  "admMissingPrice": "No price",
+  "admMissingTranslation": "Missing translation",
+  "admMoreTools": "More tools",
+  "admName": "Name",
+  "admNo": "No",
+  "admNoDemoProducts": "There are no demo products.",
+  "admNoProductsMessage": "Add your first product, or import a spreadsheet.",
+  "admNoProductsTitle": "No products yet",
+  "admProductsSubtitle": "Everything in the catalogue, published and drafts.",
+  "admPublish": "Publish",
+  "admPublished": "Published",
+  "admResultsFor": "Results for “{query}”",
+  "@admResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "admSetCategory": "Set category",
+  "admStatus": "Status",
+  "admStock": "Stock",
+  "admStores": "Stores",
+  "admSubcategory": "Category",
+  "admUnfeature": "Unfeature",
+  "admUnpublish": "Unpublish",
+  "admUpdated": "Updated",
+  "admYes": "Yes",
+  "admAddPictureLink": "Add a picture link",
+  "admAffiliateLink": "Affiliate link",
+  "admBack": "Back",
+  "admBasics": "Basics",
+  "admCantPublishYet": "Not ready to publish",
+  "admClose": "Close",
+  "admColorHex": "Colour (hex)",
+  "admDeleteProductTitle": "Delete this product?",
+  "admDemoHelp": "Sample product for testing. “Delete demo products” removes all of them at once.",
+  "admDemoProduct": "Demo product",
+  "admDescription": "Description",
+  "admDraftSaved": "Draft saved. Shoppers can't see it.",
+  "admFeaturedHelp": "Shown in the home page's featured row.",
+  "admGarmentType": "Garment type",
+  "admLastChecked": "Price last checked: {time}",
+  "@admLastChecked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admLayer": "Layer on the model",
+  "admLivePreview": "Live preview",
+  "admMainPicture": "Main",
+  "admMerchandising": "Merchandising",
+  "admMetaDescription": "Meta description",
+  "admMetaTitle": "Meta title",
+  "admModelPreview": "The model wearing this product",
+  "admNeedCategory": "Pick a category.",
+  "admNeedLink": "Every store with a price needs its link.",
+  "admNeedName": "Give it a name.",
+  "admNeedPrice": "Add a price from at least one store.",
+  "admNewProduct": "New product",
+  "admNoPicturesYet": "No pictures yet.",
+  "admNoPriceHistory": "Prices will be charted here after the first changes.",
+  "admOk": "OK",
+  "admOldPriceTry": "Old price (₺)",
+  "admOutfitBuilder": "Outfit Builder",
+  "admOutfitHelp": "How the drawn model wears this piece. Leave empty for things the model can't wear.",
+  "admPattern": "Pattern",
+  "admPictureLink": "Picture link",
+  "admPictures": "Pictures",
+  "admPicturesHelp": "Drag to reorder: the first picture is the main one. Uploads are turned into WebP automatically.",
+  "admPreviewNeeds": "The preview appears once it has a category and a price.",
+  "admPreviewPage": "Preview product page",
+  "admPriceHistory": "Price history",
+  "admPriceTry": "Price (₺)",
+  "admProductNotFound": "This product doesn't exist any more.",
+  "admPublishedToast": "Published. It's in the shop now.",
+  "admRemove": "Remove",
+  "admSaveChanges": "Save changes",
+  "admSaveDraft": "Save draft",
+  "admSeo": "SEO",
+  "admShowOnModel": "Show on the model",
+  "admShowOnModelHelp": "Lets shoppers try it on in the Outfit Builder.",
+  "admSlug": "Address (slug)",
+  "admSlugHelp": "Lower-case words with dashes, for example black-linen-shirt.",
+  "admSoldAt": "Sold at {store}",
+  "@admSoldAt": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "admStoreOffers": "Store offers",
+  "admTags": "Tags",
+  "admTagsHelp": "Separate with commas: summer, linen, office",
+  "admTrending": "Trending",
+  "admTrendingScore": "Trending score",
+  "admTrendingScoreHelp": "Higher shows first in trending lists.",
+  "admUnsaved": "unsaved changes",
+  "admUploadPictures": "Upload pictures",
+  "admUploaded": "Uploaded",
+  "admImportNoName": "no name",
+  "admImportBadCategory": "unknown category “{value}”",
+  "@admImportBadCategory": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportBadPrice": "{store} price “{value}” isn't a number",
+  "@admImportBadPrice": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportNoLink": "{store} has a price but no link",
+  "@admImportNoLink": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportNoPrice": "no price from any store",
+  "admImportBadColour": "colour “{value}” isn't a hex code like #1E1E1E",
+  "@admImportBadColour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportDone": "Imported {written} products. Skipped {skipped} that already existed and {failed} rows with problems.",
+  "@admImportDone": {
+    "placeholders": {
+      "written": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "admRow": "Row",
+  "admProblems": "Problems",
+  "admImportTitle": "Import products from CSV",
+  "admImportSubtitle": "Add or update many products at once from a spreadsheet saved as CSV.",
+  "admImportStep1": "1. Choose the file",
+  "admChooseCsv": "Choose CSV file",
+  "admImportFileRows": "{file}: {count} rows",
+  "@admImportFileRows": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportTemplateHint": "Start from tool/seed/products-template.csv to match every column automatically.",
+  "admImportStep2": "2. Match the columns",
+  "admNotInFile": "not in the file",
+  "admImportStep3": "3. Check and import",
+  "admImportPublish": "Publish straight away",
+  "admImportPublishHelp": "Off: products arrive as drafts for you to check first.",
+  "admImportOverwrite": "Update products that already exist",
+  "admImportOverwriteHelp": "Rows with the id of an existing product change it; off skips them.",
+  "admReadyRows": "{count} ready",
+  "@admReadyRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admProblemRows": "{count} with problems",
+  "@admProblemRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportRows": "Import {count} products",
+  "@admImportRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDownloadErrorReport": "Download error report",
+  "admMergeTitle": "Merge these products?",
+  "admMergeMessage": "“{name}” keeps its details and gets the store offers and pictures of the other {count}, which are then deleted.",
+  "@admMergeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admMerge": "Merge",
+  "admMerged": "Merged",
+  "admDuplicatesSubtitle": "The same product from different stores, listed twice. Keep one and its offers are combined.",
+  "admHowAlike": "How alike the names must be",
+  "admNoDuplicates": "No duplicates found",
+  "admNoDuplicatesMessage": "Lower the slider to look for less similar names.",
+  "admKeepThis": "Keep this one",
+  "admLinksChecked": "Checked {checked} links: {broken} broken, {blocked} blocked by the store.",
+  "@admLinksChecked": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "broken": {
+        "type": "int"
+      },
+      "blocked": {
+        "type": "int"
+      }
+    }
+  },
+  "admLinkCheckerSubtitle": "Opens every “Buy on store” link from our server. “Blocked” means the store refused a robot, not that the link is wrong.",
+  "admCheckAllLinks": "Check all links",
+  "admNoLinkProblems": "No links here",
+  "admNoLinkProblemsMessage": "Run a check, or pick another status.",
+  "admLinkBroken": "Broken",
+  "admLinkBlocked": "Blocked",
+  "admLinkOk": "Works",
+  "admHttpCode": "Code",
+  "admLink": "Link",
+  "admChecked": "Checked",
+  "admAdd": "Add",
+  "admDeleteItemTitle": "Delete this?",
+  "admDeleteItemMessage": "It disappears from the shop at once. This can't be undone.",
+  "admAddItem": "Add {item}",
+  "@admAddItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "admEditItem": "Edit {item}",
+  "@admEditItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "admSave": "Save",
+  "admUpload": "Upload",
+  "admAny": "Any",
+  "admBrandsSubtitle": "Brands and their logos.",
+  "admByRules": "By rules",
+  "admCategoriesSubtitle": "Drag to change the order in the shop. Names change in all five languages at once.",
+  "admCategoryNames": "Names in every language",
+  "admChooseProducts": "Choose products",
+  "admCollection": "collection",
+  "admCollectionsSubtitle": "Product sets for the home page, chosen by hand or filled by rules.",
+  "admDoneCount": "Done ({count})",
+  "@admDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admFeaturedOnly": "Featured products only",
+  "admHidden": "Hidden",
+  "admHideInShop": "Hide in the shop",
+  "admIcon": "Icon",
+  "admLogo": "Logo",
+  "admManual": "Chosen by hand",
+  "admMaxPrice": "Highest price (₺)",
+  "admMaxProducts": "Most products",
+  "admMode": "How products are chosen",
+  "admNeedTitle": "Give it a title.",
+  "admNoProductsChosen": "No products chosen yet.",
+  "admOnSaleOnly": "On sale only",
+  "admOrder": "Order",
+  "admProductMissing": "No longer in the catalogue",
+  "admRulesHelp": "Products matching all of these, cheapest first. The list updates each time you save.",
+  "admShowInShop": "Show in the shop",
+  "admShowOnHome": "Show on the home page",
+  "admShown": "Shown",
+  "admSubtitle": "Subtitle",
+  "admTag": "Tag",
+  "admTitle": "Title",
+  "admWebsite": "Website",
+  "admAddBanner": "Add banner",
+  "admAddressSlug": "Web address",
+  "admAddressSlugHelp": "Letters, numbers and dashes. The page opens at /c/ followed by this. It can't be changed later.",
+  "admAllLanguages": "All languages",
+  "admBanner": "Banner",
+  "admBanners": "Banners",
+  "admCampaign": "campaign",
+  "admCampaignNeeds": "Add a web address and an English title.",
+  "admCampaignsSubtitle": "Landing pages with their own banner and products, shown between two dates.",
+  "admCode": "Code",
+  "admConsentDate": "Agreed on",
+  "admCoupon": "coupon",
+  "admCouponNeedsCode": "Add a code or a link.",
+  "admCouponShownHelp": "Expired coupons are hidden in the shop automatically.",
+  "admCouponsSubtitle": "Discount codes and deals from the stores. They hide themselves after the end date.",
+  "admDefaultOutfit": "Outfit on the model",
+  "admDefaultOutfitHelp": "What the model wears when someone opens the Outfit Builder for the first time. Pick one item per layer.",
+  "admDefaultOutfitHelpLabel": "Products",
+  "admDeleteSubscribersMessage": "Their sign-up and consent record will be removed permanently. To stop emails but keep the record, unsubscribe them instead.",
+  "admDeleteSubscribersTitle": "Delete {count} subscribers?",
+  "@admDeleteSubscribersTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDownloadSitemap": "Download sitemap.xml",
+  "admDownloaded": "Downloaded",
+  "admEmailOn": "Email messages on",
+  "admEmailOnHelp": "Needs the Trigger Email extension (see the Admin guide).",
+  "admEnds": "Ends",
+  "admExpired": "Expired",
+  "admExpires": "Expires",
+  "admFaq": "FAQ",
+  "admFeaturedProducts": "Featured products",
+  "admFeaturedProductsHelp": "Shown in this order. If empty, products marked \"Featured\" are shown.",
+  "admHeroBody": "Text",
+  "admHeroEyebrow": "Small line above the title",
+  "admHeroMobileTitle": "Title on phones",
+  "admHeroTexts": "Top of the page",
+  "admHeroTitle": "Title",
+  "admHomeSubtitle": "What visitors see first. Changes appear in the shop as soon as you save.",
+  "admLanguages": "Languages",
+  "admLive": "Live",
+  "admMaxPerDay": "Most messages per person per day",
+  "admMessageBody": "Message",
+  "admMessageTitle": "Heading",
+  "admMinDropPercent": "Smallest price drop to notify (%)",
+  "admMissingLangs": "Missing: {langs}",
+  "@admMissingLangs": {
+    "placeholders": {
+      "langs": {
+        "type": "String"
+      }
+    }
+  },
+  "admNewLast30": "New in 30 days",
+  "admNewsletterSubtitle": "People who signed up for emails, with the date they agreed.",
+  "admNoBanners": "No banners yet.",
+  "admNoSubscribers": "No subscribers",
+  "admNoSubscribersHelp": "Sign-ups from the shop's newsletter form will appear here.",
+  "admNoteBackInStock": "Back in stock",
+  "admNotePriceDrop": "Price drop",
+  "admNoteWeekly": "Weekly deals email",
+  "admNoteWelcome": "Newsletter welcome",
+  "admNotificationsNotSent": "Sending messages is not switched on yet; these settings and texts are saved for when it is.",
+  "admNotificationsSubtitle": "When the shop may send messages, and the text of each one.",
+  "admPage": "Page",
+  "admPageText": "Page text",
+  "admPageTextHelp": "Leave an empty line between paragraphs. A line starting with \"## \" becomes a heading; on the FAQ page, each heading is a question.",
+  "admPagesSubtitle": "About, Contact, Privacy, Terms, Affiliate disclosure and FAQ. A published page replaces the built-in text.",
+  "admPickPage": "Choose which page this is.",
+  "admPublishedOnSite": "Show this text in the shop",
+  "admPublishedOnSiteHelp": "Off: the shop keeps showing its built-in text.",
+  "admPushOn": "Push notifications on",
+  "admScheduled": "Scheduled",
+  "admSectionBanners": "Banners",
+  "admSectionCoupons": "Coupons and deals",
+  "admSectionFeatured": "Featured",
+  "admSectionForYou": "Picked for you",
+  "admSectionOrder": "Sections and their order",
+  "admSectionTrending": "Trending",
+  "admSendingRules": "Sending rules",
+  "admSeoSubtitle": "How the shop appears in search results and when a link is shared.",
+  "admShareImage": "Share picture",
+  "admShareImageHelp": "Shown when a link to the shop is shared. Best size: 1200 × 630.",
+  "admSiteAddress": "Shop address",
+  "admSiteDescription": "Description in search results",
+  "admSiteTitle": "Title in search results",
+  "admSitemap": "Sitemap",
+  "admSitemapHelp": "A list of all shop pages for search engines. Download it and put it in the web folder, or submit it in Google Search Console.",
+  "admSource": "Source",
+  "admStarts": "Starts",
+  "admSubscribed": "Subscribed",
+  "admSubscribers": "Subscribers",
+  "admTemplatePlaceholders": "You can use these in messages; they are filled in when sending:",
+  "admUnsubscribe": "Unsubscribe",
+  "admUnsubscribed": "Unsubscribed",
+  "admApiKeys": "Store API keys",
+  "admApiKeysAfter": "After setting or changing a key, deploy the functions again so they use it:",
+  "admApiKeysHelp": "For safety, API keys are never shown or saved in this panel. They are kept in Firebase's secret storage and only the price-update functions can read them. To set one, run the command below in a terminal in the project folder, then paste the key when it asks.",
+  "admAverageOrder": "Average order (₺)",
+  "admClicksPerDay": "Clicks to the stores per day",
+  "admClicksToStores": "Clicks to stores",
+  "admCommission": "Commission",
+  "admCommissionRate": "Commission rate (0.05 = 5%)",
+  "admConnected": "Connected",
+  "admConversionRate": "Share of clicks that buy (0.02 = 2%)",
+  "admCopied": "Copied",
+  "admDuration": "Duration",
+  "admEarningsPerClick": "Earnings per click",
+  "admEarningsSubtitle": "What the store links earn. The estimate comes from clicks; the reported numbers come from the stores' partner reports you import.",
+  "admEdit": "Edit",
+  "admErrors": "Errors",
+  "admEstimateNumbers": "Numbers for the estimate",
+  "admEstimateNumbersHelp": "Used only to estimate earnings from clicks. Adjust them when real reports come in.",
+  "admEstimateSummary": "{conversion} of clicks buy · average order {order} · commission {commission}",
+  "@admEstimateSummary": {
+    "placeholders": {
+      "conversion": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "admEstimatedByStore": "Estimated earnings by store",
+  "admEstimatedNote": "Estimate from clicks",
+  "admFailed": "Failed",
+  "admImportFormatHelp": "Import a CSV from the store's partner panel with the columns date, store, orders, sales and commission (Turkish column names also work). Importing the same day and store again replaces it.",
+  "admImportNothing": "No usable rows found. Check that the file has date, store and commission columns.",
+  "admImportReport": "Import report",
+  "admImportRowsMessage": "Each row is saved as that store's earnings for that day.",
+  "admImportRowsTitle": "Import {count} rows?",
+  "@admImportRowsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportSkipped": "{count} rows will be skipped because the date, store or commission is missing.",
+  "@admImportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImported": "{count} rows imported",
+  "@admImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admLastSync": "Last sync",
+  "admLastSyncFailed": "Last sync failed",
+  "admNoReportsHelp": "Import a commission report from the store's partner panel to see real earnings here.",
+  "admNoReportsYet": "No reports yet",
+  "admNoSyncs": "No syncs yet",
+  "admNoSyncsHelp": "Price updates run on a schedule; each run will be listed here.",
+  "admNotConnected": "Not connected",
+  "admNotConnectedHelp": "Prices from this store aren't updated automatically yet. Its connection needs the store's API keys (see below) and partner approval.",
+  "admNotSet": "Not set",
+  "admOrders": "Orders",
+  "admOrdersCount": "{count} orders",
+  "@admOrdersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admReportedEarnings": "Reported earnings",
+  "admReportedEntries": "Imported reports",
+  "admResult": "Result",
+  "admRetry": "Run again",
+  "admSales": "Sales",
+  "admSeconds": "{value} s",
+  "@admSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admStoresSubtitle": "The stores OnePress links to: connection, price updates and tracking.",
+  "admSucceeded": "Succeeded",
+  "admSyncAll": "Sync all stores",
+  "admSyncDone": "Prices updated",
+  "admSyncNow": "Sync now",
+  "admSyncSubtitle": "Every price update, scheduled or started by hand.",
+  "admTime": "Time",
+  "admTrackingCode": "Tracking code",
+  "admTrackingCodeHelp": "Added to the end of every link to this store, so purchases are credited to OnePress. Write it exactly as it's added, for example &tag=yourname-21. Not a secret. Only owners can change it.",
+  "admTrigger": "Started by",
+  "admTriggerManual": "By hand",
+  "admTriggerSchedule": "Schedule",
+  "admAccount": "Account",
+  "admActive": "Active",
+  "admActiveThisWeek": "Signed in this week",
+  "admAddNote": "Add note",
+  "admAddNoteHint": "Only the team sees this note.",
+  "admAdminPanel": "Admin panel",
+  "admCantChangeOwnRole": "You can't change your own role. Ask another owner.",
+  "admCountry": "Country",
+  "admDeleteAccount": "Delete account",
+  "admDeleteAccountMessage": "The account, saved items, outfits and profile are deleted for good. Export the data first if they asked for a copy. This can't be undone.",
+  "admDeleteAccountTitle": "Delete this account?",
+  "admDevice": "Device",
+  "admDisableAccount": "Disable account",
+  "admDisableMessage": "They are signed out everywhere and can't sign in until the account is enabled again. Nothing is deleted.",
+  "admDisableTitle": "Disable this account?",
+  "admDisabled": "Disabled",
+  "admEmailNotVerified": "Email not verified",
+  "admEmailVerified": "Email verified",
+  "admEnableAccount": "Enable account",
+  "admExportData": "Export data (KVKK)",
+  "admFailedSignIns": "Failed sign-ins ({count} today)",
+  "@admFailedSignIns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admFavorites": "Favourites",
+  "admInvite": "Invite",
+  "admInviteAdmin": "Invite an admin",
+  "admInviteHelp": "If the person has no account yet, one is created without a password. You get a link to pass on so they choose their own password; nobody else ever sees it. Owners and managers must set up two-step sign-in.",
+  "admInviteLinkHelp": "Send this link to {email} yourself (for example by email). It lets them choose a password and works once. They can also use \"Forgot password\" on the sign-in page.",
+  "@admInviteLinkHelp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admInviteLinkTitle": "Link to choose a password",
+  "admInvited": "Invited",
+  "admInvitedOn": "Invited on",
+  "admJoined": "Joined",
+  "admLastSignIn": "Last sign-in",
+  "admLoadMore": "Load more",
+  "admLoginsSubtitle": "Who signed in, from what kind of device and country. After 5 failed admin sign-ins in 15 minutes the account is locked for 15 minutes.",
+  "admMfaRule": "Owners and managers must sign in with a code from an authenticator app (two-step sign-in).",
+  "admNeverSignedIn": "Not signed in yet",
+  "admNoFailures": "No failed sign-ins",
+  "admNoFailuresHelp": "Failed admin sign-ins will be listed here.",
+  "admNoSignIns": "No sign-ins yet",
+  "admNoSignInsHelp": "Sign-ins to the shop and to this panel will be listed here.",
+  "admNoUsers": "No accounts",
+  "admNoUsersHelp": "Accounts created in the shop will appear here.",
+  "admNotSubscribed": "Not subscribed",
+  "admPasswordResetMessage": "Firebase will email {email} a link to choose a new password. You never see or set their password.",
+  "@admPasswordResetMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admPasswordResetSent": "Password reset email sent",
+  "admProfile": "Profile",
+  "admReason": "Reason",
+  "admRecentSignIns": "Recent sign-ins",
+  "admRemoveFromTeam": "Remove from team",
+  "admRemoveFromTeamMessage": "They lose access to the admin panel right away. Their shop account stays.",
+  "admRemoveFromTeamTitle": "Remove from the team?",
+  "admRemoved": "Removed",
+  "admRole": "Role",
+  "admRoleEditorHelp": "Products, categories, content, marketing and translations.",
+  "admRoleManagerHelp": "Everything except the admin team and settings.",
+  "admRoleOwnerHelp": "Everything, including the admin team, settings and backups.",
+  "admRoleSupportHelp": "Support messages; can look at users and sign-ins but not change them.",
+  "admRoleViewerHelp": "Can look at everything allowed, change nothing.",
+  "admRolesExplained": "What each role can do",
+  "admSavedItems": "Saved items",
+  "admSavedLooks": "Saved outfits",
+  "admSendPasswordReset": "Send password reset",
+  "admShop": "Shop",
+  "admSignInMethod": "Signs in with",
+  "admSignIns": "Sign-ins",
+  "admTeamMembers": "Team members",
+  "admTeamNotes": "Team notes",
+  "admTeamNotesHelp": "Private notes about this shopper, for example from a support conversation. The shopper never sees them.",
+  "admTeamSubtitle": "People who can open this panel and what they may do.",
+  "admUnlock": "Unlock",
+  "admUnlockAccount": "Unlock an account",
+  "admUnlockHelp": "Type the email of the locked account. Locks also end by themselves after 15 minutes.",
+  "admUnlocked": "Unlocked",
+  "admUserId": "User ID",
+  "admUsersSubtitle": "Shop accounts. Open one to see details, disable it, reset the password or export its data.",
+  "admUsersTotal": "Accounts",
+  "admWhere": "Where",
+  "admYou": "you",
+  "admNewInSevenDays": "New in 7 days",
+  "admAll": "All",
+  "admAssignedTo": "Assigned to",
+  "admAssignedToMe": "Assigned to me",
+  "admHistory": "History",
+  "admHistoryAssigned": "assigned",
+  "admHistoryReplied": "opened a reply",
+  "admHistoryStatus": "status: {status}",
+  "@admHistoryStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "admMarkDone": "Mark as done",
+  "admNoMessages": "No messages",
+  "admNoMessagesHelp": "Messages sent with the shop's contact form appear here.",
+  "admNoSubject": "(no subject)",
+  "admNotDone": "Not done",
+  "admPickMessage": "Choose a message",
+  "admPickMessageHelp": "Pick a message on the left to read and answer it.",
+  "admReplyByEmail": "Reply by email",
+  "admReplyHelp": "Opens your email app with the address filled in. Your reply is sent from your own mailbox.",
+  "admSearchMessages": "Search messages",
+  "admSignedInShopper": "signed-in shopper",
+  "admStatusDone": "Done",
+  "admStatusNew": "New",
+  "admStatusOpen": "In progress",
+  "admSupportSubtitle": "Messages from the contact form. The shop has no reviews, so there's nothing to moderate.",
+  "admBuiltInText": "Built-in: {text}",
+  "@admBuiltInText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "admChanged": "Changed",
+  "admChangedTexts": "Changed texts",
+  "admImportNoChanges": "The file has no changes compared with the current texts.",
+  "admImportTextsMessage": "The changed texts go live in the shop right away.",
+  "admImportTextsTitle": "Change {count} texts?",
+  "@admImportTextsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admKeepPlaceholders": "Keep these words exactly, with their brackets; they are filled in by the shop: {list}",
+  "@admKeepPlaceholders": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "admKey": "Text key",
+  "admMissingLabel": "Missing",
+  "admMissingTexts": "Missing translations",
+  "admPlaceholderMissing": "Not saved: a placeholder is missing in {langs}.",
+  "@admPlaceholderMissing": {
+    "placeholders": {
+      "langs": {
+        "type": "String"
+      }
+    }
+  },
+  "admResetToBuiltIn": "Reset to built-in",
+  "admShow": "Show",
+  "admTextReadOnly": "This text changes with a number (plural forms), so it can only be changed in the app's code.",
+  "admTexts": "Texts",
+  "admTranslationsCsvHelp": "Export CSV gives one row per text with the columns key, en, tr, fa, ps, ar. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.",
+  "admTranslationsSubtitle": "Every text in the shop in five languages. Saved changes appear in the shop right away, without a new release.",
+  "admAfter": "After",
+  "admArea": "Area",
+  "admAuditSubtitle": "Every change made in this panel: who, what, before and after, when and from which country. Nobody can edit or delete these entries.",
+  "admBackupBucket": "Backup storage bucket",
+  "admBackupBucketHelp": "A Cloud Storage bucket in the same project. Leave empty to use the default name shown.",
+  "admBackupNow": "Back up now",
+  "admBackupStarted": "Backup started. It takes a few minutes.",
+  "admBackups": "Backups",
+  "admBackupsUnavailable": "The backup bucket {bucket} can't be read yet. Create it first (see the Admin guide).",
+  "@admBackupsUnavailable": {
+    "placeholders": {
+      "bucket": {
+        "type": "String"
+      }
+    }
+  },
+  "admBefore": "Before",
+  "admChange": "Change",
+  "admChangedFields": "Changed: {fields}",
+  "@admChangedFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "admCheck": "Check",
+  "admConsoleFirestore": "Database usage",
+  "admConsoleFunctions": "Function logs",
+  "admConsoleUsage": "Usage and billing",
+  "admContactEmail": "Contact email",
+  "admCookieBannerOn": "Show the cookie notice",
+  "admCookieBannerText": "Cookie notice text",
+  "admCookiesKvkk": "Cookies and KVKK",
+  "admCreated": "Created",
+  "admCurrencyNote": "Prices are shown in Turkish lira (₺, TRY), formatted for each visitor's language.",
+  "admDailyBackups": "Daily backups",
+  "admDailyBackupsHelp": "Every night the whole database is copied to the backup bucket.",
+  "admDeletedKind": "Deleted",
+  "admEmailAndBackups": "Weekly email and backups",
+  "admFavicon": "Browser tab icon",
+  "admGeneral": "General",
+  "admHealthBackup": "Newest backup",
+  "admHealthMissing": "none yet",
+  "admHealthStats": "Daily statistics (yesterday)",
+  "admHealthSync": "Latest price update",
+  "admInstagram": "Instagram link",
+  "admItem": "Item",
+  "admKvkkHelp": "Shown on the Privacy page and next to sign-up and newsletter forms. Have a lawyer check it.",
+  "admKvkkText": "KVKK notice (aydınlatma metni)",
+  "admMaintenance": "Maintenance mode",
+  "admMaintenanceHelp": "Visitors see only the message below. The admin panel keeps working.",
+  "admMaintenanceMessage": "Message during maintenance",
+  "admMaintenanceOn": "Shop under maintenance",
+  "admNoAudit": "No changes yet",
+  "admNoAuditHelp": "Changes made in the admin panel will be listed here.",
+  "admNoBackups": "No backups yet.",
+  "admRestoreHelp": "Restoring overwrites the current data with the backup, so do it only when needed. In a terminal with the Google Cloud CLI, run the command below with the backup's address from the list.",
+  "admRestoreTitle": "How to restore a backup",
+  "admSettingsSubtitle": "Shop-wide settings. Only owners can change them.",
+  "admSiteName": "Shop name",
+  "admSystem": "System",
+  "admSystemHealth": "System health",
+  "admTagline": "Short description",
+  "admWeeklyEmail": "Weekly summary email",
+  "admWeeklyEmailHelp": "Every Monday: visitors, clicks, estimated earnings and new sign-ups. Needs the Trigger Email extension.",
+  "admWeeklyEmailTo": "Send it to",
+  "admWho": "Who",
+  "admCatalogSnapshot": "Catalogue on the last day",
+  "admClickCountries": "Clicks by country",
+  "admClicksAndEarnings": "Clicks and estimated earnings per day",
+  "admClicksByCategory": "Clicks by category",
+  "admClicksByStore": "Clicks by store",
+  "admCountries": "Countries",
+  "admDevices": "Devices",
+  "admMeasure": "Measure",
+  "admMostClickedProducts": "Most clicked products",
+  "admNoResultSearches": "Searches with no results",
+  "admProductsPerStore": "Products per store",
+  "admReportClicks": "Clicks and earnings",
+  "admReportTraffic": "Traffic",
+  "admReportsNote": "Reports use the daily totals, calculated every night (Istanbul time) and when you press Refresh on the dashboard. Guests are counted without personal data.",
+  "admReportsSubtitle": "Choose a report and a period, then export it as CSV or PDF.",
+  "admSearchTerm": "Search",
+  "admSearchesPerDay": "Searches per day",
+  "admSignupsPerDay": "Sign-ups per day",
+  "admVisitorsPerDay": "Visitors per day",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navOutfit": "Outfit",
+  "navSaved": "Saved",
+  "navAccount": "Account",
+  "navOutfitBuilder": "Outfit Builder",
+  "navMainNavigation": "Main navigation",
+  "navAll": "All",
+  "navSubcategorySemantic": "{section}: {subcategory}",
+  "@navSubcategorySemantic": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      }
+    }
+  },
+  "navHomeLink": "OnePress home",
+  "navCompare": "Compare",
+  "navAbout": "About",
+  "navContact": "Contact",
+  "navAffiliateDisclosure": "Affiliate disclosure",
+  "navPrivacyPolicy": "Privacy Policy",
+  "navTermsOfUse": "Terms of Use",
+  "navFooterTagline": "Shopping in one press. Search Amazon.com.tr, Trendyol and Shein at once, dress the model and buy the whole look.",
+  "navFooterShop": "Shop",
+  "navFooterTools": "Tools",
+  "navFooterStores": "Stores",
+  "navFooterCompany": "Company",
+  "navFooterCommission": "OnePress may earn a commission when you buy through links on this site. {amazonDisclosure}",
+  "@navFooterCommission": {
+    "placeholders": {
+      "amazonDisclosure": {
+        "type": "String"
+      }
+    }
+  },
+  "titleHome": "OnePress | Compare Amazon.com.tr, Trendyol and Shein",
+  "titleProduct": "Product",
+  "titleQuery": "“{query}”",
+  "@titleQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "titleSubcategoryInCategory": "{subcategory} · {category}",
+  "@titleSubcategoryInCategory": {
+    "placeholders": {
+      "subcategory": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "titleShopCategory": "Shop {category}",
+  "@titleShopCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "titleLogIn": "Log in",
+  "titleComparePrices": "Compare prices",
+  "titleDesignSystem": "Design system",
+  "titleNotFound": "Page not found",
+  "homePriceDrops": "Price drops",
+  "homePriceDropsNew": "Price drops, {count} new",
+  "@homePriceDropsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTrendingTitle": "Trending now",
+  "homeTrendingSubtitle": "What people are buying this week",
+  "homeTrendingInCategory": "Trending in {category}",
+  "@homeTrendingInCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSeeAll": "See all",
+  "homeNothingTrending": "Nothing trending in {category} yet.",
+  "@homeNothingTrending": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeForYouTitle": "For you",
+  "homeForYouSubtitle": "Picked from all three stores",
+  "homeMoreInCategory": "More in {category}",
+  "@homeMoreInCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLookPieces": "{count, plural, =1{{count} piece} other{{count} pieces}}",
+  "@homeLookPieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLookStores": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@homeLookStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHeroEyebrow": "The Outfit Builder",
+  "homeHeroTitle": "Your whole look, one press away.",
+  "homeHeroBody": "Search Amazon.com.tr, Trendyol and Shein at once. Tap clothes to dress the model, then buy every piece from the store that has it cheapest.",
+  "homeDressTheModel": "Dress the model",
+  "homeBrowseTrending": "Browse trending",
+  "homePricesFrom": "Prices from",
+  "homeBuyTheLook": "Buy the look",
+  "homeBuyTheLookSemantic": "Buy the look, {summary}, {price}",
+  "@homeBuyTheLookSemantic": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOnTheModel": "On the model",
+  "homeTotal": "Total",
+  "homeMobileHeroTitle": "Dress the model. Buy the whole look.",
+  "homeTryIt": "Try it",
+  "homeCollectionSemantic": "{title} collection. {subtitle}",
+  "@homeCollectionSemantic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
+  "homeShopTheEdit": "Shop the edit",
+  "homeNoPriceDrops": "No price drops right now.",
+  "homePriceDropSemantic": "{product}, now {price}, was {oldPrice}",
+  "@homePriceDropSemantic": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "oldPrice": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAllOf": "All {name}",
+  "@searchAllOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchBestSellersIn": "Best sellers in {place}",
+  "@searchBestSellersIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchBestSellersSubtitle": "What shoppers buy most across all three stores",
+  "searchPlaceSubcategory": "{category} {subcategory}",
+  "@searchPlaceSubcategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleQuery": "“{query}”",
+  "@searchTitleQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleQueryIn": "“{query}” in {place}",
+  "@searchTitleQueryIn": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleAll": "Search all three stores",
+  "searchSearching": "Searching Amazon.com.tr, Trendyol and Shein…",
+  "searchSummaryBrowse": "{count, plural, =1{{count} product} other{{count} products}} from Amazon.com.tr, Trendyol and Shein, trending first.",
+  "@searchSummaryBrowse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSummaryBrowseIn": "{count, plural, =1{{count} product} other{{count} products}} in {place} from Amazon.com.tr, Trendyol and Shein, trending first.",
+  "@searchSummaryBrowseIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSummaryResults": "{count, plural, =1{{count} result} other{{count} results}} across Amazon.com.tr, Trendyol and Shein.",
+  "@searchSummaryResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSummaryResultsIn": "{count, plural, =1{{count} result} other{{count} results}} in {place} across Amazon.com.tr, Trendyol and Shein.",
+  "@searchSummaryResultsIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEyebrowShop": "Shop",
+  "searchRecent": "Recent searches",
+  "searchClear": "Clear",
+  "searchClearRecent": "Clear recent searches",
+  "searchAgain": "Search {query} again",
+  "@searchAgain": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchPopular": "Popular searches",
+  "searchCategoryChip": "Category {name}",
+  "@searchCategoryChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSubcategoryChip": "Subcategory {name}",
+  "@searchSubcategoryChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchStoreChip": "Store {name}",
+  "@searchStoreChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchOnSale": "On sale",
+  "searchFilters": "Filters",
+  "searchFiltersCount": "Filters ({count})",
+  "@searchFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchClearAll": "Clear all",
+  "searchNoMatchTitle": "Nothing matches those filters",
+  "searchNoResultsTitle": "No results for “{query}”",
+  "@searchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMatchMessage": "Try removing a filter to see more from all three stores.",
+  "searchNoResultsMessage": "Check the spelling, or try a broader word like “shirt” or “bag”.",
+  "searchClearFilters": "Clear filters",
+  "searchBrowseEverything": "Browse everything",
+  "searchSortBy": "Sort by",
+  "searchFilterCategory": "Category",
+  "searchFilterDeals": "Deals",
+  "searchFilterOnSale": "On sale or price dropped",
+  "searchOptionResults": "{label}, {count, plural, =1{{count} result} other{{count} results}}",
+  "@searchOptionResults": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoResultsButton": "No results",
+  "searchShowResults": "Show {count, plural, =1{{count} result} other{{count} results}}",
+  "@searchShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSort": "Sort",
+  "searchSortValue": "Sort: {sort}",
+  "@searchSortValue": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortBySemantic": "Sort by, {sort}",
+  "@searchSortBySemantic": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTermJeans": "Jeans",
+  "@searchTermJeans": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermDresses": "Dresses",
+  "@searchTermDresses": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermSneakers": "Sneakers",
+  "@searchTermSneakers": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermOvershirt": "Overshirt",
+  "@searchTermOvershirt": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermEarbuds": "Earbuds",
+  "@searchTermEarbuds": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermAirFryer": "Air fryer",
+  "@searchTermAirFryer": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchLoadErrorTitle": "Couldn’t load products",
+  "searchLoadErrorMessage": "Check your connection and try again.",
+  "searchShowMore": "Show more",
+  "searchLoadMoreError": "Couldn’t load more products.",
+  "searchShowingOf": "Showing {shown} of {total}",
+  "@searchShowingOf": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFilterGender": "Gender",
+  "infoLastUpdated": "Last updated {date}",
+  "@infoLastUpdated": {
+    "description": "Above a policy; date is already formatted for the language, e.g. 26 November 2026.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "infoBack": "Back",
+  "infoAboutEyebrow": "About",
+  "infoAboutTitle": "Shopping in one press",
+  "infoAboutIntro": "OnePress puts Amazon.com.tr, Trendyol and Shein in one search, so you can compare prices in Turkish lira and build a whole outfit without opening three apps.",
+  "infoAboutWhatHeading": "What we do",
+  "infoAboutWhatBody": "Search once and see matching products from all three stores side by side. Dress the model in the Outfit Builder to see how pieces go together, then buy each one from the store that sells it.",
+  "infoAboutNotHeading": "What we don’t do",
+  "infoAboutNotBody": "OnePress is not a shop. We don’t take payments, hold stock or ship orders. When you buy, you check out on the store’s own site, and that store handles payment, delivery and returns.",
+  "infoAboutPaidHeading": "How we’re paid",
+  "infoAboutPaidBody": "Some links to stores are affiliate links. If you buy after following one, the store may pay us a small commission. It never changes the price you pay, and it never decides which store we show first.",
+  "infoAboutTurkeyHeading": "Based in Turkey",
+  "infoAboutTurkeyBody": "OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).",
+  "infoContactEyebrow": "Contact",
+  "infoContactTitle": "Get in touch",
+  "infoContactIntro": "Questions, feedback or a partnership idea? Email us and a person will reply within two working days.",
+  "@infoContactIntro": {
+    "description": "Contact page intro. 'Within two working days' is how quickly we aim to answer emails."
+  },
+  "infoContactOrderHeading": "About an order",
+  "infoContactOrderBody": "Orders are placed with the store, not with OnePress, so the store can help fastest with payment, delivery, sizes and returns. Look for the help or contact link on the store’s site.",
+  "infoContactDataHeading": "Your data",
+  "infoContactDataBody": "To ask what we hold about you or to have it deleted, email us from the address on your OnePress account.",
+  "infoContactEmailUs": "Email us",
+  "infoContactCopyAddress": "Copy address",
+  "infoContactCopied": "Email address copied",
+  "infoPrivacyEyebrow": "Privacy Policy",
+  "infoPrivacyTitle": "Your privacy",
+  "infoPrivacyIntro": "This policy explains what OnePress keeps about you, where it is kept and what happens when you follow a link to a store.",
+  "infoPrivacyKeepHeading": "What we keep",
+  "infoPrivacyKeepBody": "To remember your choices between visits, OnePress stores:",
+  "infoPrivacyKeepAccount": "Your name and email, if you create an account.",
+  "infoPrivacyKeepItems": "Items you save, looks you build and your recent searches.",
+  "infoPrivacyKeepSettings": "Settings such as dark mode, sizes, preferred stores and price-drop alerts.",
+  "infoPrivacyWhereHeading": "Where it is kept",
+  "infoPrivacyWhereBody": "This information is saved in your browser or on your device. Clearing your browser or app data removes all of it; logging out removes your sign-in. We do not sell it, and we do not share it with advertisers.",
+  "infoPrivacyLinksHeading": "Links to stores",
+  "infoPrivacyLinksBody": "When you open a product on Amazon.com.tr, Trendyol or Shein, you leave OnePress. The store may set its own cookies, including an affiliate cookie that tells it OnePress sent you. What happens next is covered by that store’s privacy policy.",
+  "infoPrivacyChoicesHeading": "Your choices",
+  "infoPrivacyChoicesBody": "You can use OnePress as a guest without an account. You can ask us what we hold about you, or ask us to delete it, by emailing {email}.",
+  "@infoPrivacyChoicesBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoPrivacyChangesHeading": "Changes",
+  "infoPrivacyChangesBody": "If this policy changes, we will update the date at the top of this page.",
+  "infoTermsEyebrow": "Terms of Use",
+  "infoTermsTitle": "Terms of use",
+  "infoTermsIntro": "By using OnePress you agree to these terms. Please read them together with our Privacy Policy.",
+  "infoTermsServiceHeading": "Our service",
+  "infoTermsServiceBody": "OnePress helps you find and compare products sold by Amazon.com.tr, Trendyol and Shein. We are not the seller of any product and are not a party to your purchase.",
+  "infoTermsPricesHeading": "Prices and stock",
+  "infoTermsPricesBody": "We show prices and availability as we last saw them. Stores change them often, so the price and stock on the store’s site at checkout are the ones that apply.",
+  "infoTermsBuyingHeading": "Buying from a store",
+  "infoTermsBuyingBody": "Payment, delivery, returns, refunds and warranties are handled by the store you buy from, under that store’s own terms.",
+  "infoTermsAccountHeading": "Your account",
+  "infoTermsAccountBody": "Keep your login details private. You are responsible for activity on your account. You can stop using OnePress at any time.",
+  "infoTermsFairUseHeading": "Fair use",
+  "infoTermsFairUseBody": "Don’t misuse OnePress, for example by copying the catalogue in bulk, interfering with the site or using it for anything unlawful.",
+  "infoTermsLiabilityHeading": "Liability",
+  "infoTermsLiabilityBody": "OnePress is provided as it is. We work to keep it accurate and available but cannot promise it will always be. We are not responsible for products, orders or services provided by stores.",
+  "infoTermsContactHeading": "Contact",
+  "infoTermsContactBody": "Questions about these terms: {email}.",
+  "@infoTermsContactBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "infoAffiliateEyebrow": "Affiliate disclosure",
+  "infoAffiliateTitle": "How OnePress is paid",
+  "infoAffiliateIntro": "OnePress is free to use. We are paid through affiliate links, and we want you to know exactly how that works.",
+  "infoAffiliateLinksHeading": "Affiliate links",
+  "infoAffiliateLinksBody": "Many “Buy on …” buttons and store links on OnePress are affiliate links. If you follow one and buy something, the store may pay us a commission. You pay the same price either way.",
+  "infoAffiliateAmazonHeading": "Amazon Associates",
+  "infoAffiliateAmazonBody": "As an Amazon Associate, we earn from qualifying purchases.",
+  "@infoAffiliateAmazonBody": {
+    "description": "The sentence Amazon Associates requires members to display. English must match OPSite.amazonDisclosure exactly."
+  },
+  "infoAffiliateOtherHeading": "Other stores",
+  "infoAffiliateOtherBody": "OnePress may also take part in affiliate programmes run by Trendyol and Shein, or by networks that work with them.",
+  "infoAffiliateFairHeading": "Our results stay fair",
+  "infoAffiliateFairBody": "Commissions never change which products we show or the order of prices. The cheapest offer is marked as the best price, whichever store it comes from.",
+  "outfitPieceUnavailable": "That piece isn't available to try on any more.",
+  "outfitLookCleared": "Look cleared",
+  "outfitUndo": "Undo",
+  "outfitLookSaved": "{name} saved",
+  "@outfitLookSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitLookAlreadySaved": "{name} is already saved",
+  "@outfitLookAlreadySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitView": "View",
+  "outfitLookName": "Look {number}",
+  "@outfitLookName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitLoadErrorTitle": "Couldn't load the wardrobe",
+  "outfitLoadErrorMessage": "Check your connection and try again.",
+  "outfitTryAgain": "Try again",
+  "outfitDressTheModel": "Dress the model.",
+  "outfitShuffle": "Shuffle a look",
+  "outfitClear": "Clear the look",
+  "outfitBuilderTitle": "Outfit Builder",
+  "outfitIntro": "Tap a top, bottom and shoes to try them on. Every piece is priced at the store that sells it cheapest, so the whole look costs as little as it can.",
+  "outfitOnTheModel": "On the model",
+  "outfitNothingOnYet": "Nothing on yet",
+  "outfitWholeLook": "Whole look",
+  "outfitBuyTheLook": "Buy the look",
+  "outfitTapAPiece": "Tap a piece below",
+  "outfitNoneOn": "None on",
+  "outfitWearing": "Wearing {title}",
+  "@outfitWearing": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitAddTop": "Add a top or dress",
+  "outfitAddBottom": "Add a bottom",
+  "outfitAddShoes": "Add shoes",
+  "outfitListSeparator": ", ",
+  "outfitListAnd": "{items} and {last}",
+  "@outfitListAnd": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceTileOn": "{title}, {price} on {store}, on the model, tap to take off",
+  "@outfitPieceTileOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceTileOff": "{title}, {price} on {store}, tap to try on",
+  "@outfitPieceTileOff": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitSale": "Sale",
+  "outfitYourLook": "Your look",
+  "outfitNothingOnModel": "Nothing on the model yet.",
+  "outfitSaves": "Saves {amount}",
+  "@outfitSaves": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitEachPieceFrom": "Each piece from its cheapest store: {stores}.",
+  "@outfitEachPieceFrom": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitSaved": "Saved",
+  "outfitSaveLook": "Save look",
+  "outfitPieceRowSemantics": "{title}, {price} on {store}. Open details",
+  "@outfitPieceRowSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitTakeOff": "Take off {title}",
+  "@outfitTakeOff": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceCount": "{count, plural, =1{{count} piece} other{{count} pieces}}",
+  "@outfitPieceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitStoreCount": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@outfitStoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitBuySheetIntro": "Each piece opens on the store that sells it cheapest. You check out on their site.",
+  "outfitBuyPieceSemantics": "Buy {title} on {store}, opens in a new tab",
+  "@outfitBuyPieceSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPhotoDress": "Dress",
+  "outfitPhotoTop": "Top",
+  "outfitPhotoBottom": "Bottom",
+  "outfitPhotoShoes": "Shoes",
+  "outfitNoTopYet": "No top yet",
+  "outfitNoBottomYet": "No bottom yet",
+  "outfitNoShoesYet": "No shoes yet",
+  "outfitPhotoSemantics": "{label}: {name}, photo. Opens the product",
+  "@outfitPhotoSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitBaseLayers": "base layers",
+  "modelLabel": "Model",
+  "modelSkinTone": "Skin tone",
+  "modelSkinToneOption": "{tone} skin tone",
+  "@modelSkinToneOption": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHaircut": "Haircut",
+  "modelHairColour": "Hair colour",
+  "modelHairOption": "{colour} hair",
+  "@modelHairOption": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHijabColour": "Hijab colour",
+  "modelHijabOption": "{colour} hijab",
+  "@modelHijabOption": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHijab": "Hijab",
+  "modelSunglasses": "Sunglasses",
+  "modelJewellery": "Jewellery",
+  "modelDescribeHair": "{figure} model with {tone} skin tone and {colour} {cut} hair, wearing {outfit}",
+  "@modelDescribeHair": {
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      },
+      "tone": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      },
+      "outfit": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDescribeHijab": "{figure} model with {tone} skin tone and a {colour} hijab, wearing {outfit}",
+  "@modelDescribeHijab": {
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      },
+      "tone": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "outfit": {
+        "type": "String"
+      }
+    }
+  },
+  "modelWithSunglasses": "{description}, sunglasses",
+  "@modelWithSunglasses": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "modelWithJewellery": "{description}, jewellery",
+  "@modelWithJewellery": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitAddJacket": "Add a jacket",
+  "outfitAddAccessory": "Add a bag or watch",
+  "outfitPhotoJacket": "Jacket",
+  "outfitPhotoAccessory": "Accessory",
+  "outfitNoJacketYet": "No jacket yet",
+  "outfitNoAccessoryYet": "No accessory yet",
+  "outfitPreviewComingSoon": "Preview coming soon",
+  "@outfitPreviewComingSoon": {
+    "description": "Under a piece in \"Your look\" that has no picture on the model yet."
+  },
+  "commonBack": "Back",
+  "commonSave": "Save",
+  "commonView": "View",
+  "commonCompare": "Compare",
+  "commonTryOn": "Try on",
+  "commonTryAgain": "Try again",
+  "deferredLoadErrorTitle": "This page didn’t load",
+  "deferredLoadErrorMessage": "Check your connection and try again.",
+  "commonClose": "Close",
+  "commonOr": "or",
+  "commonSearch": "Search",
+  "commonSearchStoresHint": "Search Amazon.com.tr, Trendyol and Shein",
+  "commonClearSearch": "Clear search",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "commonPriceDropped": "Price dropped",
+  "commonSale": "Sale",
+  "commonBuyOn": "Buy on {store}",
+  "@commonBuyOn": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonBuyOnFor": "Buy on {store} for {price}",
+  "@commonBuyOnFor": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRemoveItem": "Remove {name}",
+  "@commonRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonButtonLoading": "{label}, loading",
+  "@commonButtonLoading": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "commonButtonDone": "{label}, done",
+  "@commonButtonDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "commonFromStore": "From {store}",
+  "@commonFromStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPriceLabel": "Price {price}",
+  "@commonPriceLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPriceOnSaleLabel": "Price {price}, was {was}, {pct} percent off",
+  "@commonPriceOnSaleLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPercentOff": "-{pct}%",
+  "@commonPercentOff": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRatedOutOf5": "Rated {rating} out of 5",
+  "@commonRatedOutOf5": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRatedOutOf5WithReviews": "Rated {rating} out of 5 from {count, plural, =1{{count} review} other{{count} reviews}}",
+  "@commonRatedOutOf5WithReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonThousands": "{value}k",
+  "@commonThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "commonEndsIn": "Ends in {hours} hours {minutes} minutes",
+  "@commonEndsIn": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commonBestSellerNumber": "Best seller number {rank}",
+  "@commonBestSellerNumber": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "commonStoreCount": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@commonStoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonProductCardLabel": "{name}, {price} on {store}",
+  "@commonProductCardLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonProductCardLabelDropped": "{name}, {price} on {store}, price dropped",
+  "@commonProductCardLabelDropped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonProfilePicture": "{name}, profile picture",
+  "@commonProfilePicture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productCopyLink": "Copy link",
+  "productLinkCopied": "Link copied.",
+  "productRemoveFromSaved": "Remove from Saved",
+  "productSavedToast": "Saved. Find it any time in Saved.",
+  "productRemovedToast": "Removed from Saved.",
+  "productBreadcrumb": "Home  /  {category}  /  {subcategory}  /  {title}",
+  "@productBreadcrumb": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "productNotFoundTitle": "We couldn’t find that product",
+  "productNotFoundMessage": "It may have sold out everywhere or the link is out of date. Try searching for it instead.",
+  "productBackToHome": "Back to home",
+  "productViewFront": "Front view",
+  "productViewCloseUp": "Close-up",
+  "productViewAngled": "Angled view",
+  "productArtLabel": "{title}, {view}",
+  "@productArtLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "productShowReviews": "Show reviews",
+  "productCheapestAt": "Cheapest at",
+  "productSoldBy": "Sold by",
+  "productOutOfStores": "out of {count, plural, =1{{count} store} other{{count} stores}}",
+  "@productOutOfStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPriceDownFrom": "Down {amount} from {previous}",
+  "@productPriceDownFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "productDealEndsIn": "Deal ends in",
+  "productColourLabel": "Colour: ",
+  "productSize": "Size",
+  "productSizeOption": "Size {size}",
+  "@productSizeOption": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "productConfirmSize": "You’ll confirm your size on the store’s site.",
+  "productTryOnModel": "Try it on the model",
+  "productDeliveryNote": "You pay and get delivery from the store itself. OnePress just finds you the best price.",
+  "productComparePrices": "Compare prices",
+  "productSamePiecePrices": "Same piece, {count, plural, =1{{count} price} other{{count} prices}}.",
+  "@productSamePiecePrices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productWhereToBuy": "Where to buy it.",
+  "productSavingNote": "Buying at {store} saves you {amount} compared with {other}.",
+  "@productSavingNote": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "productPricesNote": "Prices in Turkish lira.",
+  "productCheapest": "Cheapest",
+  "productVisitStore": "Visit store",
+  "productNotSoldHere": "Not sold here",
+  "productTabDetails": "Details",
+  "productTabReviews": "Reviews",
+  "productTabSpecs": "Specs",
+  "productSpecBrand": "Brand",
+  "productSpecCategory": "Category",
+  "productSpecSoldAt": "Sold at",
+  "productReviewsAcrossStores": "{count, plural, =1{{count} review across all stores} other{{count} reviews across all stores}}",
+  "@productReviewsAcrossStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productReviewsNote": "Reviews are written by shoppers on each store’s site. Read them there before you buy.",
+  "productReviewsOn": "Reviews on {store}",
+  "@productReviewsOn": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "productStyleIt": "Style it",
+  "productMoreLikeThis": "More like this",
+  "productCompleteTheLook": "Complete the look",
+  "productYouMightLike": "You might also like",
+  "productAtStore": "at {store}",
+  "@productAtStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "productBuy": "Buy",
+  "compareLoadErrorTitle": "Couldn’t load these products",
+  "compareLoadErrorMessage": "Check your connection and try again.",
+  "comparePickTitle": "Pick 2 or 3 products to compare",
+  "comparePickMessage": "In search results, tap the compare button on each product, then tap Compare.",
+  "compareGoToSearch": "Go to search",
+  "compareSideBySide": "Side by side",
+  "compareIntro": "Every store’s price in Turkish lira. The best value in each row is highlighted.",
+  "compareDifferentTypesNote": "These items are different types, so prices aren’t directly comparable.",
+  "compareRowBestPrice": "Best price",
+  "compareLowestPrice": "Lowest price",
+  "compareRowRating": "Rating",
+  "compareRatingReviews": "{count, plural, =1{{rating} · {count} review} other{{rating} · {count} reviews}}",
+  "@compareRatingReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareRowCategory": "Category",
+  "compareRowColours": "Colours",
+  "compareRowSizes": "Sizes",
+  "compareBuyTitleOnFor": "Buy {title} on {store} for {price}",
+  "@compareBuyTitleOnFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "compareTryTitleOnModel": "Try {title} on the model",
+  "@compareTryTitleOnModel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "compareAddProductHint": "Add a product to compare",
+  "compareAddProduct": "Add a product",
+  "compareLimitToast": "You can compare up to {max} products. Untick one first.",
+  "@compareLimitToast": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareProductLabel": "Compare {name}",
+  "@compareProductLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "compareRemoveFrom": "Remove from compare",
+  "compareAddTo": "Add to compare",
+  "compareRemoveNamed": "Remove {name} from compare",
+  "@compareRemoveNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "compareSelectedCount": "{count} of {max} selected",
+  "@compareSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareReady": "Ready to compare",
+  "comparePickMore": "Pick {count} more to compare",
+  "@comparePickMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareClear": "Clear compare",
+  "compareTray": "Compare tray",
+  "productLoadErrorTitle": "This product didn’t load",
+  "productPriceUpdated": "Updated {time}",
+  "@productPriceUpdated": {
+    "description": "Next to a price: when the store's price was last checked. time is a date and time such as 3 Dec, 14:05.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "productOutOfStock": "Out of stock",
+  "catWomen": "Women",
+  "catMen": "Men",
+  "catTech": "Tech",
+  "catHome": "Home",
+  "genderWomen": "Women",
+  "genderMen": "Men",
+  "genderUnisex": "Unisex",
+  "subWomenDresses": "Dresses",
+  "subWomenJeans": "Jeans",
+  "subWomenActivewear": "Activewear",
+  "subWomenHandbags": "Handbags",
+  "subWomenShoes": "Shoes",
+  "subWomenCoats": "Coats & Jackets",
+  "subWomenSwimwear": "Swimwear",
+  "subWomenBeauty": "Beauty",
+  "subMenJeans": "Jeans",
+  "subMenShirts": "Shirts & Tees",
+  "subMenOvershirts": "Overshirts",
+  "subMenSportswear": "Sportswear",
+  "subMenShoes": "Shoes",
+  "subMenWatches": "Watches",
+  "subMenAccessories": "Wallets & Accessories",
+  "subMenGrooming": "Grooming",
+  "subTechAudio": "Earbuds & Headphones",
+  "subTechSmartwatches": "Smartwatches",
+  "subTechPhoneAccessories": "Phone Accessories",
+  "subTechChargers": "Chargers & Power Banks",
+  "subTechSpeakers": "Speakers",
+  "subHomeLamps": "Lamps",
+  "subHomeBedding": "Bedding",
+  "subHomeKitchen": "Kitchen",
+  "subHomeStorage": "Storage",
+  "subHomeDecor": "Decor & Candles",
+  "sortRelevance": "Best match",
+  "sortPriceLow": "Price: low to high",
+  "sortPriceHigh": "Price: high to low",
+  "sortRating": "Top rated",
+  "slotBottom": "Bottoms",
+  "slotTop": "Tops & dresses",
+  "slotShoes": "Shoes",
+  "garmentShirt": "Shirt",
+  "garmentTee": "Tee",
+  "garmentKnit": "Knit",
+  "garmentDress": "Dress",
+  "garmentRobe": "Abaya / robe",
+  "garmentTrousers": "Trousers",
+  "garmentSkirt": "Skirt",
+  "garmentShorts": "Shorts",
+  "garmentSneakers": "Sneakers",
+  "garmentBoots": "Boots",
+  "skinLight": "Light",
+  "skinLightMedium": "Light medium",
+  "skinMedium": "Medium",
+  "skinMediumDeep": "Medium deep",
+  "skinDeep": "Deep",
+  "figureWoman": "Woman",
+  "figureMan": "Man",
+  "hairBlack": "Black",
+  "hairBrunette": "Brunette",
+  "hairBlonde": "Blonde",
+  "hairAuburn": "Auburn",
+  "hairPlatinum": "Platinum",
+  "hairstyleLong": "Long",
+  "hairstyleBob": "Bob",
+  "hairstyleShort": "Short",
+  "hairstyleMedium": "Medium",
+  "hairstylePonytail": "Ponytail",
+  "hairstyleBraid": "Braid",
+  "hairstyleSwept": "Swept",
+  "hairstyleAfro": "Afro",
+  "colourEcru": "Ecru",
+  "colourWhite": "White",
+  "colourBlack": "Black",
+  "colourCamel": "Camel",
+  "colourDenim": "Denim",
+  "colourStone": "Stone",
+  "colourOlive": "Olive",
+  "colourNavy": "Navy",
+  "colourSand": "Sand",
+  "colourSage": "Sage",
+  "colourRust": "Rust",
+  "colourBlush": "Blush",
+  "colourCocoa": "Cocoa",
+  "colourSilver": "Silver",
+  "colourGold": "Gold",
+  "colourAmber": "Amber",
+  "colourCharcoal": "Charcoal",
+  "colourTerracotta": "Terracotta",
+  "colourEmerald": "Emerald",
+  "colourBurgundy": "Burgundy",
+  "colourLilac": "Lilac",
+  "colourIvory": "Ivory",
+  "styleMinimal": "Minimal",
+  "styleClassic": "Classic",
+  "styleSmartCasual": "Smart casual",
+  "styleStreetwear": "Streetwear",
+  "styleModest": "Modest",
+  "styleAthleisure": "Athleisure",
+  "styleBoho": "Boho",
+  "slotJacket": "Jackets",
+  "slotAccessory": "Accessories",
+  "commonLoading": "Loading",
+  "siteMaintenanceTitle": "We'll be right back",
+  "siteMaintenanceBody": "OnePress is being updated. Please try again in a little while.",
+  "siteCookieText": "OnePress uses your browser's storage to remember your settings and to count visits without personal data.",
+  "siteCookieOk": "OK",
+  "siteCookieMore": "Privacy",
+  "siteNewsletterTitle": "Deals in your inbox",
+  "siteNewsletterBody": "Price drops and new coupons, about once a week. Unsubscribe any time.",
+  "siteNewsletterButton": "Subscribe",
+  "siteNewsletterConsent": "I agree to receive emails from OnePress and have read the privacy notice.",
+  "siteNewsletterThanks": "Thanks! You're subscribed.",
+  "siteNewsletterNeedConsent": "Please tick the box to agree first.",
+  "siteContactTitle": "Send us a message",
+  "siteContactName": "Your name",
+  "siteContactSubject": "Subject",
+  "siteContactMessage": "Message",
+  "siteContactSend": "Send",
+  "siteContactSent": "Thanks! We'll answer by email.",
+  "siteContactNeedMessage": "Please write a message.",
+  "siteSendFailed": "That didn't work. Please try again.",
+  "siteCouponsTitle": "Coupons and deals",
+  "siteCouponsSubtitle": "Codes and offers from the stores, checked by us.",
+  "siteCouponCopy": "Copy code",
+  "siteCouponCopied": "Code copied",
+  "siteCouponEnds": "Ends {date}",
+  "siteCouponOpen": "Go to store",
+  "siteFeaturedTitle": "Our picks",
+  "siteFeaturedSubtitle": "Chosen by the OnePress team.",
+  "siteCampaignEndedTitle": "This campaign has ended",
+  "siteCampaignEndedBody": "Have a look at today's trending products instead.",
+  "siteFaq": "FAQ",
+  "@siteCouponEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

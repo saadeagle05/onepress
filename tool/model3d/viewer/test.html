@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Dev harness for the 3D viewer. From the project root:
+       python3 -m http.server 8123
+     then open http://localhost:8123/tool/model3d/viewer/test.html?gender=woman -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#FAF8F6;font:13px system-ui}#v{width:100%;height:100%}
+#bar{position:fixed;left:6px;top:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px}button{font:12px system-ui}</style></head>
+<body><div id="v"></div><div id="bar"></div>
+<script src="../../../web/model3d/viewer.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const LOOKS = {
+  woman: [
+    {hair:'long', garments:[]},
+    {hair:'ponytail', garments:[{template:'tshirt',color:'#f2efe8',pattern:'stripes'},{template:'jeans_straight',color:'#5E7491',pattern:'denim'},{template:'sneakers',color:'#f4f4f2'}]},
+    {hair:'long', garments:[{template:'dress',color:'#6E2A36',pattern:'floral'},{template:'blazer',color:'#262626'},{template:'heels',color:'#1c1c1c'}]},
+    {hair:'bob', garments:[{template:'hoodie',color:'#9AA58B'},{template:'skirt',color:'#B7895D',pattern:'check'},{template:'boots',color:'#6A4A3A'}]},
+  ],
+  man: [
+    {hair:'short', garments:[]},
+    {hair:'short', garments:[{template:'tshirt',color:'#262626'},{template:'jeans_straight',color:'#8FA6C1',pattern:'denim'},{template:'sneakers',color:'#f4f4f2'}]},
+    {hair:'textured', garments:[{template:'shirt',color:'#F7F5F0',pattern:'check'},{template:'trousers',color:'#2E3B53'},{template:'blazer',color:'#B7895D'},{template:'boots',color:'#3b2a20'}]},
+    {hair:'swept', garments:[{template:'hoodie',color:'#B3563B'},{template:'shorts',color:'#CDC3B2'},{template:'sneakers',color:'#2E3B53'}]},
+  ]};
+const gender = q.get('gender') || 'woman';
+const tones = ['light','light_medium','medium','medium_deep','deep'];
+const state = {gender, skinTone: q.get('tone') || 'light', hairColor: q.get('hairColor') || '#1e1e1e', look: +(q.get('look')||0)};
+window.events = [];
+const v = window.viewer = OnePress3D.create(document.getElementById('v'), {
+  base: '../../../assets/models/', reduceMotion: q.has('still'), onEvent: (e) => { window.events.push(e); document.title = e; }});
+function push(){ const L = LOOKS[state.gender][state.look]; v.update({gender: state.gender, skinTone: state.skinTone, hairColor: state.hairColor, hair: L.hair, garments: L.garments}); }
+window.setLook = (i) => { state.look = i; push(); };
+window.setTone = (t) => { state.skinTone = t; push(); };
+const bar = document.getElementById('bar');
+if (!q.has('clean')) {
+  LOOKS[gender].forEach((_, i) => { const b = document.createElement('button'); b.textContent = 'Look ' + i; b.onclick = () => setLook(i); bar.appendChild(b); });
+  tones.forEach((t) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => setTone(t); bar.appendChild(b); });
+  ['turn','look_down','hand_on_hip','weight_shift'].forEach((m) => { const b = document.createElement('button'); b.textContent = m; b.onclick = () => v.cue(m); bar.appendChild(b); });
+}
+push();
+</script></body></html>

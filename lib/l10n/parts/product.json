@@ -1,0 +1,435 @@
+{
+  "@@locale": "en",
+  "commonBack": "Back",
+  "commonSave": "Save",
+  "commonView": "View",
+  "commonCompare": "Compare",
+  "commonTryOn": "Try on",
+  "commonTryAgain": "Try again",
+  "deferredLoadErrorTitle": "This page didn’t load",
+  "deferredLoadErrorMessage": "Check your connection and try again.",
+  "commonClose": "Close",
+  "commonOr": "or",
+  "commonSearch": "Search",
+  "commonSearchStoresHint": "Search Amazon.com.tr, Trendyol and Shein",
+  "commonClearSearch": "Clear search",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "commonPriceDropped": "Price dropped",
+  "commonSale": "Sale",
+  "commonBuyOn": "Buy on {store}",
+  "@commonBuyOn": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonBuyOnFor": "Buy on {store} for {price}",
+  "@commonBuyOnFor": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRemoveItem": "Remove {name}",
+  "@commonRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonButtonLoading": "{label}, loading",
+  "@commonButtonLoading": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "commonButtonDone": "{label}, done",
+  "@commonButtonDone": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "commonFromStore": "From {store}",
+  "@commonFromStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPriceLabel": "Price {price}",
+  "@commonPriceLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPriceOnSaleLabel": "Price {price}, was {was}, {pct} percent off",
+  "@commonPriceOnSaleLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "commonPercentOff": "-{pct}%",
+  "@commonPercentOff": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRatedOutOf5": "Rated {rating} out of 5",
+  "@commonRatedOutOf5": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRatedOutOf5WithReviews": "Rated {rating} out of 5 from {count, plural, =1{{count} review} other{{count} reviews}}",
+  "@commonRatedOutOf5WithReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonThousands": "{value}k",
+  "@commonThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "commonEndsIn": "Ends in {hours} hours {minutes} minutes",
+  "@commonEndsIn": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commonBestSellerNumber": "Best seller number {rank}",
+  "@commonBestSellerNumber": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "commonStoreCount": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@commonStoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonProductCardLabel": "{name}, {price} on {store}",
+  "@commonProductCardLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonProductCardLabelDropped": "{name}, {price} on {store}, price dropped",
+  "@commonProductCardLabelDropped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "commonProfilePicture": "{name}, profile picture",
+  "@commonProfilePicture": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productCopyLink": "Copy link",
+  "productLinkCopied": "Link copied.",
+  "productRemoveFromSaved": "Remove from Saved",
+  "productSavedToast": "Saved. Find it any time in Saved.",
+  "productRemovedToast": "Removed from Saved.",
+  "productBreadcrumb": "Home  /  {category}  /  {subcategory}  /  {title}",
+  "@productBreadcrumb": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "productNotFoundTitle": "We couldn’t find that product",
+  "productNotFoundMessage": "It may have sold out everywhere or the link is out of date. Try searching for it instead.",
+  "productBackToHome": "Back to home",
+  "productViewFront": "Front view",
+  "productViewCloseUp": "Close-up",
+  "productViewAngled": "Angled view",
+  "productArtLabel": "{title}, {view}",
+  "@productArtLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "productShowReviews": "Show reviews",
+  "productCheapestAt": "Cheapest at",
+  "productSoldBy": "Sold by",
+  "productOutOfStores": "out of {count, plural, =1{{count} store} other{{count} stores}}",
+  "@productOutOfStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPriceDownFrom": "Down {amount} from {previous}",
+  "@productPriceDownFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      }
+    }
+  },
+  "productDealEndsIn": "Deal ends in",
+  "productColourLabel": "Colour: ",
+  "productSize": "Size",
+  "productSizeOption": "Size {size}",
+  "@productSizeOption": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "productConfirmSize": "You’ll confirm your size on the store’s site.",
+  "productTryOnModel": "Try it on the model",
+  "productDeliveryNote": "You pay and get delivery from the store itself. OnePress just finds you the best price.",
+  "productComparePrices": "Compare prices",
+  "productSamePiecePrices": "Same piece, {count, plural, =1{{count} price} other{{count} prices}}.",
+  "@productSamePiecePrices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productWhereToBuy": "Where to buy it.",
+  "productSavingNote": "Buying at {store} saves you {amount} compared with {other}.",
+  "@productSavingNote": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "productPricesNote": "Prices in Turkish lira.",
+  "productCheapest": "Cheapest",
+  "productVisitStore": "Visit store",
+  "productNotSoldHere": "Not sold here",
+  "productTabDetails": "Details",
+  "productTabReviews": "Reviews",
+  "productTabSpecs": "Specs",
+  "productSpecBrand": "Brand",
+  "productSpecCategory": "Category",
+  "productSpecSoldAt": "Sold at",
+  "productReviewsAcrossStores": "{count, plural, =1{{count} review across all stores} other{{count} reviews across all stores}}",
+  "@productReviewsAcrossStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productReviewsNote": "Reviews are written by shoppers on each store’s site. Read them there before you buy.",
+  "productReviewsOn": "Reviews on {store}",
+  "@productReviewsOn": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "productStyleIt": "Style it",
+  "productMoreLikeThis": "More like this",
+  "productCompleteTheLook": "Complete the look",
+  "productYouMightLike": "You might also like",
+  "productAtStore": "at {store}",
+  "@productAtStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "productBuy": "Buy",
+  "compareLoadErrorTitle": "Couldn’t load these products",
+  "compareLoadErrorMessage": "Check your connection and try again.",
+  "comparePickTitle": "Pick 2 or 3 products to compare",
+  "comparePickMessage": "In search results, tap the compare button on each product, then tap Compare.",
+  "compareGoToSearch": "Go to search",
+  "compareSideBySide": "Side by side",
+  "compareIntro": "Every store’s price in Turkish lira. The best value in each row is highlighted.",
+  "compareDifferentTypesNote": "These items are different types, so prices aren’t directly comparable.",
+  "compareRowBestPrice": "Best price",
+  "compareLowestPrice": "Lowest price",
+  "compareRowRating": "Rating",
+  "compareRatingReviews": "{count, plural, =1{{rating} · {count} review} other{{rating} · {count} reviews}}",
+  "@compareRatingReviews": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareRowCategory": "Category",
+  "compareRowColours": "Colours",
+  "compareRowSizes": "Sizes",
+  "compareBuyTitleOnFor": "Buy {title} on {store} for {price}",
+  "@compareBuyTitleOnFor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "compareTryTitleOnModel": "Try {title} on the model",
+  "@compareTryTitleOnModel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "compareAddProductHint": "Add a product to compare",
+  "compareAddProduct": "Add a product",
+  "compareLimitToast": "You can compare up to {max} products. Untick one first.",
+  "@compareLimitToast": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareProductLabel": "Compare {name}",
+  "@compareProductLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "compareRemoveFrom": "Remove from compare",
+  "compareAddTo": "Add to compare",
+  "compareRemoveNamed": "Remove {name} from compare",
+  "@compareRemoveNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "compareSelectedCount": "{count} of {max} selected",
+  "@compareSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareReady": "Ready to compare",
+  "comparePickMore": "Pick {count} more to compare",
+  "@comparePickMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareClear": "Clear compare",
+  "compareTray": "Compare tray",
+  "productLoadErrorTitle": "This product didn’t load",
+  "productPriceUpdated": "Updated {time}",
+  "@productPriceUpdated": {
+    "description": "Next to a price: when the store's price was last checked. time is a date and time such as 3 Dec, 14:05.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "productOutOfStock": "Out of stock"
+}

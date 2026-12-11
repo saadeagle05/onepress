@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Who can read and write files in Cloud Storage.
+//
+// - public/…  product pictures, brand logos, banners, site logos. Anyone
+//   can read them (they appear in the shop). Only editors and above can
+//   upload, and only pictures under 5 MB.
+// - public/site/… (logos, favicon, share image): owners only.
+// - Everything else, including Firestore backups (kept in a separate
+//   bucket), is closed to the app.
+//
+// Admin roles are the same `role` claims as in firestore.rules.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function role() {
+      return request.auth != null ? request.auth.token.get('role', '') : '';
+    }
+
+    function adminOk() {
+      return role() in ['owner', 'manager', 'editor', 'support', 'viewer']
+        && request.auth.token.get('lockedUntil', 0) < request.time.toMillis()
+        && (!(role() in ['owner', 'manager'])
+            || request.auth.token.firebase.get('sign_in_second_factor', null) != null
+            || request.auth.token.get('mfaGraceUntil', 0) > request.time.toMillis());
+    }
+
+    function editors() {
+      return adminOk() && role() in ['owner', 'manager', 'editor'];
+    }
+
+    function picture() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(webp|png|jpeg|svg\\+xml|x-icon|vnd\\.microsoft\\.icon)');
+    }
+
+    match /public/site/{file=**} {
+      allow read: if true;
+      allow write: if adminOk() && role() == 'owner' && (request.resource == null || picture());
+    }
+
+    match /public/{folder}/{file=**} {
+      allow read: if true;
+      allow create, update: if editors() && folder != 'site' && picture();
+      allow delete: if editors() && folder != 'site';
+    }
+
+    match /{everything=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+"""OnePress 3D model build. Run headless from the project root:
+
+    blender -b --python-exit-code 1 -P tool/model3d/build_models.py -- woman --preview
+    blender -b --python-exit-code 1 -P tool/model3d/build_models.py -- man --preview
+
+Options after "--": the gender, then
+    --preview        render check images into tool/model3d/previews/
+    --only a,b       build only these garments (faster when adding one)
+    --no-export      skip writing the GLB
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import bpy  # noqa: E402
+from common import args, clear_scene, ensure_dirs, PREVIEW  # noqa: E402
+import humans  # noqa: E402
+import posing  # noqa: E402
+import preview  # noqa: E402
+import garments as G  # noqa: E402
+import catalog  # noqa: E402
+import export  # noqa: E402
+import json  # noqa: E402
+import numpy as np  # noqa: E402
+from common import OUT_MODELS  # noqa: E402
+
+a = args()
+gender = a[0] if a and not a[0].startswith("--") else "woman"
+only = a[a.index("--only") + 1].split(",") if "--only" in a else None
+ensure_dirs()
+clear_scene()
+
+rig, body, parts = humans.build_human(gender)
+height = max((body.matrix_world @ v.co).z for v in body.data.vertices)
+print("HEIGHT", gender, round(height, 3), "verts", len(body.data.vertices))
+
+# Garments are built on the rest pose.
+posing.reset(rig)
+info = G.BodyInfo(body, rig)
+built = {}
+for gid, (slot, genders, colour) in catalog.GARMENTS.items():
+    if gender not in genders or (only and gid not in only):
+        continue
+    obj = catalog.make_object(info, gid, gender, rig, colour)
+    built[gid] = obj
+    print("GARMENT", gid, len(obj.data.vertices))
+
+# Blazers and jackets sit clearly outside every top that can be worn under
+# them, so the shirt never shows through the sleeves or sides.
+inner_tops = [built[g] for g in ("tshirt", "shirt", "hoodie", "dress") if g in built]
+for gid, obj in built.items():
+    if catalog.GARMENTS[gid][0] == "outer" and inner_tops:
+        n = G.layer_over(info, obj, inner_tops, margin=0.005, z_max=info.z_neck - 0.03)
+        print("LAYER", gid, "pushed", n, "of", len(obj.data.vertices))
+
+base = posing.base_pose(rig, gender)
+core = (info.armw < 0.3) & (np.abs(info.co[:, 2] - (info.z_belly - 0.03)) < 0.015) & (info.co[:, 0] > 0)
+hip_info = {"hip_x": float(info.co[core][:, 0].max()), "hip_y": float(info.bone["pelvis"][0][1]),
+            "hip_z": float(info.z_belly - 0.03)}
+P = posing.key_poses(rig, gender, base, hip_info)
+
+# Heels: a raised heel under the shoe, and the pose the viewer puts the feet
+# in while they're worn (body lifted, feet tipped onto the balls).
+heel = None
+if "heels" in built:
+    lift = catalog.heel_pose(info, rig, base)
+    catalog.add_heels(info, rig, built["heels"], base, catalog.HEEL_ANGLE, lift)
+    heel = {"lift": round(lift, 4), "footAngle": catalog.HEEL_ANGLE}
+    print("HEELS lift", round(lift, 3), "foot angle", catalog.HEEL_ANGLE)
+    posing.apply(rig, base)
+
+
+def show(ids, hair=None):
+    for gid, o in built.items():
+        o.hide_render = gid not in ids
+    for style, h in parts["hairs"].items():
+        h.hide_render = style != (hair or next(iter(parts["hairs"])))
+
+
+if "--preview" in a:
+    cam = preview.setup()
+    looks = [("base", ["base_top", "base_bottom"], None)]
+    if gender == "woman":
+        looks += [("look1", ["tshirt", "jeans_straight", "sneakers"], "ponytail"),
+                  ("look2", ["dress", "blazer", "heels"], "long"),
+                  ("look3", ["hoodie", "skirt", "boots"], "bob"),
+                  ("look4", ["shirt", "trousers", "jacket", "sneakers"], "braid")]
+    else:
+        looks += [("look1", ["tshirt", "jeans_straight", "sneakers"], "short"),
+                  ("look2", ["shirt", "trousers", "blazer", "boots"], "textured"),
+                  ("look3", ["hoodie", "shorts", "sneakers"], "swept"),
+                  ("look4", ["base_top", "jeans_skinny", "jacket", "boots"], "afro")]
+    for name, ids, hair in looks:
+        if only and not all(i in built or i.startswith("base") for i in ids):
+            continue
+        show(ids, hair)
+        preview.frame(cam, height)
+        preview.render(os.path.join(PREVIEW, "%s_%s.png" % (gender, name)))
+    show(["base_top", "base_bottom"])
+    preview.frame(cam, height, zoom=4.5, center_z=height - 0.13)
+    preview.render(os.path.join(PREVIEW, gender + "_face.png"))
+    posing.update()
+    hp = rig.pose.bones["hand_l"].head
+    preview.frame(cam, height, zoom=6, center_z=hp.z - 0.05)
+    cam.location.x = hp.x
+    preview.render(os.path.join(PREVIEW, gender + "_hand.png"))
+
+if "--preview" in a:
+    # Key poses, to check the animations.
+    show(["tshirt", "jeans_straight", "sneakers"])
+    for k in ("shift", "hip", "turn", "look"):
+        posing.apply(rig, P[k])
+        preview.frame(cam, height)
+        preview.render(os.path.join(PREVIEW, "%s_pose_%s.png" % (gender, k)))
+    posing.apply(rig, base)
+
+if "--no-export" not in a:
+    posing.reset(rig)
+    actions = posing.bake_animations(rig, base, P)
+    export.tidy_materials(body, parts)
+    export.subdivide_body(body)
+    export.split_feet(body, info.z_ankle - 0.025)
+    for gid, o in built.items():
+        o["garment"] = gid
+    tones = export.skin_textures(gender, humans.SKIN_TONES[gender])
+    path = os.path.join(OUT_MODELS, gender + ".glb")
+    size = export.export_glb(gender, path)
+    print("EXPORTED", path, round(size / 1e6, 2), "MB")
+    manifest = {
+        "gender": gender,
+        "model": gender + ".glb",
+        "height": round(height, 3),
+        "hair": [h[0] for h in humans.BODIES[gender]["hair"]],
+        "skinTones": tones,
+        "animations": {k: v[0] for k, v in posing.ANIMS.items()},
+        "garments": {gid: {"node": "G_" + gid, "slot": catalog.GARMENTS[gid][0],
+                           "color": catalog.GARMENTS[gid][2]} for gid in built},
+        "heels": heel,
+    }
+    with open(os.path.join(OUT_MODELS, gender + ".json"), "w") as fh:
+        json.dump(manifest, fh, indent=1)
+
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(PREVIEW, gender + ".blend"))

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "777957898723",
+    "project_id": "onepress-1e688",
+    "storage_bucket": "onepress-1e688.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777957898723:android:0284756016c559aca448d6",
+        "android_client_info": {
+          "package_name": "com.onepress.onepress"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQUWWjeMGiYgfDVhu5f2y_uEjLITp45Qw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

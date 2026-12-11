@@ -1,0 +1,280 @@
+{
+  "outfitPieceUnavailable": "That piece isn't available to try on any more.",
+  "outfitLookCleared": "Look cleared",
+  "outfitUndo": "Undo",
+  "outfitLookSaved": "{name} saved",
+  "@outfitLookSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitLookAlreadySaved": "{name} is already saved",
+  "@outfitLookAlreadySaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitView": "View",
+  "outfitLookName": "Look {number}",
+  "@outfitLookName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitLoadErrorTitle": "Couldn't load the wardrobe",
+  "outfitLoadErrorMessage": "Check your connection and try again.",
+  "outfitTryAgain": "Try again",
+  "outfitDressTheModel": "Dress the model.",
+  "outfitShuffle": "Shuffle a look",
+  "outfitClear": "Clear the look",
+  "outfitBuilderTitle": "Outfit Builder",
+  "outfitIntro": "Tap a top, bottom and shoes to try them on. Every piece is priced at the store that sells it cheapest, so the whole look costs as little as it can.",
+  "outfitOnTheModel": "On the model",
+  "outfitNothingOnYet": "Nothing on yet",
+  "outfitWholeLook": "Whole look",
+  "outfitBuyTheLook": "Buy the look",
+  "outfitTapAPiece": "Tap a piece below",
+  "outfitNoneOn": "None on",
+  "outfitWearing": "Wearing {title}",
+  "@outfitWearing": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitAddTop": "Add a top or dress",
+  "outfitAddBottom": "Add a bottom",
+  "outfitAddShoes": "Add shoes",
+  "outfitListSeparator": ", ",
+  "outfitListAnd": "{items} and {last}",
+  "@outfitListAnd": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceTileOn": "{title}, {price} on {store}, on the model, tap to take off",
+  "@outfitPieceTileOn": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceTileOff": "{title}, {price} on {store}, tap to try on",
+  "@outfitPieceTileOff": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitSale": "Sale",
+  "outfitYourLook": "Your look",
+  "outfitNothingOnModel": "Nothing on the model yet.",
+  "outfitSaves": "Saves {amount}",
+  "@outfitSaves": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitEachPieceFrom": "Each piece from its cheapest store: {stores}.",
+  "@outfitEachPieceFrom": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitSaved": "Saved",
+  "outfitSaveLook": "Save look",
+  "outfitPieceRowSemantics": "{title}, {price} on {store}. Open details",
+  "@outfitPieceRowSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitTakeOff": "Take off {title}",
+  "@outfitTakeOff": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPieceCount": "{count, plural, =1{{count} piece} other{{count} pieces}}",
+  "@outfitPieceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitStoreCount": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@outfitStoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitBuySheetIntro": "Each piece opens on the store that sells it cheapest. You check out on their site.",
+  "outfitBuyPieceSemantics": "Buy {title} on {store}, opens in a new tab",
+  "@outfitBuyPieceSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitPhotoDress": "Dress",
+  "outfitPhotoTop": "Top",
+  "outfitPhotoBottom": "Bottom",
+  "outfitPhotoShoes": "Shoes",
+  "outfitNoTopYet": "No top yet",
+  "outfitNoBottomYet": "No bottom yet",
+  "outfitNoShoesYet": "No shoes yet",
+  "outfitPhotoSemantics": "{label}: {name}, photo. Opens the product",
+  "@outfitPhotoSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitBaseLayers": "base layers",
+  "modelLabel": "Model",
+  "modelSkinTone": "Skin tone",
+  "modelSkinToneOption": "{tone} skin tone",
+  "@modelSkinToneOption": {
+    "placeholders": {
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHaircut": "Haircut",
+  "modelHairColour": "Hair colour",
+  "modelHairOption": "{colour} hair",
+  "@modelHairOption": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHijabColour": "Hijab colour",
+  "modelHijabOption": "{colour} hijab",
+  "@modelHijabOption": {
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "modelHijab": "Hijab",
+  "modelSunglasses": "Sunglasses",
+  "modelJewellery": "Jewellery",
+  "modelDescribeHair": "{figure} model with {tone} skin tone and {colour} {cut} hair, wearing {outfit}",
+  "@modelDescribeHair": {
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      },
+      "tone": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "cut": {
+        "type": "String"
+      },
+      "outfit": {
+        "type": "String"
+      }
+    }
+  },
+  "modelDescribeHijab": "{figure} model with {tone} skin tone and a {colour} hijab, wearing {outfit}",
+  "@modelDescribeHijab": {
+    "placeholders": {
+      "figure": {
+        "type": "String"
+      },
+      "tone": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      },
+      "outfit": {
+        "type": "String"
+      }
+    }
+  },
+  "modelWithSunglasses": "{description}, sunglasses",
+  "@modelWithSunglasses": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "modelWithJewellery": "{description}, jewellery",
+  "@modelWithJewellery": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitAddJacket": "Add a jacket",
+  "outfitAddAccessory": "Add a bag or watch",
+  "outfitPhotoJacket": "Jacket",
+  "outfitPhotoAccessory": "Accessory",
+  "outfitNoJacketYet": "No jacket yet",
+  "outfitNoAccessoryYet": "No accessory yet",
+  "outfitPreviewComingSoon": "Preview coming soon",
+  "@outfitPreviewComingSoon": {
+    "description": "Under a piece in \"Your look\" that has no picture on the model yet."
+  }
+}

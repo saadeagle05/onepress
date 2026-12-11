@@ -1,0 +1,9 @@
+{
+  "name": "onepress-admin-tools",
+  "private": true,
+  "type": "module",
+  "description": "One-time admin set-up scripts (make the first owner).",
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

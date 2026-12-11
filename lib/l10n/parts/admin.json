@@ -1,0 +1,1082 @@
+{
+  "admLoading": "Loading…",
+  "admErrorTitle": "Something went wrong",
+  "admErrorMessage": "We couldn't load this. Check your connection and try again.",
+  "admErrorDeniedTitle": "You don't have access",
+  "admErrorDeniedMessage": "Your role doesn't allow this. Ask an owner if you need it.",
+  "admErrorWithDetail": "Couldn't save: {detail}",
+  "@admErrorWithDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "admCancel": "Cancel",
+  "admDelete": "Delete",
+  "admSaved": "Saved",
+  "admMissing": "missing",
+  "admPickDate": "Pick a date",
+  "admClear": "Clear",
+  "admColumns": "Columns",
+  "admDone": "Done",
+  "admSearchTable": "Search…",
+  "admExportCsv": "Export CSV",
+  "admSelectedCount": "{count} selected",
+  "@admSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admClearSelection": "Clear selection",
+  "admEmptyTitle": "Nothing here yet",
+  "admEmptyMessage": "When there is something to show, it will appear here.",
+  "admNoMatches": "Nothing matches “{query}”.",
+  "@admNoMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "admPageRange": "{from}–{to} of {total}",
+  "@admPageRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "admPrevPage": "Previous page",
+  "admNextPage": "Next page",
+  "admPanelTitle": "Admin",
+  "admNavOverview": "Overview",
+  "admNavDashboard": "Dashboard",
+  "admNavReports": "Reports",
+  "admNavCatalog": "Catalog",
+  "admNavProducts": "Products",
+  "admNavCategories": "Categories",
+  "admNavCollections": "Collections",
+  "admNavBrands": "Brands",
+  "admNavContent": "Content",
+  "admNavHome": "Home page",
+  "admNavPages": "Pages",
+  "admNavSeo": "SEO",
+  "admNavTranslations": "Translations",
+  "admNavMarketing": "Marketing",
+  "admNavCoupons": "Deals & coupons",
+  "admNavCampaigns": "Campaigns",
+  "admNavNewsletter": "Newsletter",
+  "admNavNotifications": "Notifications",
+  "admNavStoresGroup": "Stores",
+  "admNavStores": "Stores & sync",
+  "admNavEarnings": "Clicks & earnings",
+  "admNavSyncLogs": "Sync logs",
+  "admNavPeople": "People",
+  "admNavUsers": "Users",
+  "admNavLogins": "Login history",
+  "admNavSupport": "Support inbox",
+  "admNavTeam": "Admin team",
+  "admNavSystem": "System",
+  "admNavSettings": "Settings",
+  "admNavAudit": "Audit log",
+  "admExpandMenu": "Expand menu",
+  "admCollapseMenu": "Collapse menu",
+  "admOpenMenu": "Open menu",
+  "admSignedOutIdle": "You were signed out after 30 minutes without activity.",
+  "admSearchProducts": "Search products…",
+  "admLanguage": "Language",
+  "admLightMode": "Light mode",
+  "admDarkMode": "Dark mode",
+  "admNotifications": "Notifications",
+  "admNoNotifications": "Nothing needs you right now.",
+  "admAlertNewMessage": "New support message",
+  "admAlertSyncError": "Sync error",
+  "admProfileMenu": "Your account",
+  "admTwoStep": "Two-step verification",
+  "admOpenShop": "Open the shop",
+  "admSignOut": "Sign out",
+  "admRoleOwner": "Owner",
+  "admRoleManager": "Manager",
+  "admRoleEditor": "Editor",
+  "admRoleSupport": "Support",
+  "admRoleViewer": "Viewer",
+  "admLoginTitle": "Admin sign-in",
+  "admLoginSubtitle": "For the OnePress team only.",
+  "admLoginWrong": "That email and password don't match.",
+  "admLoginTooMany": "Too many attempts. Try again in 15 minutes.",
+  "admLoginLockedUntil": "This account is locked after too many failed attempts. Try again after {time}.",
+  "@admLoginLockedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admLoginNotAdmin": "This account has no admin access.",
+  "admLoginBadCode": "That code isn't right. Check your authenticator app and try again.",
+  "admLoginNetwork": "No connection. Check your internet and try again.",
+  "admLoginUnknown": "Sign-in didn't work. Please try again.",
+  "admLoginNeedMfa": "Please sign in again with your two-step code.",
+  "admMfaEnterCode": "Enter the 6-digit code from your authenticator app.",
+  "admMfaCode": "6-digit code",
+  "admMfaNoApp": "This account uses a second step this panel doesn't support yet. Ask an owner to reset it.",
+  "admVerify": "Verify",
+  "admEmail": "Email",
+  "admPassword": "Password",
+  "admSignIn": "Sign in",
+  "admSignInGoogle": "Sign in with Google",
+  "admMfaRequiredTitle": "Set up two-step verification",
+  "admMfaIntro": "Owners and managers sign in with a password and a code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). It keeps the shop safe even if a password leaks.",
+  "admMfaStart": "Show the QR code",
+  "admMfaScan": "Scan this code with your authenticator app, then type the 6-digit code it shows.",
+  "admMfaKeyInstead": "Can't scan? Type this key into the app instead:",
+  "admMfaDone": "Two-step verification is on",
+  "admMfaSignInAgain": "Sign in again to finish: this time you'll be asked for the code.",
+  "admMfaRecentLogin": "For safety, sign out and in again, then set up two-step verification straight away.",
+  "admMfaNotEnabled": "Authenticator apps aren't switched on for this project yet. See \"Two-step verification\" in the README admin guide.",
+  "admCopy": "Copy",
+  "admNotFoundTitle": "Page not found",
+  "admNotFoundMessage": "This admin page doesn't exist. Pick one from the menu.",
+  "admLast7Days": "Last 7 days",
+  "admLast30Days": "Last 30 days",
+  "admLast90Days": "Last 90 days",
+  "admCustomRange": "Custom range…",
+  "admUnknown": "Unknown",
+  "admDevicePhone": "Phone",
+  "admDeviceTablet": "Tablet",
+  "admDeviceComputer": "Computer",
+  "admUnisex": "Unisex",
+  "admRefreshed": "Numbers updated",
+  "admVisitorsNow": "Visitors now",
+  "admVisitorsNowNote": "On the site in the last 5 minutes",
+  "admVisitorsTodayWeekMonth": "Visitors today",
+  "admWeekMonth": "7 days: {week} · 30 days: {month}",
+  "@admWeekMonth": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "admTotalUsers": "Registered users",
+  "admNewThisWeek": "{count} new this week",
+  "@admNewThisWeek": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admTotalProducts": "Products",
+  "admOutOfStock": "Out of stock",
+  "admBuyClicks": "“Buy on store” clicks today",
+  "admLast7And30": "7 days: {week} · 30 days: {month}",
+  "@admLast7And30": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "admEstimatedEarnings": "Estimated earnings",
+  "admForSelectedRange": "For the selected dates",
+  "admLastPriceSync": "Last price sync",
+  "admNever": "Never",
+  "admNoSyncErrors": "No errors",
+  "admSyncErrorsIn": "Errors: {stores}",
+  "@admSyncErrorsIn": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "admDate": "Date",
+  "admVisitors": "Visitors",
+  "admSignups": "Sign-ups",
+  "admSearches": "Searches",
+  "admSummary": "Summary",
+  "admMetric": "Metric",
+  "admValue": "Value",
+  "admClicksPerStore": "Clicks per store",
+  "admStore": "Store",
+  "admTopProducts": "Top 10 clicked products",
+  "admProduct": "Product",
+  "admTopSearches": "Top searches",
+  "admSearch": "Search",
+  "admCount": "Count",
+  "admDashboardSubtitle": "How the shop is doing. Numbers update every 30 minutes.",
+  "admRefresh": "Refresh",
+  "admExport": "Export",
+  "admExportPdf": "Export PDF",
+  "admVisitorsAndSignups": "Visitors and sign-ups",
+  "admNoDataYet": "No data for these dates yet.",
+  "admTopCategories": "Top categories (by clicks)",
+  "admVisitsByCountry": "Visits by country",
+  "admVisitsByDevice": "Visits by device",
+  "admAttnSyncErrors": "Price sync failed for {stores}",
+  "@admAttnSyncErrors": {
+    "placeholders": {
+      "stores": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnNoImages": "{count} products have no picture",
+  "@admAttnNoImages": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnNoTranslations": "{count} products are missing translations",
+  "@admAttnNoTranslations": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnBrokenLinks": "{count} store links look broken",
+  "@admAttnBrokenLinks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnFeaturedOut": "{count} featured products are out of stock everywhere",
+  "@admAttnFeaturedOut": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admAttnSupport": "{count} new support messages",
+  "@admAttnSupport": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "admNeedsAttention": "Needs attention",
+  "admAllGood": "All good",
+  "admNothingToFix": "Nothing needs fixing right now.",
+  "admAddProduct": "Add product",
+  "admApply": "Apply",
+  "admBrand": "Brand",
+  "admCategory": "Category",
+  "admDeleteDemo": "Delete demo products",
+  "admDeleteProductsTitle": "Delete {count} products?",
+  "@admDeleteProductsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDeleteProductsMessage": "They disappear from the shop at once. This can't be undone.",
+  "admDeleted": "Deleted",
+  "admDemo": "Demo",
+  "admDraft": "Draft",
+  "admDuplicateFinder": "Find duplicates",
+  "admFeatured": "Featured",
+  "admGender": "For",
+  "admImage": "Picture",
+  "admImportCsv": "Import CSV",
+  "admInStock": "In stock",
+  "admLinkChecker": "Check store links",
+  "admLowestPrice": "Lowest price",
+  "admMakeFeatured": "Feature",
+  "admMissingData": "Missing data",
+  "admMissingImage": "No picture",
+  "admMissingPrice": "No price",
+  "admMissingTranslation": "Missing translation",
+  "admMoreTools": "More tools",
+  "admName": "Name",
+  "admNo": "No",
+  "admNoDemoProducts": "There are no demo products.",
+  "admNoProductsMessage": "Add your first product, or import a spreadsheet.",
+  "admNoProductsTitle": "No products yet",
+  "admProductsSubtitle": "Everything in the catalogue, published and drafts.",
+  "admPublish": "Publish",
+  "admPublished": "Published",
+  "admResultsFor": "Results for “{query}”",
+  "@admResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "admSetCategory": "Set category",
+  "admStatus": "Status",
+  "admStock": "Stock",
+  "admStores": "Stores",
+  "admSubcategory": "Category",
+  "admUnfeature": "Unfeature",
+  "admUnpublish": "Unpublish",
+  "admUpdated": "Updated",
+  "admYes": "Yes",
+  "admAddPictureLink": "Add a picture link",
+  "admAffiliateLink": "Affiliate link",
+  "admBack": "Back",
+  "admBasics": "Basics",
+  "admCantPublishYet": "Not ready to publish",
+  "admClose": "Close",
+  "admColorHex": "Colour (hex)",
+  "admDeleteProductTitle": "Delete this product?",
+  "admDemoHelp": "Sample product for testing. “Delete demo products” removes all of them at once.",
+  "admDemoProduct": "Demo product",
+  "admDescription": "Description",
+  "admDraftSaved": "Draft saved. Shoppers can't see it.",
+  "admFeaturedHelp": "Shown in the home page's featured row.",
+  "admGarmentType": "Garment type",
+  "admLastChecked": "Price last checked: {time}",
+  "@admLastChecked": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "admLayer": "Layer on the model",
+  "admLivePreview": "Live preview",
+  "admMainPicture": "Main",
+  "admMerchandising": "Merchandising",
+  "admMetaDescription": "Meta description",
+  "admMetaTitle": "Meta title",
+  "admModelPreview": "The model wearing this product",
+  "admNeedCategory": "Pick a category.",
+  "admNeedLink": "Every store with a price needs its link.",
+  "admNeedName": "Give it a name.",
+  "admNeedPrice": "Add a price from at least one store.",
+  "admNewProduct": "New product",
+  "admNoPicturesYet": "No pictures yet.",
+  "admNoPriceHistory": "Prices will be charted here after the first changes.",
+  "admOk": "OK",
+  "admOldPriceTry": "Old price (₺)",
+  "admOutfitBuilder": "Outfit Builder",
+  "admOutfitHelp": "How the drawn model wears this piece. Leave empty for things the model can't wear.",
+  "admPattern": "Pattern",
+  "admPictureLink": "Picture link",
+  "admPictures": "Pictures",
+  "admPicturesHelp": "Drag to reorder: the first picture is the main one. Uploads are turned into WebP automatically.",
+  "admPreviewNeeds": "The preview appears once it has a category and a price.",
+  "admPreviewPage": "Preview product page",
+  "admPriceHistory": "Price history",
+  "admPriceTry": "Price (₺)",
+  "admProductNotFound": "This product doesn't exist any more.",
+  "admPublishedToast": "Published. It's in the shop now.",
+  "admRemove": "Remove",
+  "admSaveChanges": "Save changes",
+  "admSaveDraft": "Save draft",
+  "admSeo": "SEO",
+  "admShowOnModel": "Show on the model",
+  "admShowOnModelHelp": "Lets shoppers try it on in the Outfit Builder.",
+  "admSlug": "Address (slug)",
+  "admSlugHelp": "Lower-case words with dashes, for example black-linen-shirt.",
+  "admSoldAt": "Sold at {store}",
+  "@admSoldAt": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "admStoreOffers": "Store offers",
+  "admTags": "Tags",
+  "admTagsHelp": "Separate with commas: summer, linen, office",
+  "admTrending": "Trending",
+  "admTrendingScore": "Trending score",
+  "admTrendingScoreHelp": "Higher shows first in trending lists.",
+  "admUnsaved": "unsaved changes",
+  "admUploadPictures": "Upload pictures",
+  "admUploaded": "Uploaded",
+  "admImportNoName": "no name",
+  "admImportBadCategory": "unknown category “{value}”",
+  "@admImportBadCategory": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportBadPrice": "{store} price “{value}” isn't a number",
+  "@admImportBadPrice": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportNoLink": "{store} has a price but no link",
+  "@admImportNoLink": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportNoPrice": "no price from any store",
+  "admImportBadColour": "colour “{value}” isn't a hex code like #1E1E1E",
+  "@admImportBadColour": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admImportDone": "Imported {written} products. Skipped {skipped} that already existed and {failed} rows with problems.",
+  "@admImportDone": {
+    "placeholders": {
+      "written": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "admRow": "Row",
+  "admProblems": "Problems",
+  "admImportTitle": "Import products from CSV",
+  "admImportSubtitle": "Add or update many products at once from a spreadsheet saved as CSV.",
+  "admImportStep1": "1. Choose the file",
+  "admChooseCsv": "Choose CSV file",
+  "admImportFileRows": "{file}: {count} rows",
+  "@admImportFileRows": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportTemplateHint": "Start from tool/seed/products-template.csv to match every column automatically.",
+  "admImportStep2": "2. Match the columns",
+  "admNotInFile": "not in the file",
+  "admImportStep3": "3. Check and import",
+  "admImportPublish": "Publish straight away",
+  "admImportPublishHelp": "Off: products arrive as drafts for you to check first.",
+  "admImportOverwrite": "Update products that already exist",
+  "admImportOverwriteHelp": "Rows with the id of an existing product change it; off skips them.",
+  "admReadyRows": "{count} ready",
+  "@admReadyRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admProblemRows": "{count} with problems",
+  "@admProblemRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportRows": "Import {count} products",
+  "@admImportRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDownloadErrorReport": "Download error report",
+  "admMergeTitle": "Merge these products?",
+  "admMergeMessage": "“{name}” keeps its details and gets the store offers and pictures of the other {count}, which are then deleted.",
+  "@admMergeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admMerge": "Merge",
+  "admMerged": "Merged",
+  "admDuplicatesSubtitle": "The same product from different stores, listed twice. Keep one and its offers are combined.",
+  "admHowAlike": "How alike the names must be",
+  "admNoDuplicates": "No duplicates found",
+  "admNoDuplicatesMessage": "Lower the slider to look for less similar names.",
+  "admKeepThis": "Keep this one",
+  "admLinksChecked": "Checked {checked} links: {broken} broken, {blocked} blocked by the store.",
+  "@admLinksChecked": {
+    "placeholders": {
+      "checked": {
+        "type": "int"
+      },
+      "broken": {
+        "type": "int"
+      },
+      "blocked": {
+        "type": "int"
+      }
+    }
+  },
+  "admLinkCheckerSubtitle": "Opens every “Buy on store” link from our server. “Blocked” means the store refused a robot, not that the link is wrong.",
+  "admCheckAllLinks": "Check all links",
+  "admNoLinkProblems": "No links here",
+  "admNoLinkProblemsMessage": "Run a check, or pick another status.",
+  "admLinkBroken": "Broken",
+  "admLinkBlocked": "Blocked",
+  "admLinkOk": "Works",
+  "admHttpCode": "Code",
+  "admLink": "Link",
+  "admChecked": "Checked",
+  "admAdd": "Add",
+  "admDeleteItemTitle": "Delete this?",
+  "admDeleteItemMessage": "It disappears from the shop at once. This can't be undone.",
+  "admAddItem": "Add {item}",
+  "@admAddItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "admEditItem": "Edit {item}",
+  "@admEditItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "admSave": "Save",
+  "admUpload": "Upload",
+  "admAny": "Any",
+  "admBrandsSubtitle": "Brands and their logos.",
+  "admByRules": "By rules",
+  "admCategoriesSubtitle": "Drag to change the order in the shop. Names change in all five languages at once.",
+  "admCategoryNames": "Names in every language",
+  "admChooseProducts": "Choose products",
+  "admCollection": "collection",
+  "admCollectionsSubtitle": "Product sets for the home page, chosen by hand or filled by rules.",
+  "admDoneCount": "Done ({count})",
+  "@admDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admFeaturedOnly": "Featured products only",
+  "admHidden": "Hidden",
+  "admHideInShop": "Hide in the shop",
+  "admIcon": "Icon",
+  "admLogo": "Logo",
+  "admManual": "Chosen by hand",
+  "admMaxPrice": "Highest price (₺)",
+  "admMaxProducts": "Most products",
+  "admMode": "How products are chosen",
+  "admNeedTitle": "Give it a title.",
+  "admNoProductsChosen": "No products chosen yet.",
+  "admOnSaleOnly": "On sale only",
+  "admOrder": "Order",
+  "admProductMissing": "No longer in the catalogue",
+  "admRulesHelp": "Products matching all of these, cheapest first. The list updates each time you save.",
+  "admShowInShop": "Show in the shop",
+  "admShowOnHome": "Show on the home page",
+  "admShown": "Shown",
+  "admSubtitle": "Subtitle",
+  "admTag": "Tag",
+  "admTitle": "Title",
+  "admWebsite": "Website",
+  "admAddBanner": "Add banner",
+  "admAddressSlug": "Web address",
+  "admAddressSlugHelp": "Letters, numbers and dashes. The page opens at /c/ followed by this. It can't be changed later.",
+  "admAllLanguages": "All languages",
+  "admBanner": "Banner",
+  "admBanners": "Banners",
+  "admCampaign": "campaign",
+  "admCampaignNeeds": "Add a web address and an English title.",
+  "admCampaignsSubtitle": "Landing pages with their own banner and products, shown between two dates.",
+  "admCode": "Code",
+  "admConsentDate": "Agreed on",
+  "admCoupon": "coupon",
+  "admCouponNeedsCode": "Add a code or a link.",
+  "admCouponShownHelp": "Expired coupons are hidden in the shop automatically.",
+  "admCouponsSubtitle": "Discount codes and deals from the stores. They hide themselves after the end date.",
+  "admDefaultOutfit": "Outfit on the model",
+  "admDefaultOutfitHelp": "What the model wears when someone opens the Outfit Builder for the first time. Pick one item per layer.",
+  "admDefaultOutfitHelpLabel": "Products",
+  "admDeleteSubscribersMessage": "Their sign-up and consent record will be removed permanently. To stop emails but keep the record, unsubscribe them instead.",
+  "admDeleteSubscribersTitle": "Delete {count} subscribers?",
+  "@admDeleteSubscribersTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admDownloadSitemap": "Download sitemap.xml",
+  "admDownloaded": "Downloaded",
+  "admEmailOn": "Email messages on",
+  "admEmailOnHelp": "Needs the Trigger Email extension (see the Admin guide).",
+  "admEnds": "Ends",
+  "admExpired": "Expired",
+  "admExpires": "Expires",
+  "admFaq": "FAQ",
+  "admFeaturedProducts": "Featured products",
+  "admFeaturedProductsHelp": "Shown in this order. If empty, products marked \"Featured\" are shown.",
+  "admHeroBody": "Text",
+  "admHeroEyebrow": "Small line above the title",
+  "admHeroMobileTitle": "Title on phones",
+  "admHeroTexts": "Top of the page",
+  "admHeroTitle": "Title",
+  "admHomeSubtitle": "What visitors see first. Changes appear in the shop as soon as you save.",
+  "admLanguages": "Languages",
+  "admLive": "Live",
+  "admMaxPerDay": "Most messages per person per day",
+  "admMessageBody": "Message",
+  "admMessageTitle": "Heading",
+  "admMinDropPercent": "Smallest price drop to notify (%)",
+  "admMissingLangs": "Missing: {langs}",
+  "@admMissingLangs": {
+    "placeholders": {
+      "langs": {
+        "type": "String"
+      }
+    }
+  },
+  "admNewLast30": "New in 30 days",
+  "admNewsletterSubtitle": "People who signed up for emails, with the date they agreed.",
+  "admNoBanners": "No banners yet.",
+  "admNoSubscribers": "No subscribers",
+  "admNoSubscribersHelp": "Sign-ups from the shop's newsletter form will appear here.",
+  "admNoteBackInStock": "Back in stock",
+  "admNotePriceDrop": "Price drop",
+  "admNoteWeekly": "Weekly deals email",
+  "admNoteWelcome": "Newsletter welcome",
+  "admNotificationsNotSent": "Sending messages is not switched on yet; these settings and texts are saved for when it is.",
+  "admNotificationsSubtitle": "When the shop may send messages, and the text of each one.",
+  "admPage": "Page",
+  "admPageText": "Page text",
+  "admPageTextHelp": "Leave an empty line between paragraphs. A line starting with \"## \" becomes a heading; on the FAQ page, each heading is a question.",
+  "admPagesSubtitle": "About, Contact, Privacy, Terms, Affiliate disclosure and FAQ. A published page replaces the built-in text.",
+  "admPickPage": "Choose which page this is.",
+  "admPublishedOnSite": "Show this text in the shop",
+  "admPublishedOnSiteHelp": "Off: the shop keeps showing its built-in text.",
+  "admPushOn": "Push notifications on",
+  "admScheduled": "Scheduled",
+  "admSectionBanners": "Banners",
+  "admSectionCoupons": "Coupons and deals",
+  "admSectionFeatured": "Featured",
+  "admSectionForYou": "Picked for you",
+  "admSectionOrder": "Sections and their order",
+  "admSectionTrending": "Trending",
+  "admSendingRules": "Sending rules",
+  "admSeoSubtitle": "How the shop appears in search results and when a link is shared.",
+  "admShareImage": "Share picture",
+  "admShareImageHelp": "Shown when a link to the shop is shared. Best size: 1200 × 630.",
+  "admSiteAddress": "Shop address",
+  "admSiteDescription": "Description in search results",
+  "admSiteTitle": "Title in search results",
+  "admSitemap": "Sitemap",
+  "admSitemapHelp": "A list of all shop pages for search engines. Download it and put it in the web folder, or submit it in Google Search Console.",
+  "admSource": "Source",
+  "admStarts": "Starts",
+  "admSubscribed": "Subscribed",
+  "admSubscribers": "Subscribers",
+  "admTemplatePlaceholders": "You can use these in messages; they are filled in when sending:",
+  "admUnsubscribe": "Unsubscribe",
+  "admUnsubscribed": "Unsubscribed",
+  "admApiKeys": "Store API keys",
+  "admApiKeysAfter": "After setting or changing a key, deploy the functions again so they use it:",
+  "admApiKeysHelp": "For safety, API keys are never shown or saved in this panel. They are kept in Firebase's secret storage and only the price-update functions can read them. To set one, run the command below in a terminal in the project folder, then paste the key when it asks.",
+  "admAverageOrder": "Average order (₺)",
+  "admClicksPerDay": "Clicks to the stores per day",
+  "admClicksToStores": "Clicks to stores",
+  "admCommission": "Commission",
+  "admCommissionRate": "Commission rate (0.05 = 5%)",
+  "admConnected": "Connected",
+  "admConversionRate": "Share of clicks that buy (0.02 = 2%)",
+  "admCopied": "Copied",
+  "admDuration": "Duration",
+  "admEarningsPerClick": "Earnings per click",
+  "admEarningsSubtitle": "What the store links earn. The estimate comes from clicks; the reported numbers come from the stores' partner reports you import.",
+  "admEdit": "Edit",
+  "admErrors": "Errors",
+  "admEstimateNumbers": "Numbers for the estimate",
+  "admEstimateNumbersHelp": "Used only to estimate earnings from clicks. Adjust them when real reports come in.",
+  "admEstimateSummary": "{conversion} of clicks buy · average order {order} · commission {commission}",
+  "@admEstimateSummary": {
+    "placeholders": {
+      "conversion": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      },
+      "commission": {
+        "type": "String"
+      }
+    }
+  },
+  "admEstimatedByStore": "Estimated earnings by store",
+  "admEstimatedNote": "Estimate from clicks",
+  "admFailed": "Failed",
+  "admImportFormatHelp": "Import a CSV from the store's partner panel with the columns date, store, orders, sales and commission (Turkish column names also work). Importing the same day and store again replaces it.",
+  "admImportNothing": "No usable rows found. Check that the file has date, store and commission columns.",
+  "admImportReport": "Import report",
+  "admImportRowsMessage": "Each row is saved as that store's earnings for that day.",
+  "admImportRowsTitle": "Import {count} rows?",
+  "@admImportRowsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImportSkipped": "{count} rows will be skipped because the date, store or commission is missing.",
+  "@admImportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admImported": "{count} rows imported",
+  "@admImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admLastSync": "Last sync",
+  "admLastSyncFailed": "Last sync failed",
+  "admNoReportsHelp": "Import a commission report from the store's partner panel to see real earnings here.",
+  "admNoReportsYet": "No reports yet",
+  "admNoSyncs": "No syncs yet",
+  "admNoSyncsHelp": "Price updates run on a schedule; each run will be listed here.",
+  "admNotConnected": "Not connected",
+  "admNotConnectedHelp": "Prices from this store aren't updated automatically yet. Its connection needs the store's API keys (see below) and partner approval.",
+  "admNotSet": "Not set",
+  "admOrders": "Orders",
+  "admOrdersCount": "{count} orders",
+  "@admOrdersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admReportedEarnings": "Reported earnings",
+  "admReportedEntries": "Imported reports",
+  "admResult": "Result",
+  "admRetry": "Run again",
+  "admSales": "Sales",
+  "admSeconds": "{value} s",
+  "@admSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "admStoresSubtitle": "The stores OnePress links to: connection, price updates and tracking.",
+  "admSucceeded": "Succeeded",
+  "admSyncAll": "Sync all stores",
+  "admSyncDone": "Prices updated",
+  "admSyncNow": "Sync now",
+  "admSyncSubtitle": "Every price update, scheduled or started by hand.",
+  "admTime": "Time",
+  "admTrackingCode": "Tracking code",
+  "admTrackingCodeHelp": "Added to the end of every link to this store, so purchases are credited to OnePress. Write it exactly as it's added, for example &tag=yourname-21. Not a secret. Only owners can change it.",
+  "admTrigger": "Started by",
+  "admTriggerManual": "By hand",
+  "admTriggerSchedule": "Schedule",
+  "admAccount": "Account",
+  "admActive": "Active",
+  "admActiveThisWeek": "Signed in this week",
+  "admAddNote": "Add note",
+  "admAddNoteHint": "Only the team sees this note.",
+  "admAdminPanel": "Admin panel",
+  "admCantChangeOwnRole": "You can't change your own role. Ask another owner.",
+  "admCountry": "Country",
+  "admDeleteAccount": "Delete account",
+  "admDeleteAccountMessage": "The account, saved items, outfits and profile are deleted for good. Export the data first if they asked for a copy. This can't be undone.",
+  "admDeleteAccountTitle": "Delete this account?",
+  "admDevice": "Device",
+  "admDisableAccount": "Disable account",
+  "admDisableMessage": "They are signed out everywhere and can't sign in until the account is enabled again. Nothing is deleted.",
+  "admDisableTitle": "Disable this account?",
+  "admDisabled": "Disabled",
+  "admEmailNotVerified": "Email not verified",
+  "admEmailVerified": "Email verified",
+  "admEnableAccount": "Enable account",
+  "admExportData": "Export data (KVKK)",
+  "admFailedSignIns": "Failed sign-ins ({count} today)",
+  "@admFailedSignIns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admFavorites": "Favourites",
+  "admInvite": "Invite",
+  "admInviteAdmin": "Invite an admin",
+  "admInviteHelp": "If the person has no account yet, one is created without a password. You get a link to pass on so they choose their own password; nobody else ever sees it. Owners and managers must set up two-step sign-in.",
+  "admInviteLinkHelp": "Send this link to {email} yourself (for example by email). It lets them choose a password and works once. They can also use \"Forgot password\" on the sign-in page.",
+  "@admInviteLinkHelp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admInviteLinkTitle": "Link to choose a password",
+  "admInvited": "Invited",
+  "admInvitedOn": "Invited on",
+  "admJoined": "Joined",
+  "admLastSignIn": "Last sign-in",
+  "admLoadMore": "Load more",
+  "admLoginsSubtitle": "Who signed in, from what kind of device and country. After 5 failed admin sign-ins in 15 minutes the account is locked for 15 minutes.",
+  "admMfaRule": "Owners and managers must sign in with a code from an authenticator app (two-step sign-in).",
+  "admNeverSignedIn": "Not signed in yet",
+  "admNoFailures": "No failed sign-ins",
+  "admNoFailuresHelp": "Failed admin sign-ins will be listed here.",
+  "admNoSignIns": "No sign-ins yet",
+  "admNoSignInsHelp": "Sign-ins to the shop and to this panel will be listed here.",
+  "admNoUsers": "No accounts",
+  "admNoUsersHelp": "Accounts created in the shop will appear here.",
+  "admNotSubscribed": "Not subscribed",
+  "admPasswordResetMessage": "Firebase will email {email} a link to choose a new password. You never see or set their password.",
+  "@admPasswordResetMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admPasswordResetSent": "Password reset email sent",
+  "admProfile": "Profile",
+  "admReason": "Reason",
+  "admRecentSignIns": "Recent sign-ins",
+  "admRemoveFromTeam": "Remove from team",
+  "admRemoveFromTeamMessage": "They lose access to the admin panel right away. Their shop account stays.",
+  "admRemoveFromTeamTitle": "Remove from the team?",
+  "admRemoved": "Removed",
+  "admRole": "Role",
+  "admRoleEditorHelp": "Products, categories, content, marketing and translations.",
+  "admRoleManagerHelp": "Everything except the admin team and settings.",
+  "admRoleOwnerHelp": "Everything, including the admin team, settings and backups.",
+  "admRoleSupportHelp": "Support messages; can look at users and sign-ins but not change them.",
+  "admRoleViewerHelp": "Can look at everything allowed, change nothing.",
+  "admRolesExplained": "What each role can do",
+  "admSavedItems": "Saved items",
+  "admSavedLooks": "Saved outfits",
+  "admSendPasswordReset": "Send password reset",
+  "admShop": "Shop",
+  "admSignInMethod": "Signs in with",
+  "admSignIns": "Sign-ins",
+  "admTeamMembers": "Team members",
+  "admTeamNotes": "Team notes",
+  "admTeamNotesHelp": "Private notes about this shopper, for example from a support conversation. The shopper never sees them.",
+  "admTeamSubtitle": "People who can open this panel and what they may do.",
+  "admUnlock": "Unlock",
+  "admUnlockAccount": "Unlock an account",
+  "admUnlockHelp": "Type the email of the locked account. Locks also end by themselves after 15 minutes.",
+  "admUnlocked": "Unlocked",
+  "admUserId": "User ID",
+  "admUsersSubtitle": "Shop accounts. Open one to see details, disable it, reset the password or export its data.",
+  "admUsersTotal": "Accounts",
+  "admWhere": "Where",
+  "admYou": "you",
+  "admNewInSevenDays": "New in 7 days",
+  "admAll": "All",
+  "admAssignedTo": "Assigned to",
+  "admAssignedToMe": "Assigned to me",
+  "admHistory": "History",
+  "admHistoryAssigned": "assigned",
+  "admHistoryReplied": "opened a reply",
+  "admHistoryStatus": "status: {status}",
+  "@admHistoryStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "admMarkDone": "Mark as done",
+  "admNoMessages": "No messages",
+  "admNoMessagesHelp": "Messages sent with the shop's contact form appear here.",
+  "admNoSubject": "(no subject)",
+  "admNotDone": "Not done",
+  "admPickMessage": "Choose a message",
+  "admPickMessageHelp": "Pick a message on the left to read and answer it.",
+  "admReplyByEmail": "Reply by email",
+  "admReplyHelp": "Opens your email app with the address filled in. Your reply is sent from your own mailbox.",
+  "admSearchMessages": "Search messages",
+  "admSignedInShopper": "signed-in shopper",
+  "admStatusDone": "Done",
+  "admStatusNew": "New",
+  "admStatusOpen": "In progress",
+  "admSupportSubtitle": "Messages from the contact form. The shop has no reviews, so there's nothing to moderate.",
+  "admBuiltInText": "Built-in: {text}",
+  "@admBuiltInText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "admChanged": "Changed",
+  "admChangedTexts": "Changed texts",
+  "admImportNoChanges": "The file has no changes compared with the current texts.",
+  "admImportTextsMessage": "The changed texts go live in the shop right away.",
+  "admImportTextsTitle": "Change {count} texts?",
+  "@admImportTextsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "admKeepPlaceholders": "Keep these words exactly, with their brackets; they are filled in by the shop: {list}",
+  "@admKeepPlaceholders": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "admKey": "Text key",
+  "admMissingLabel": "Missing",
+  "admMissingTexts": "Missing translations",
+  "admPlaceholderMissing": "Not saved: a placeholder is missing in {langs}.",
+  "@admPlaceholderMissing": {
+    "placeholders": {
+      "langs": {
+        "type": "String"
+      }
+    }
+  },
+  "admResetToBuiltIn": "Reset to built-in",
+  "admShow": "Show",
+  "admTextReadOnly": "This text changes with a number (plural forms), so it can only be changed in the app's code.",
+  "admTexts": "Texts",
+  "admTranslationsCsvHelp": "Export CSV gives one row per text with the columns key, en, tr, fa, ps, ar. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.",
+  "admTranslationsSubtitle": "Every text in the shop in five languages. Saved changes appear in the shop right away, without a new release.",
+  "admAfter": "After",
+  "admArea": "Area",
+  "admAuditSubtitle": "Every change made in this panel: who, what, before and after, when and from which country. Nobody can edit or delete these entries.",
+  "admBackupBucket": "Backup storage bucket",
+  "admBackupBucketHelp": "A Cloud Storage bucket in the same project. Leave empty to use the default name shown.",
+  "admBackupNow": "Back up now",
+  "admBackupStarted": "Backup started. It takes a few minutes.",
+  "admBackups": "Backups",
+  "admBackupsUnavailable": "The backup bucket {bucket} can't be read yet. Create it first (see the Admin guide).",
+  "@admBackupsUnavailable": {
+    "placeholders": {
+      "bucket": {
+        "type": "String"
+      }
+    }
+  },
+  "admBefore": "Before",
+  "admChange": "Change",
+  "admChangedFields": "Changed: {fields}",
+  "@admChangedFields": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "admCheck": "Check",
+  "admConsoleFirestore": "Database usage",
+  "admConsoleFunctions": "Function logs",
+  "admConsoleUsage": "Usage and billing",
+  "admContactEmail": "Contact email",
+  "admCookieBannerOn": "Show the cookie notice",
+  "admCookieBannerText": "Cookie notice text",
+  "admCookiesKvkk": "Cookies and KVKK",
+  "admCreated": "Created",
+  "admCurrencyNote": "Prices are shown in Turkish lira (₺, TRY), formatted for each visitor's language.",
+  "admDailyBackups": "Daily backups",
+  "admDailyBackupsHelp": "Every night the whole database is copied to the backup bucket.",
+  "admDeletedKind": "Deleted",
+  "admEmailAndBackups": "Weekly email and backups",
+  "admFavicon": "Browser tab icon",
+  "admGeneral": "General",
+  "admHealthBackup": "Newest backup",
+  "admHealthMissing": "none yet",
+  "admHealthStats": "Daily statistics (yesterday)",
+  "admHealthSync": "Latest price update",
+  "admInstagram": "Instagram link",
+  "admItem": "Item",
+  "admKvkkHelp": "Shown on the Privacy page and next to sign-up and newsletter forms. Have a lawyer check it.",
+  "admKvkkText": "KVKK notice (aydınlatma metni)",
+  "admMaintenance": "Maintenance mode",
+  "admMaintenanceHelp": "Visitors see only the message below. The admin panel keeps working.",
+  "admMaintenanceMessage": "Message during maintenance",
+  "admMaintenanceOn": "Shop under maintenance",
+  "admNoAudit": "No changes yet",
+  "admNoAuditHelp": "Changes made in the admin panel will be listed here.",
+  "admNoBackups": "No backups yet.",
+  "admRestoreHelp": "Restoring overwrites the current data with the backup, so do it only when needed. In a terminal with the Google Cloud CLI, run the command below with the backup's address from the list.",
+  "admRestoreTitle": "How to restore a backup",
+  "admSettingsSubtitle": "Shop-wide settings. Only owners can change them.",
+  "admSiteName": "Shop name",
+  "admSystem": "System",
+  "admSystemHealth": "System health",
+  "admTagline": "Short description",
+  "admWeeklyEmail": "Weekly summary email",
+  "admWeeklyEmailHelp": "Every Monday: visitors, clicks, estimated earnings and new sign-ups. Needs the Trigger Email extension.",
+  "admWeeklyEmailTo": "Send it to",
+  "admWho": "Who",
+  "admCatalogSnapshot": "Catalogue on the last day",
+  "admClickCountries": "Clicks by country",
+  "admClicksAndEarnings": "Clicks and estimated earnings per day",
+  "admClicksByCategory": "Clicks by category",
+  "admClicksByStore": "Clicks by store",
+  "admCountries": "Countries",
+  "admDevices": "Devices",
+  "admMeasure": "Measure",
+  "admMostClickedProducts": "Most clicked products",
+  "admNoResultSearches": "Searches with no results",
+  "admProductsPerStore": "Products per store",
+  "admReportClicks": "Clicks and earnings",
+  "admReportTraffic": "Traffic",
+  "admReportsNote": "Reports use the daily totals, calculated every night (Istanbul time) and when you press Refresh on the dashboard. Guests are counted without personal data.",
+  "admReportsSubtitle": "Choose a report and a period, then export it as CSV or PDF.",
+  "admSearchTerm": "Search",
+  "admSearchesPerDay": "Searches per day",
+  "admSignupsPerDay": "Sign-ups per day",
+  "admVisitorsPerDay": "Visitors per day"
+}

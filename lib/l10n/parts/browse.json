@@ -1,0 +1,406 @@
+{
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navOutfit": "Outfit",
+  "navSaved": "Saved",
+  "navAccount": "Account",
+  "navOutfitBuilder": "Outfit Builder",
+  "navMainNavigation": "Main navigation",
+  "navAll": "All",
+  "navSubcategorySemantic": "{section}: {subcategory}",
+  "@navSubcategorySemantic": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      }
+    }
+  },
+  "navHomeLink": "OnePress home",
+  "navCompare": "Compare",
+  "navAbout": "About",
+  "navContact": "Contact",
+  "navAffiliateDisclosure": "Affiliate disclosure",
+  "navPrivacyPolicy": "Privacy Policy",
+  "navTermsOfUse": "Terms of Use",
+  "navFooterTagline": "Shopping in one press. Search Amazon.com.tr, Trendyol and Shein at once, dress the model and buy the whole look.",
+  "navFooterShop": "Shop",
+  "navFooterTools": "Tools",
+  "navFooterStores": "Stores",
+  "navFooterCompany": "Company",
+  "navFooterCommission": "OnePress may earn a commission when you buy through links on this site. {amazonDisclosure}",
+  "@navFooterCommission": {
+    "placeholders": {
+      "amazonDisclosure": {
+        "type": "String"
+      }
+    }
+  },
+  "titleHome": "OnePress | Compare Amazon.com.tr, Trendyol and Shein",
+  "titleProduct": "Product",
+  "titleQuery": "“{query}”",
+  "@titleQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "titleSubcategoryInCategory": "{subcategory} · {category}",
+  "@titleSubcategoryInCategory": {
+    "placeholders": {
+      "subcategory": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "titleShopCategory": "Shop {category}",
+  "@titleShopCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "titleLogIn": "Log in",
+  "titleComparePrices": "Compare prices",
+  "titleDesignSystem": "Design system",
+  "titleNotFound": "Page not found",
+  "homePriceDrops": "Price drops",
+  "homePriceDropsNew": "Price drops, {count} new",
+  "@homePriceDropsNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeTrendingTitle": "Trending now",
+  "homeTrendingSubtitle": "What people are buying this week",
+  "homeTrendingInCategory": "Trending in {category}",
+  "@homeTrendingInCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSeeAll": "See all",
+  "homeNothingTrending": "Nothing trending in {category} yet.",
+  "@homeNothingTrending": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeForYouTitle": "For you",
+  "homeForYouSubtitle": "Picked from all three stores",
+  "homeMoreInCategory": "More in {category}",
+  "@homeMoreInCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLookPieces": "{count, plural, =1{{count} piece} other{{count} pieces}}",
+  "@homeLookPieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeLookStores": "{count, plural, =1{{count} store} other{{count} stores}}",
+  "@homeLookStores": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeHeroEyebrow": "The Outfit Builder",
+  "homeHeroTitle": "Your whole look, one press away.",
+  "homeHeroBody": "Search Amazon.com.tr, Trendyol and Shein at once. Tap clothes to dress the model, then buy every piece from the store that has it cheapest.",
+  "homeDressTheModel": "Dress the model",
+  "homeBrowseTrending": "Browse trending",
+  "homePricesFrom": "Prices from",
+  "homeBuyTheLook": "Buy the look",
+  "homeBuyTheLookSemantic": "Buy the look, {summary}, {price}",
+  "@homeBuyTheLookSemantic": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOnTheModel": "On the model",
+  "homeTotal": "Total",
+  "homeMobileHeroTitle": "Dress the model. Buy the whole look.",
+  "homeTryIt": "Try it",
+  "homeCollectionSemantic": "{title} collection. {subtitle}",
+  "@homeCollectionSemantic": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
+  "homeShopTheEdit": "Shop the edit",
+  "homeNoPriceDrops": "No price drops right now.",
+  "homePriceDropSemantic": "{product}, now {price}, was {oldPrice}",
+  "@homePriceDropSemantic": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "oldPrice": {
+        "type": "String"
+      }
+    }
+  },
+  "searchAllOf": "All {name}",
+  "@searchAllOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchBestSellersIn": "Best sellers in {place}",
+  "@searchBestSellersIn": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchBestSellersSubtitle": "What shoppers buy most across all three stores",
+  "searchPlaceSubcategory": "{category} {subcategory}",
+  "@searchPlaceSubcategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "subcategory": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleQuery": "“{query}”",
+  "@searchTitleQuery": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleQueryIn": "“{query}” in {place}",
+  "@searchTitleQueryIn": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTitleAll": "Search all three stores",
+  "searchSearching": "Searching Amazon.com.tr, Trendyol and Shein…",
+  "searchSummaryBrowse": "{count, plural, =1{{count} product} other{{count} products}} from Amazon.com.tr, Trendyol and Shein, trending first.",
+  "@searchSummaryBrowse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSummaryBrowseIn": "{count, plural, =1{{count} product} other{{count} products}} in {place} from Amazon.com.tr, Trendyol and Shein, trending first.",
+  "@searchSummaryBrowseIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSummaryResults": "{count, plural, =1{{count} result} other{{count} results}} across Amazon.com.tr, Trendyol and Shein.",
+  "@searchSummaryResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSummaryResultsIn": "{count, plural, =1{{count} result} other{{count} results}} in {place} across Amazon.com.tr, Trendyol and Shein.",
+  "@searchSummaryResultsIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "searchEyebrowShop": "Shop",
+  "searchRecent": "Recent searches",
+  "searchClear": "Clear",
+  "searchClearRecent": "Clear recent searches",
+  "searchAgain": "Search {query} again",
+  "@searchAgain": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchPopular": "Popular searches",
+  "searchCategoryChip": "Category {name}",
+  "@searchCategoryChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSubcategoryChip": "Subcategory {name}",
+  "@searchSubcategoryChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchStoreChip": "Store {name}",
+  "@searchStoreChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchOnSale": "On sale",
+  "searchFilters": "Filters",
+  "searchFiltersCount": "Filters ({count})",
+  "@searchFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchClearAll": "Clear all",
+  "searchNoMatchTitle": "Nothing matches those filters",
+  "searchNoResultsTitle": "No results for “{query}”",
+  "@searchNoResultsTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMatchMessage": "Try removing a filter to see more from all three stores.",
+  "searchNoResultsMessage": "Check the spelling, or try a broader word like “shirt” or “bag”.",
+  "searchClearFilters": "Clear filters",
+  "searchBrowseEverything": "Browse everything",
+  "searchSortBy": "Sort by",
+  "searchFilterCategory": "Category",
+  "searchFilterDeals": "Deals",
+  "searchFilterOnSale": "On sale or price dropped",
+  "searchOptionResults": "{label}, {count, plural, =1{{count} result} other{{count} results}}",
+  "@searchOptionResults": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoResultsButton": "No results",
+  "searchShowResults": "Show {count, plural, =1{{count} result} other{{count} results}}",
+  "@searchShowResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchSort": "Sort",
+  "searchSortValue": "Sort: {sort}",
+  "@searchSortValue": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSortBySemantic": "Sort by, {sort}",
+  "@searchSortBySemantic": {
+    "placeholders": {
+      "sort": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTermJeans": "Jeans",
+  "@searchTermJeans": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermDresses": "Dresses",
+  "@searchTermDresses": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermSneakers": "Sneakers",
+  "@searchTermSneakers": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermOvershirt": "Overshirt",
+  "@searchTermOvershirt": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermEarbuds": "Earbuds",
+  "@searchTermEarbuds": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchTermAirFryer": "Air fryer",
+  "@searchTermAirFryer": {
+    "description": "A popular-search chip. Tapping it searches the English catalogue word."
+  },
+  "searchLoadErrorTitle": "Couldn’t load products",
+  "searchLoadErrorMessage": "Check your connection and try again.",
+  "searchShowMore": "Show more",
+  "searchLoadMoreError": "Couldn’t load more products.",
+  "searchShowingOf": "Showing {shown} of {total}",
+  "@searchShowingOf": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "searchFilterGender": "Gender"
+}

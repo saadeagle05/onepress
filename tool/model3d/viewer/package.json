@@ -1,0 +1,12 @@
+{
+  "name": "onepress-model3d-viewer",
+  "private": true,
+  "description": "Builds web/model3d/viewer.js (three.js viewer for the Outfit Builder).",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=iife --target=es2019 --define:import.meta.url=document.baseURI --outfile=../../../web/model3d/viewer.js && mkdir -p ../../../web/model3d/draco && cp node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js ../../../web/model3d/draco/"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

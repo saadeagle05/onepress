@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    `flutter build web --base-href` replaces this. It must start and end
+    with "/".
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#D63A24">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <title>OnePress | Compare Amazon.com.tr, Trendyol and Shein</title>
+  <meta name="description" content="Search Amazon.com.tr, Trendyol and Shein in one place. Compare prices in Turkish lira, build a whole outfit and buy each piece from the store that sells it.">
+
+  <!--
+    Link previews (WhatsApp, iMessage, Facebook, X, LinkedIn, Slack).
+    Once the site has its domain, change og:image and twitter:image to the
+    full address, e.g. https://YOUR-DOMAIN/og-image.png, and add
+    <meta property="og:url" content="https://YOUR-DOMAIN/">. Some apps
+    ignore images given as a relative path.
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OnePress">
+  <meta property="og:title" content="OnePress | Shopping in one press">
+  <meta property="og:description" content="Compare Amazon.com.tr, Trendyol and Shein in one search. Prices in Turkish lira.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The OnePress logo: a gold eagle carrying a shopping bag, above the word Onepress.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OnePress | Shopping in one press">
+  <meta name="twitter:description" content="Compare Amazon.com.tr, Trendyol and Shein in one search. Prices in Turkish lira.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="OnePress">
+  <link rel="manifest" href="manifest.json">
+
+  <!--
+    Instant loading screen. It is plain HTML, so it shows the moment the page
+    arrives while Flutter downloads, then fades out on Flutter's first frame.
+    It uses the same font file the app bundles, so it is cached for the app.
+  -->
+  <link rel="preload" href="assets/assets/fonts/Fraunces-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/images/logo/logo-on-light.webp" as="image">
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      src: url("assets/assets/fonts/Fraunces-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: block;
+    }
+    html, body { margin: 0; height: 100%; background: #FAF8F6; }
+    #op-loading {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: #FAF8F6;
+      transition: opacity 300ms ease-out;
+    }
+    #op-loading.done { opacity: 0; pointer-events: none; }
+    #op-loading .mark {
+      display: block; width: 220px; height: auto;
+      animation: op-press 1.6s ease-in-out infinite;
+    }
+    #op-loading p {
+      margin: 0; font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #6B665C;
+    }
+    @keyframes op-press { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(0.94); } }
+    @media (max-width: 599px) { #op-loading .mark { width: 180px; } }
+    @media (prefers-reduced-motion: reduce) { #op-loading .mark { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="op-loading" role="status" aria-label="Loading OnePress">
+    <img class="mark" src="assets/assets/images/logo/logo-on-light.webp" alt="" width="220" height="119">
+    <p>Shopping in one press.</p>
+  </div>
+  <noscript>
+    <p style="font-family: system-ui, sans-serif; text-align: center; padding: 24px;">
+      OnePress needs JavaScript to run. Please turn it on and reload.
+    </p>
+  </noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('op-loading');
+      if (!el) return;
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 400);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

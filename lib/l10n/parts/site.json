@@ -1,0 +1,39 @@
+{
+  "siteMaintenanceTitle": "We'll be right back",
+  "siteMaintenanceBody": "OnePress is being updated. Please try again in a little while.",
+  "siteCookieText": "OnePress uses your browser's storage to remember your settings and to count visits without personal data.",
+  "siteCookieOk": "OK",
+  "siteCookieMore": "Privacy",
+  "siteNewsletterTitle": "Deals in your inbox",
+  "siteNewsletterBody": "Price drops and new coupons, about once a week. Unsubscribe any time.",
+  "siteNewsletterButton": "Subscribe",
+  "siteNewsletterConsent": "I agree to receive emails from OnePress and have read the privacy notice.",
+  "siteNewsletterThanks": "Thanks! You're subscribed.",
+  "siteNewsletterNeedConsent": "Please tick the box to agree first.",
+  "siteContactTitle": "Send us a message",
+  "siteContactName": "Your name",
+  "siteContactSubject": "Subject",
+  "siteContactMessage": "Message",
+  "siteContactSend": "Send",
+  "siteContactSent": "Thanks! We'll answer by email.",
+  "siteContactNeedMessage": "Please write a message.",
+  "siteSendFailed": "That didn't work. Please try again.",
+  "siteCouponsTitle": "Coupons and deals",
+  "siteCouponsSubtitle": "Codes and offers from the stores, checked by us.",
+  "siteCouponCopy": "Copy code",
+  "siteCouponCopied": "Code copied",
+  "siteCouponEnds": "Ends {date}",
+  "siteCouponOpen": "Go to store",
+  "siteFeaturedTitle": "Our picks",
+  "siteFeaturedSubtitle": "Chosen by the OnePress team.",
+  "siteCampaignEndedTitle": "This campaign has ended",
+  "siteCampaignEndedBody": "Have a look at today's trending products instead.",
+  "siteFaq": "FAQ",
+  "@siteCouponEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,386 @@
+rules_version = '2';
+
+// Who can read and write what in the OnePress database.
+//
+// Visitors and shoppers:
+// - Read the public catalogue and site content (products, collections,
+//   brands, coupons, campaigns, pages, translations, public settings).
+// - Read and write only their own users/<uid> document and what's under it.
+// - Add (never read) analytics: clicks, sessions, searches, and a contact
+//   message or newsletter sign-up, each checked field by field.
+//
+// Admins have a `role` custom claim (owner, manager, editor, support,
+// viewer), set only by Cloud Functions / tool/admin/make_owner.mjs:
+// - owner:   everything
+// - manager: everything except the admin team and settings
+// - editor:  catalogue, content, marketing, translations
+// - support: support inbox; users and login history read-only
+// - viewer:  reads the catalogue, content, stats and reports
+// Owners and managers must have signed in with their second step (MFA),
+// unless the bootstrap script gave them a short grace period to set it up.
+// An account locked after 5 failed sign-ins (`lockedUntil` claim) gets no
+// admin access until the lock ends.
+//
+// Server code (Cloud Functions, scripts) uses the Admin SDK, which skips
+// these rules: audit log, stats, sync logs and login history are written
+// only there.
+//
+// Tests: tool/firebase/rules.test.mjs (see tool/firebase/README.md).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ────────────────────────────────────────────────────────────
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function role() {
+      return signedIn() ? request.auth.token.get('role', '') : '';
+    }
+
+    function nowMillis() {
+      return request.time.toMillis();
+    }
+
+    // A valid admin session: known role, not locked, MFA where required.
+    function adminOk() {
+      return role() in ['owner', 'manager', 'editor', 'support', 'viewer']
+        && request.auth.token.get('lockedUntil', 0) < nowMillis()
+        && (!(role() in ['owner', 'manager'])
+            || request.auth.token.firebase.get('sign_in_second_factor', null) != null
+            || request.auth.token.get('mfaGraceUntil', 0) > nowMillis());
+    }
+
+    function hasRole(roles) {
+      return adminOk() && role() in roles;
+    }
+
+    function anyAdmin() { return adminOk(); }
+    function editors() { return hasRole(['owner', 'manager', 'editor']); }
+    function managers() { return hasRole(['owner', 'manager']); }
+    function owners() { return hasRole(['owner']); }
+    function supportTeam() { return hasRole(['owner', 'manager', 'support']); }
+    function reportReaders() { return hasRole(['owner', 'manager', 'viewer']); }
+
+    // Field [key] is missing, or is text of at most [max] characters.
+    function optionalText(data, key, max) {
+      return !(key in data) || (data[key] is string && data[key].size() <= max);
+    }
+
+    function text(data, key, max) {
+      return key in data && data[key] is string && data[key].size() <= max;
+    }
+
+    // Admin writes must name who made them (the audit log also records it).
+    function stamped() {
+      return request.resource.data.get('updatedBy', '') == request.auth.uid;
+    }
+
+    // Small enough to be a sane document (Firestore caps at 1 MiB).
+    function sane(maxKeys) {
+      return request.resource.data.size() <= maxKeys;
+    }
+
+    // ── Catalogue: public to read, editors write ──────────────────────────
+
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(80)
+        && text(request.resource.data, 'name', 300)
+        && request.resource.data.prices is map;
+      allow delete: if editors();
+
+      // Written by the price-change function; admins read it for charts.
+      match /priceHistory/{entryId} {
+        allow read: if anyAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Unpublished products: only the team sees them.
+    match /productDrafts/{productId} {
+      allow read: if anyAdmin();
+      allow create, update: if editors() && stamped() && sane(80);
+      allow delete: if editors();
+    }
+
+    match /collections/{collectionId} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(40);
+      allow delete: if editors();
+    }
+
+    match /brands/{brandId} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(30);
+      allow delete: if editors();
+    }
+
+    // Category order, names and icons: catalog/categories.
+    match /catalog/{docId} {
+      allow get, list: if true;
+      allow write: if editors() && stamped();
+    }
+
+    // Results of the affiliate link checker (written by a function).
+    match /linkChecks/{checkId} {
+      allow read: if anyAdmin();
+      allow write: if false;
+    }
+
+    // ── Site content: public to read, editors write ───────────────────────
+
+    // content/home, content/seo, content/notifications…
+    match /content/{docId} {
+      allow get, list: if true;
+      allow write: if editors() && stamped();
+    }
+
+    // Static pages (about, contact, privacy, terms, affiliate, faq).
+    match /pages/{slug} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(30);
+      allow delete: if editors();
+    }
+
+    // Text overrides, one document per language: translations/tr.
+    match /translations/{lang} {
+      allow get, list: if true;
+      allow write: if editors() && stamped()
+        && lang in ['en', 'tr', 'fa', 'ps', 'ar'];
+    }
+
+    match /coupons/{couponId} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(30);
+      allow delete: if editors();
+    }
+
+    match /campaigns/{campaignId} {
+      allow get, list: if true;
+      allow create, update: if editors() && stamped() && sane(40);
+      allow delete: if editors();
+    }
+
+    // ── Settings ──────────────────────────────────────────────────────────
+
+    // settings/public: site name, logos, maintenance mode, cookie texts,
+    // affiliate tracking ids. Public to read; only owners change it.
+    // settings/private: backup and weekly-email settings; owners only.
+    // API secret keys are never stored here (they stay in Firebase secrets).
+    match /settings/{docId} {
+      allow get: if docId == 'public' || owners();
+      allow list: if owners();
+      allow write: if owners() && stamped();
+    }
+
+    // Per-store numbers for estimates (conversion rate, commission).
+    match /stores/{storeKey} {
+      allow read: if anyAdmin();
+      allow write: if managers() && stamped();
+    }
+
+    // Written by the sync functions.
+    match /storeStatus/{storeKey} {
+      allow read: if anyAdmin();
+      allow write: if false;
+    }
+
+    match /syncLogs/{logId} {
+      allow read: if anyAdmin();
+      allow write: if false;
+    }
+
+    // Monthly store reports imported from CSV.
+    match /earnings/{entryId} {
+      allow read: if reportReaders();
+      allow create, update: if managers() && stamped();
+      allow delete: if managers();
+    }
+
+    // Daily totals computed by the rollup function.
+    match /statsDaily/{day} {
+      allow read: if anyAdmin();
+      allow write: if false;
+    }
+
+    // ── Shoppers' own data ─────────────────────────────────────────────────
+
+    match /users/{uid} {
+      // No listing for shoppers: nobody can see who else has an account.
+      // Owners, managers and support can read (users are read-only for
+      // support; changes go through Cloud Functions).
+      allow get: if isOwner(uid) || supportTeam();
+      allow list: if supportTeam();
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+      allow delete: if isOwner(uid);
+
+      function validProfile(d) {
+        return d.size() <= 40
+          && optionalText(d, 'displayName', 100)
+          && optionalText(d, 'email', 320)
+          && optionalText(d, 'photoUrl', 2048)
+          && (!('priceAlerts' in d) || d.priceAlerts is bool)
+          && (!('darkMode' in d) || d.darkMode is bool);
+      }
+
+      // Saved items, favourites and outfits under the shopper's document.
+      match /{subcollection}/{docId} {
+        allow get, list: if isOwner(uid) || supportTeam();
+        allow delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && subcollection in ['saved', 'favorites', 'outfits', 'savedOutfits']
+          && request.resource.data.size() <= 30
+          && optionalText(request.resource.data, 'name', 100);
+      }
+    }
+
+    // Private notes the team keeps about a shopper.
+    match /userNotes/{uid} {
+      allow read: if supportTeam();
+      allow create, update: if supportTeam() && stamped();
+      allow delete: if supportTeam();
+    }
+
+    // ── Analytics: anyone adds, only the team reads ───────────────────────
+
+    function device(d) {
+      return d.get('device', 'computer') in ['phone', 'tablet', 'computer'];
+    }
+
+    function country(d) {
+      return !('country' in d) || (d.country is string && d.country.size() <= 8);
+    }
+
+    match /clicks/{clickId} {
+      allow create: if validClick(request.resource.data);
+      allow read: if anyAdmin();
+      allow update, delete: if false;
+
+      function validClick(d) {
+        return d.keys().hasOnly(['productId', 'uid', 'source', 'createdAt',
+                                 'store', 'country', 'device', 'category'])
+          && d.productId is string && d.productId.size() <= 100
+          && d.source in ['product', 'outfit', 'compare']
+          && d.createdAt == request.time
+          && (!('store' in d) || d.store in ['amazon', 'trendyol', 'shein'])
+          && optionalText(d, 'category', 20)
+          && country(d) && device(d)
+          // A click can only be signed with your own account, or by nobody.
+          && (!('uid' in d) || isOwner(d.uid));
+      }
+    }
+
+    // One per visit; `lastSeen` moves while the tab is open (visitors now).
+    // No account or IP is stored.
+    match /sessions/{sessionId} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['startedAt', 'lastSeen', 'device', 'country', 'lang', 'path'])
+        && request.resource.data.startedAt == request.time
+        && request.resource.data.lastSeen == request.time
+        && device(request.resource.data) && country(request.resource.data)
+        && optionalText(request.resource.data, 'lang', 5)
+        && optionalText(request.resource.data, 'path', 200);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen'])
+        && request.resource.data.lastSeen == request.time;
+      allow read: if anyAdmin();
+      allow delete: if false;
+    }
+
+    // What shoppers searched for and how many results they got.
+    match /searches/{searchId} {
+      allow create: if request.resource.data.keys().hasOnly(['q', 'results', 'lang', 'createdAt', 'category'])
+        && text(request.resource.data, 'q', 100)
+        && request.resource.data.results is int
+        && request.resource.data.createdAt == request.time
+        && optionalText(request.resource.data, 'lang', 5)
+        && optionalText(request.resource.data, 'category', 20);
+      allow read: if anyAdmin();
+      allow update, delete: if false;
+    }
+
+    // ── Contact form and newsletter ───────────────────────────────────────
+
+    match /supportMessages/{messageId} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['name', 'email', 'subject', 'message', 'lang', 'uid', 'createdAt', 'status'])
+        && text(request.resource.data, 'email', 320)
+        && text(request.resource.data, 'message', 5000)
+        && optionalText(request.resource.data, 'name', 100)
+        && optionalText(request.resource.data, 'subject', 200)
+        && optionalText(request.resource.data, 'lang', 5)
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && (!('uid' in request.resource.data) || isOwner(request.resource.data.uid));
+      allow read: if supportTeam();
+      allow update: if supportTeam() && stamped();
+      allow delete: if managers();
+    }
+
+    // Document id: the address in lower case. Signing up again just
+    // renews consent; nobody can read the list except owners/managers.
+    match /newsletter/{subscriberId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'lang', 'consentAt', 'consentText', 'status'])
+        && text(request.resource.data, 'email', 320)
+        && request.resource.data.email.lower() == subscriberId
+        && request.resource.data.consentAt == request.time
+        && request.resource.data.status == 'subscribed'
+        && optionalText(request.resource.data, 'consentText', 500)
+        && optionalText(request.resource.data, 'lang', 5);
+      allow read: if managers();
+      allow update: if managers() && stamped();
+      allow delete: if managers();
+    }
+
+    // ── Security and the admin team ───────────────────────────────────────
+
+    // admins/{uid}: role mirror, last sign-in, preferences. Roles are
+    // changed only by functions; an admin may save their own `prefs`.
+    match /admins/{uid} {
+      allow get: if isOwner(uid) || managers();
+      allow list: if managers();
+      allow create, update: if isOwner(uid) && anyAdmin()
+        && request.resource.data.diff(resource == null ? {} : resource.data)
+             .affectedKeys().hasOnly(['prefs']);
+      allow delete: if false;
+    }
+
+    match /audit/{entryId} {
+      allow read: if managers();
+      allow write: if false;
+    }
+
+    // Admin and shopper sign-ins. Shoppers add their own (no IP, no email).
+    match /loginHistory/{entryId} {
+      allow read: if supportTeam();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'kind', 'device', 'createdAt', 'method'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.kind == 'shop'
+        && request.resource.data.createdAt == request.time
+        && device(request.resource.data)
+        && optionalText(request.resource.data, 'method', 20);
+      allow update, delete: if false;
+    }
+
+    match /loginFailures/{entryId} {
+      allow read: if supportTeam();
+      allow write: if false;
+    }
+
+    match /adminLocks/{id} {
+      allow read, write: if false;
+    }
+
+    // Outgoing email for the "Trigger Email" extension (weekly summary).
+    match /mail/{id} {
+      allow read, write: if false;
+    }
+  }
+}
