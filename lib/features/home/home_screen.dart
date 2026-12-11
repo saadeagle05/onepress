@@ -320,7 +320,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 trending.isEmpty
                     ? PageContainer(
                         child: Text(
-                          l.homeNothingTrending(categoryName ?? ''),
+                          categoryName == null
+                              ? l.homeNothingTrendingYet
+                              : l.homeNothingTrending(categoryName),
                           style: context.text.bodyMedium!.copyWith(
                             color: context.op.muted,
                           ),

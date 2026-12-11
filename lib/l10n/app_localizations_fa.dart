@@ -2897,6 +2897,9 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get homeNothingTrendingYet => 'هنوز چیز پرطرفداری نیست.';
+
+  @override
   String get homeForYouTitle => 'برای شما';
 
   @override

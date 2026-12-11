@@ -332,7 +332,11 @@ class _FooterLink extends StatelessWidget {
       onPressed: onTap,
       style: ButtonStyle(
         padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-        minimumSize: const WidgetStatePropertyAll(Size(0, 36)),
+        // At least 48x48 so the touch area is big enough, inside the button
+        // itself: Material's padded tap target would centre short links
+        // ("Men", "FAQ") in a 48-pixel box, out of line with the others.
+        minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         alignment: AlignmentDirectional.centerStart,
         foregroundColor: WidgetStateProperty.resolveWith(
           (states) =>

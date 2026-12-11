@@ -1434,6 +1434,7 @@
       }
     }
   },
+  "homeNothingTrendingYet": "Nothing trending yet.",
   "homeForYouTitle": "For you",
   "homeForYouSubtitle": "Picked from all three stores",
   "homeMoreInCategory": "More in {category}",

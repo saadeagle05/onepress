@@ -203,6 +203,7 @@ const l10nTable = <String, Map<String, String>>{
   'homeMoreInCategory': {'en': 'More in {category}', 'tr': '{category} kategorisinde daha fazlası', 'fa': 'بیشتر در {category}', 'ps': 'په {category} کې نور', 'ar': 'المزيد في {category}'},
   'homeNoPriceDrops': {'en': 'No price drops right now.', 'tr': 'Şu anda fiyatı düşen ürün yok.', 'fa': 'فعلاً کاهش قیمتی نیست.', 'ps': 'اوس مهال د بیې کمښت نشته.', 'ar': 'لا توجد انخفاضات في الأسعار حاليًا.'},
   'homeNothingTrending': {'en': 'Nothing trending in {category} yet.', 'tr': '{category} kategorisinde henüz trend olan bir şey yok.', 'fa': 'هنوز چیز پرطرفداری در {category} نیست.', 'ps': 'په {category} کې لا تر اوسه څه مشهور نه دي.', 'ar': 'لا يوجد شيء رائج في {category} حتى الآن.'},
+  'homeNothingTrendingYet': {'en': 'Nothing trending yet.', 'tr': 'Henüz trend olan bir şey yok.', 'fa': 'هنوز چیز پرطرفداری نیست.', 'ps': 'لا تر اوسه څه مشهور نه دي.', 'ar': 'لا يوجد شيء رائج حتى الآن.'},
   'homeOnTheModel': {'en': 'On the model', 'tr': 'Modelin üzerinde', 'fa': 'روی مدل', 'ps': 'پر ماډل', 'ar': 'على العارضة'},
   'homePriceDropSemantic': {'en': '{product}, now {price}, was {oldPrice}', 'tr': '{product}, şimdi {price}, önceden {oldPrice}', 'fa': '{product}، حالا {price}، قبلاً {oldPrice}', 'ps': '{product}، اوس {price}، مخکې {oldPrice}', 'ar': '{product}، الآن {price}، كان {oldPrice}'},
   'homePriceDrops': {'en': 'Price drops', 'tr': 'Fiyat düşüşleri', 'fa': 'کاهش قیمت‌ها', 'ps': 'د بیې کمښت', 'ar': 'انخفاضات الأسعار'},

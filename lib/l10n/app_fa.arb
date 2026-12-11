@@ -864,6 +864,7 @@
   "homeTrendingInCategory": "پرطرفدار در {category}",
   "homeSeeAll": "مشاهدهٔ همه",
   "homeNothingTrending": "هنوز چیز پرطرفداری در {category} نیست.",
+  "homeNothingTrendingYet": "هنوز چیز پرطرفداری نیست.",
   "homeForYouTitle": "برای شما",
   "homeForYouSubtitle": "انتخاب‌شده از هر سه فروشگاه",
   "homeMoreInCategory": "بیشتر در {category}",

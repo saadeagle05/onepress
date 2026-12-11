@@ -2893,6 +2893,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get homeNothingTrendingYet => 'لا يوجد شيء رائج حتى الآن.';
+
+  @override
   String get homeForYouTitle => 'مختارات لك';
 
   @override

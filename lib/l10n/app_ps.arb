@@ -864,6 +864,7 @@
   "homeTrendingInCategory": "په {category} کې مشهور",
   "homeSeeAll": "ټول وګورئ",
   "homeNothingTrending": "په {category} کې لا تر اوسه څه مشهور نه دي.",
+  "homeNothingTrendingYet": "لا تر اوسه څه مشهور نه دي.",
   "homeForYouTitle": "ستاسو لپاره",
   "homeForYouSubtitle": "له دریو واړو پلورنځیو غوره شوي",
   "homeMoreInCategory": "په {category} کې نور",

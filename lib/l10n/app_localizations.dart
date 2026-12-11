@@ -5288,6 +5288,12 @@ abstract class AppLocalizations {
   /// **'Nothing trending in {category} yet.'**
   String homeNothingTrending(String category);
 
+  /// No description provided for @homeNothingTrendingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing trending yet.'**
+  String get homeNothingTrendingYet;
+
   /// No description provided for @homeForYouTitle.
   ///
   /// In en, this message translates to:

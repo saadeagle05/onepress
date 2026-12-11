@@ -1601,6 +1601,8 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get homeSeeAll => _o('homeSeeAll') ?? _base.homeSeeAll;
   @override
+  String get homeNothingTrendingYet => _o('homeNothingTrendingYet') ?? _base.homeNothingTrendingYet;
+  @override
   String get homeForYouTitle => _o('homeForYouTitle') ?? _base.homeForYouTitle;
   @override
   String get homeForYouSubtitle => _o('homeForYouSubtitle') ?? _base.homeForYouSubtitle;

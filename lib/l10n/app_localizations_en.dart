@@ -2897,6 +2897,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeNothingTrendingYet => 'Nothing trending yet.';
+
+  @override
   String get homeForYouTitle => 'For you';
 
   @override

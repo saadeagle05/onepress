@@ -2891,6 +2891,9 @@ class AppLocalizationsPs extends AppLocalizations {
   }
 
   @override
+  String get homeNothingTrendingYet => 'لا تر اوسه څه مشهور نه دي.';
+
+  @override
   String get homeForYouTitle => 'ستاسو لپاره';
 
   @override

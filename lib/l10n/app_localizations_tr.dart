@@ -2909,6 +2909,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get homeNothingTrendingYet => 'Henüz trend olan bir şey yok.';
+
+  @override
   String get homeForYouTitle => 'Sizin için';
 
   @override

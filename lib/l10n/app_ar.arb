@@ -864,6 +864,7 @@
   "homeTrendingInCategory": "الأكثر رواجًا في {category}",
   "homeSeeAll": "عرض الكل",
   "homeNothingTrending": "لا يوجد شيء رائج في {category} حتى الآن.",
+  "homeNothingTrendingYet": "لا يوجد شيء رائج حتى الآن.",
   "homeForYouTitle": "مختارات لك",
   "homeForYouSubtitle": "مختارة من المتاجر الثلاثة",
   "homeMoreInCategory": "المزيد في {category}",
