@@ -677,6 +677,8 @@ class Viewer {
       }
     }
     this._bodyTargets(look);
+    // Long hair over a blazer or jacket instead of through it.
+    this._setMorph('over_outer', has(['blazer', 'jacket']) ? 1 : 0);
     const styles = Object.keys(this.hairs);
     const hair = this.hairs[look.hair] ? look.hair : styles[0];
     for (const [id, meshes] of Object.entries(this.hairs)) {

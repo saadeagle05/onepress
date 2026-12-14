@@ -97,6 +97,17 @@ Height and Weight sliders under the 3D model (`ModelStyling.heightCm/weightKg`).
 After rebuilding models or the viewer, change `_model3dVersion` in
 `lib/ui/model/model3d/model3d_view_web.dart` so browsers fetch the new files.
 
+## Fixes for realism (garments.py)
+
+- `flatten_nipples`: fits a smooth surface to the skin around each nipple
+  and pulls the bump back onto it, so tops don't show points (the body is
+  never shown without a top).
+- `smooth_weights`: softer skin weights on tops, so sleeves don't pinch or
+  wing out when an arm is raised.
+- `hair_clear`: long hair is moved out of every top in the base model, and
+  the `over_outer` shape key on each hair moves it out of blazers and
+  jackets (the viewer turns it on while one is worn).
+
 ## How garments are made
 
 A garment is a **shell**: the region of the body it covers, pushed out a

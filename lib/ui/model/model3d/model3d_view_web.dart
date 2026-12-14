@@ -33,7 +33,7 @@ const _modelBase = 'assets/assets/models/';
 /// Change this whenever the viewer or the models are rebuilt. The site lets
 /// browsers keep .js and .glb files for a week, so a new value gives them
 /// new addresses and visitors get the new 3D model straight away.
-const _model3dVersion = '2026-12-14b';
+const _model3dVersion = '2026-12-14c';
 
 bool? _webgl;
 

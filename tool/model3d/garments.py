@@ -672,3 +672,126 @@ def layer_over(info, outer, inners, margin=0.005, z_max=None, reach=0.08):
             moved += 1
     outer.data.update()
     return moved
+
+
+# ------------------------------------------------- fixes for realism ---
+
+def flatten_nipples(body, inner=0.013, outer=0.03):
+    """Take the nipples off the body mesh. The model is never shown without
+    a top, and garments are built from the body, so any bump here prints
+    through every top.
+
+    Per side: fit a smooth quadratic surface depth = f(x, z) to the skin in
+    a ring around the nipple (inner..outer metres from it), then pull every
+    vertex within `inner` that sticks out in front of that surface back onto
+    it, blending out towards the edge. (Laplacian smoothing barely moves
+    this very dense patch.)"""
+    me = body.data
+    names = {g.name: g.index for g in body.vertex_groups}
+    gid = names.get("nippleTip", names.get("nipple"))
+    if gid is None:
+        return 0
+    co = np.array([v.co[:] for v in me.vertices])
+    tip = np.array([any(g.group == gid and g.weight > 0.3 for g in v.groups) for v in me.vertices])
+    moved = 0
+    for side in (1, -1):
+        t = tip & (np.sign(co[:, 0]) == side)
+        if not t.any():
+            continue
+        c = co[t].mean(axis=0)
+        d = np.hypot(co[:, 0] - c[0], co[:, 2] - c[2])
+        front = co[:, 1] < c[1] + 0.06          # front of the chest only
+        ring = front & (d > inner) & (d < outer)
+        x, z, y = co[ring, 0] - c[0], co[ring, 2] - c[2], co[ring, 1]
+        A = np.stack([np.ones_like(x), x, z, x * x, x * z, z * z], axis=1)
+        coef, *_ = np.linalg.lstsq(A, y, rcond=None)
+        near = np.where(front & (d <= inner))[0]
+        for i in near:
+            xi, zi = co[i, 0] - c[0], co[i, 2] - c[2]
+            fy = coef @ np.array([1, xi, zi, xi * xi, xi * zi, zi * zi])
+            # -Y is the front: a vertex in front of the surface sticks out.
+            if co[i, 1] < fy:
+                w = 1.0 if d[i] < inner * 0.7 else (inner - d[i]) / (inner * 0.3)
+                co[i, 1] += (fy - co[i, 1]) * max(0.0, min(1.0, w))
+                me.vertices[i].co = co[i]
+                moved += 1
+    me.update()
+    return moved
+
+
+def smooth_weights(obj, iterations=6, keep=4):
+    """Laplacian-smooth a garment's skin weights. Shells copy the body's
+    weights, whose sharp shoulder transitions pinch and wing loose sleeves
+    when an arm is raised; cloth wants softer ones."""
+    me = obj.data
+    n = len(me.vertices)
+    G = len(obj.vertex_groups)
+    if not n or not G:
+        return
+    W = np.zeros((n, G))
+    for v in me.vertices:
+        for g in v.groups:
+            W[v.index, g.group] = g.weight
+    nb = [[] for _ in range(n)]
+    for e in me.edges:
+        a, b = e.vertices
+        nb[a].append(b)
+        nb[b].append(a)
+    for _ in range(iterations):
+        new = W.copy()
+        for i in range(n):
+            if nb[i]:
+                new[i] = W[i] * 0.5 + W[nb[i]].mean(axis=0) * 0.5
+        W = new
+    # Keep the strongest few, normalised.
+    for i in range(n):
+        row = W[i]
+        if keep < G:
+            cut = np.partition(row, -keep)[-keep]
+            row[row < max(cut, 0.01)] = 0
+        s = row.sum()
+        if s > 0:
+            W[i] = row / s
+    for g in obj.vertex_groups:
+        g.remove(range(n))
+    for gi, g in enumerate(obj.vertex_groups):
+        col = W[:, gi]
+        for i in np.where(col > 0)[0]:
+            g.add([int(i)], float(col[i]), "REPLACE")
+
+
+def hair_clear(info, hair, garments, margin=0.004, reach=0.1):
+    """World-space offsets that move `hair` out of `garments` (rest pose),
+    along the body normal, so long hair lies on the clothes instead of
+    passing through them. Hair on the head is left alone; the push fades in
+    below the neck."""
+    from mathutils.bvhtree import BVHTree
+    trees = []
+    for o in garments:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.transform(o.matrix_world)
+        trees.append(BVHTree.FromBMesh(bm))
+        bm.free()
+    mw = hair.matrix_world
+    out = np.zeros((len(hair.data.vertices), 3))
+    z_start = info.z_neck - 0.01
+    for v in hair.data.vertices:
+        p = mw @ v.co
+        if p.z > z_start:
+            continue
+        fade = min(1.0, (z_start - p.z) / 0.05)
+        loc, nrm, _, _ = info.bvh_core.find_nearest(p)
+        if loc is None:
+            continue
+        s = (p - loc).dot(nrm)
+        if s < -0.01:
+            continue  # inside the body: not a strand lying on the clothes
+        need = s
+        for t in trees:
+            hit, _, _, dist = t.ray_cast(loc + nrm * 0.0005, nrm, reach)
+            if hit is not None:
+                need = max(need, dist + 0.0005 + margin)
+        if need > s:
+            out[v.index] = np.array(nrm) * (need - s) * fade
+    return out

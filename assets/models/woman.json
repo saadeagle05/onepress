@@ -116,6 +116,7 @@
  "morphs": [
   "blink",
   "smile",
-  "heavy"
+  "heavy",
+  "over_outer"
  ]
 }

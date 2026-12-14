@@ -24,6 +24,7 @@ import export  # noqa: E402
 import morphs  # noqa: E402
 import json  # noqa: E402
 import numpy as np  # noqa: E402
+from mathutils import Vector  # noqa: E402
 from common import OUT_MODELS  # noqa: E402
 
 a = args()
@@ -34,6 +35,8 @@ clear_scene()
 
 rig, body, parts = humans.build_human(gender)
 captured = parts.pop("morphs")
+# Flat nipples: they printed through every top (the body is never bare).
+print("NIPPLES flattened", G.flatten_nipples(body))
 height = max((body.matrix_world @ v.co).z for v in body.data.vertices)
 print("HEIGHT", gender, round(height, 3), "verts", len(body.data.vertices))
 
@@ -55,6 +58,29 @@ for gid, obj in built.items():
     if catalog.GARMENTS[gid][0] == "outer" and inner_tops:
         n = G.layer_over(info, obj, inner_tops, margin=0.005, z_max=info.z_neck - 0.03)
         print("LAYER", gid, "pushed", n, "of", len(obj.data.vertices))
+
+# Softer skin weights on tops, so sleeves don't pinch when an arm goes up.
+for gid in ("base_top", "tshirt", "shirt", "hoodie", "blazer", "jacket", "dress"):
+    if gid in built:
+        G.smooth_weights(built[gid])
+
+# Long hair lies on the clothes: out of every top in the base model, and
+# out of blazers/jackets through the "over_outer" key (set by the viewer
+# while one is worn).
+hair_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress") if g in built]
+hair_outers = [built[g] for g in ("blazer", "jacket") if g in built]
+hair_keys = {}
+for style, h in parts["hairs"].items():
+    inv = np.linalg.inv(np.array(h.matrix_world)[:3, :3])
+    d = G.hair_clear(info, h, hair_tops) @ inv.T
+    for v, dv in zip(h.data.vertices, d):
+        if dv.any():
+            v.co = v.co + Vector(dv)
+    h.data.update()
+    if hair_outers:
+        hair_keys[style] = G.hair_clear(info, h, hair_tops + hair_outers, margin=0.005) @ inv.T
+    print("HAIR", style, "moved", int((np.abs(d).sum(axis=1) > 0).sum()),
+          "outer key", int((np.abs(hair_keys.get(style, d * 0)).sum(axis=1) > 0).sum()))
 
 base = posing.base_pose(rig, gender)
 core = (info.armw < 0.3) & (np.abs(info.co[:, 2] - (info.z_belly - 0.03)) < 0.015) & (info.co[:, 0] > 0)
@@ -127,6 +153,8 @@ if "--no-export" not in a:
         "garment": list(built.values()),
         "lashes": [parts["lashes"]],
     })
+    for style, d in hair_keys.items():
+        morphs.add_keys(parts["hairs"][style], {"over_outer": d})
     export.tidy_materials(body, parts)
     morphs.subdivide_with_keys(body)
     export.split_feet(body, info.z_ankle - 0.025)
@@ -146,7 +174,7 @@ if "--no-export" not in a:
         "garments": {gid: {"node": "G_" + gid, "slot": catalog.GARMENTS[gid][0],
                            "color": catalog.GARMENTS[gid][2]} for gid in built},
         "heels": heel,
-        "morphs": list(morphs.KEYS),
+        "morphs": list(morphs.KEYS) + ["over_outer"],
     }
     with open(os.path.join(OUT_MODELS, gender + ".json"), "w") as fh:
         json.dump(manifest, fh, indent=1)
