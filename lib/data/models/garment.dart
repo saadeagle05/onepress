@@ -280,7 +280,7 @@ enum HairStyle {
   };
 }
 
-/// How the model is styled beyond the clothes: hair and extras.
+/// How the model is styled beyond the clothes: hair, extras and body size.
 class ModelStyling {
   const ModelStyling({
     this.hairColour = HairColour.black,
@@ -289,7 +289,43 @@ class ModelStyling {
     this.jewellery = false,
     this.hijab = false,
     this.hijabColour = HijabColour.black,
+    this.heightCm,
+    this.weightKg,
   });
+
+  /// Body height and weight the shopper set for the 3D model; null keeps
+  /// the figure's own (see [defaultHeightCm] and [defaultWeightKg]).
+  final int? heightCm;
+  final int? weightKg;
+
+  static const minHeightCm = 145;
+  static const maxHeightCm = 205;
+  static const minWeightKg = 40;
+  static const maxWeightKg = 140;
+
+  /// The 3D models as built (tool/model3d, `BODY` in viewer.js).
+  static int defaultHeightCm(ModelFigure figure) =>
+      figure == ModelFigure.woman ? 170 : 186;
+  static int defaultWeightKg(ModelFigure figure) =>
+      figure == ModelFigure.woman ? 60 : 80;
+
+  int heightOf(ModelFigure figure) => heightCm ?? defaultHeightCm(figure);
+  int weightOf(ModelFigure figure) => weightKg ?? defaultWeightKg(figure);
+
+  /// Whether the shopper changed height or weight.
+  bool get customBody => heightCm != null || weightKg != null;
+
+  /// The same styling with this body size (null = the figure's own).
+  ModelStyling withBody({int? heightCm, int? weightKg}) => ModelStyling(
+    hairColour: hairColour,
+    hairStyle: hairStyle,
+    sunglasses: sunglasses,
+    jewellery: jewellery,
+    hijab: hijab,
+    hijabColour: hijabColour,
+    heightCm: heightCm,
+    weightKg: weightKg,
+  );
 
   static const standard = ModelStyling();
 
@@ -319,6 +355,8 @@ class ModelStyling {
     jewellery: jewellery ?? this.jewellery,
     hijab: hijab ?? this.hijab,
     hijabColour: hijabColour ?? this.hijabColour,
+    heightCm: heightCm,
+    weightKg: weightKg,
   );
 
   Map<String, Object> toJson() => {
@@ -328,6 +366,8 @@ class ModelStyling {
     'jewellery': jewellery,
     'hijab': hijab,
     'hijabColour': hijabColour.name,
+    'heightCm': ?heightCm,
+    'weightKg': ?weightKg,
   };
 
   /// Reads [toJson] output. Anything missing or unknown falls back to the
@@ -345,8 +385,13 @@ class ModelStyling {
       hijabColour:
           HijabColour.values.asNameMap()[raw['hijabColour']] ??
           HijabColour.black,
+      heightCm: _intIn(raw['heightCm'], minHeightCm, maxHeightCm),
+      weightKg: _intIn(raw['weightKg'], minWeightKg, maxWeightKg),
     );
   }
+
+  static int? _intIn(Object? v, int min, int max) =>
+      v is num ? v.round().clamp(min, max) : null;
 
   @override
   bool operator ==(Object other) =>
@@ -356,7 +401,9 @@ class ModelStyling {
       other.sunglasses == sunglasses &&
       other.jewellery == jewellery &&
       other.hijab == hijab &&
-      other.hijabColour == hijabColour;
+      other.hijabColour == hijabColour &&
+      other.heightCm == heightCm &&
+      other.weightKg == weightKg;
 
   @override
   int get hashCode => Object.hash(
@@ -366,5 +413,7 @@ class ModelStyling {
     jewellery,
     hijab,
     hijabColour,
+    heightCm,
+    weightKg,
   );
 }

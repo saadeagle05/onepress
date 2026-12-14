@@ -160,14 +160,20 @@ def build(info, gid, gender):
         return collar(-0.012, offset, 0.0, start=-0.035)
 
     if gid == "base_top":
-        bm, idx = G.shell(I, _top_sel(I, I.z_hip + 0.01, 0.16),
-                          0.0038, smooth_iter=2, min_offset=0.0034,
-                          cuts=[("z", I.z_hip + 0.01), ("arm_l", 0.16), ("arm_r", 0.16), NECK])
+        # A soft fitted tee, not a second skin: loose enough over the chest
+        # that the body never shows through while breathing, and long enough
+        # to sit over the leggings' waistband (no skin gap when moving).
+        hem = I.z_hip - 0.03
+        bm, idx = G.shell(I, _top_sel(I, hem, 0.2),
+                          0.0085 if man else 0.0085, smooth_iter=10, min_offset=0.0072,
+                          hang_from=I.z_belly,
+                          cuts=[("z", hem), ("arm_l", 0.2), ("arm_r", 0.2), NECK],
+                          inflate=_inflate_arms(I, 0.042 if man else 0.038, from_t=0.12))
         parts.append((bm, idx))
     elif gid == "base_bottom":
-        off = 0.0032 if man else 0.0024
+        off = 0.0032 if man else 0.003
         bm, idx = G.shell(I, _bottom_sel(I, I.z_hip + 0.0, I.z_ankle + 0.03), off,
-                          smooth_iter=3 if man else 1, min_offset=0.0024,
+                          smooth_iter=3 if man else 3, min_offset=0.0026,
                           cuts=[("z", I.z_hip + 0.0), ("z", I.z_ankle + 0.03)])
         parts.append((bm, idx))
     elif gid == "tshirt":

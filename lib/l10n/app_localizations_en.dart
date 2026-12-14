@@ -3750,6 +3750,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get outfitPreviewComingSoon => 'Preview coming soon';
 
   @override
+  String get modelBody => 'Body';
+
+  @override
+  String get modelHeight => 'Height';
+
+  @override
+  String get modelWeight => 'Weight';
+
+  @override
+  String modelHeightValue(int cm) {
+    return '$cm cm';
+  }
+
+  @override
+  String modelWeightValue(int kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String get modelBodyReset => 'Reset';
+
+  @override
+  String get outfitNoPieces =>
+      'No pieces here yet. They\'ll show up as soon as products are added to the shop.';
+
+  @override
   String get commonBack => 'Back';
 
   @override

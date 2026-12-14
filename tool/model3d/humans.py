@@ -3,6 +3,7 @@ import os
 import bpy
 import bmesh
 from common import (HumanService, TargetService, user_data, mpfb_data)
+import morphs
 
 # Body settings. MakeHuman macros run 0..1; age 0.5 = 25 years old.
 BODIES = {
@@ -116,6 +117,8 @@ def build_human(gender):
         _load_target(body, name, weight)
     # Bake shape keys before rigging so the skeleton fits the final shape.
     TargetService.bake_targets(body)
+    # Blink, smile and body-weight keys, read while the mesh is still whole.
+    captured = morphs.capture(body, gender, macro)
     lowest = min((body.matrix_world @ v.co).z for v in body.data.vertices
                  if any(g.group == body.vertex_groups["body"].index for g in v.groups))
     body.location.z -= lowest
@@ -151,7 +154,8 @@ def build_human(gender):
             if m.type != "ARMATURE":
                 obj.modifiers.remove(m)
     body.name, eyes.name, brows.name, lashes.name = "Body", "Eyes", "Eyebrows", "Eyelashes"
-    return rig, body, {"eyes": eyes, "brows": brows, "lashes": lashes, "hairs": hairs}
+    return rig, body, {"eyes": eyes, "brows": brows, "lashes": lashes, "hairs": hairs,
+                       "morphs": captured}
 
 
 def _strip_helpers(body):

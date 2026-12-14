@@ -6589,6 +6589,48 @@ abstract class AppLocalizations {
   /// **'Preview coming soon'**
   String get outfitPreviewComingSoon;
 
+  /// No description provided for @modelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get modelBody;
+
+  /// No description provided for @modelHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get modelHeight;
+
+  /// No description provided for @modelWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get modelWeight;
+
+  /// No description provided for @modelHeightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{cm} cm'**
+  String modelHeightValue(int cm);
+
+  /// No description provided for @modelWeightValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg'**
+  String modelWeightValue(int kg);
+
+  /// No description provided for @modelBodyReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get modelBodyReset;
+
+  /// Under a slot heading in the Outfit Builder when the shop has no products for it yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No pieces here yet. They\'ll show up as soon as products are added to the shop.'**
+  String get outfitNoPieces;
+
   /// No description provided for @commonBack.
   ///
   /// In en, this message translates to:

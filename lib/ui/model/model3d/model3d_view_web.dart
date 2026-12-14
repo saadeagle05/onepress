@@ -30,6 +30,11 @@ extension type _Viewer._(JSObject _) implements JSObject {
 /// Where the GLBs are served (Flutter puts assets under `assets/`).
 const _modelBase = 'assets/assets/models/';
 
+/// Change this whenever the viewer or the models are rebuilt. The site lets
+/// browsers keep .js and .glb files for a week, so a new value gives them
+/// new addresses and visitors get the new 3D model straight away.
+const _model3dVersion = '2026-12-14b';
+
 bool? _webgl;
 
 /// Whether the browser has WebGL, checked without downloading the viewer.
@@ -50,7 +55,7 @@ Future<_Api?> _loadViewer() => _loading ??= () async {
   if (_api != null) return _api;
   final done = Completer<_Api?>();
   final script = web.HTMLScriptElement()
-    ..src = 'model3d/viewer.js'
+    ..src = 'model3d/viewer.js?v=$_model3dVersion'
     ..async = true;
   script.onload = ((web.Event _) => done.complete(_api)).toJS;
   script.onerror = ((web.Event _) => done.complete(null)).toJS;
@@ -103,6 +108,7 @@ class _Model3DCanvasState extends State<Model3DCanvas> {
     }
     final opts = JSObject()
       ..['base'] = _modelBase.toJS
+      ..['version'] = _model3dVersion.toJS
       ..['reduceMotion'] = widget.reduceMotion.toJS
       ..['interactive'] = false.toJS
       ..['onEvent'] = ((JSString e) => _onEvent(e.toDart)).toJS;

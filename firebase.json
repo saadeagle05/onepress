@@ -87,11 +87,20 @@
     ],
     "headers": [
       {
-        "source": "**/*.@(js|wasm|json|ttf|otf|webp|png|glb|ico)",
+        "source": "**/*.@(ttf|otf|webp|png|ico)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|wasm|json|glb)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
           }
         ]
       },

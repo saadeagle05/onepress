@@ -1929,6 +1929,16 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get outfitPreviewComingSoon => _o('outfitPreviewComingSoon') ?? _base.outfitPreviewComingSoon;
   @override
+  String get modelBody => _o('modelBody') ?? _base.modelBody;
+  @override
+  String get modelHeight => _o('modelHeight') ?? _base.modelHeight;
+  @override
+  String get modelWeight => _o('modelWeight') ?? _base.modelWeight;
+  @override
+  String get modelBodyReset => _o('modelBodyReset') ?? _base.modelBodyReset;
+  @override
+  String get outfitNoPieces => _o('outfitNoPieces') ?? _base.outfitNoPieces;
+  @override
   String get commonBack => _o('commonBack') ?? _base.commonBack;
   @override
   String get commonSave => _o('commonSave') ?? _base.commonSave;
@@ -2599,6 +2609,10 @@ class OverridableLocalizations extends AppLocalizations {
   String modelWithSunglasses(String description) => _o('modelWithSunglasses', {'description': description}) ?? _base.modelWithSunglasses(description);
   @override
   String modelWithJewellery(String description) => _o('modelWithJewellery', {'description': description}) ?? _base.modelWithJewellery(description);
+  @override
+  String modelHeightValue(int cm) => _o('modelHeightValue', {'cm': cm}) ?? _base.modelHeightValue(cm);
+  @override
+  String modelWeightValue(int kg) => _o('modelWeightValue', {'kg': kg}) ?? _base.modelWeightValue(kg);
   @override
   String commonBuyOn(String store) => _o('commonBuyOn', {'store': store}) ?? _base.commonBuyOn(store);
   @override

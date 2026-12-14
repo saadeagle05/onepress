@@ -2112,6 +2112,30 @@
   "@outfitPreviewComingSoon": {
     "description": "Under a piece in \"Your look\" that has no picture on the model yet."
   },
+  "modelBody": "Body",
+  "modelHeight": "Height",
+  "modelWeight": "Weight",
+  "modelHeightValue": "{cm} cm",
+  "@modelHeightValue": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "modelWeightValue": "{kg} kg",
+  "@modelWeightValue": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "modelBodyReset": "Reset",
+  "outfitNoPieces": "No pieces here yet. They'll show up as soon as products are added to the shop.",
+  "@outfitNoPieces": {
+    "description": "Under a slot heading in the Outfit Builder when the shop has no products for it yet."
+  },
   "commonBack": "Back",
   "commonSave": "Save",
   "commonView": "View",

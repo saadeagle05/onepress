@@ -3784,6 +3784,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get outfitPreviewComingSoon => 'المعاينة قريبًا';
 
   @override
+  String get modelBody => 'الجسم';
+
+  @override
+  String get modelHeight => 'الطول';
+
+  @override
+  String get modelWeight => 'الوزن';
+
+  @override
+  String modelHeightValue(int cm) {
+    return '$cm سم';
+  }
+
+  @override
+  String modelWeightValue(int kg) {
+    return '$kg كغ';
+  }
+
+  @override
+  String get modelBodyReset => 'إعادة الضبط';
+
+  @override
+  String get outfitNoPieces =>
+      'لا توجد قطع هنا بعد. ستظهر هنا فور إضافة منتجات إلى المتجر.';
+
+  @override
   String get commonBack => 'رجوع';
 
   @override

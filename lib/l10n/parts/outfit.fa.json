@@ -71,5 +71,12 @@
   "outfitPhotoAccessory": "لوازم جانبی",
   "outfitNoJacketYet": "هنوز کرتی نیست",
   "outfitNoAccessoryYet": "هنوز لوازم جانبی نیست",
-  "outfitPreviewComingSoon": "پیش‌نمایش به زودی"
+  "outfitPreviewComingSoon": "پیش‌نمایش به زودی",
+  "modelBody": "بدن",
+  "modelHeight": "قد",
+  "modelWeight": "وزن",
+  "modelHeightValue": "{cm} سانتی",
+  "modelWeightValue": "{kg} کیلو",
+  "modelBodyReset": "بازنشانی",
+  "outfitNoPieces": "هنوز هیچ جنسی اینجا نیست. به محض اضافه شدن اجناس به فروشگاه، اینجا نشان داده می‌شود."
 }

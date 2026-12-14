@@ -16,11 +16,16 @@
   "deep": "textures/woman_deep.webp"
  },
  "animations": {
-  "idle": 4.0,
+  "idle": 8.0,
   "weight_shift": 5.0,
   "hand_on_hip": 5.5,
   "turn": 4.0,
-  "look_down": 4.5
+  "look_down": 4.5,
+  "hands_on_hips": 5.5,
+  "over_shoulder": 5.0,
+  "hair_touch": 4.5,
+  "step_pose": 5.5,
+  "wave": 3.6
  },
  "garments": {
   "base_top": {
@@ -107,5 +112,10 @@
  "heels": {
   "lift": 0.0408,
   "footAngle": 25.0
- }
+ },
+ "morphs": [
+  "blink",
+  "smile",
+  "heavy"
+ ]
 }

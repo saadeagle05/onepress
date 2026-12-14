@@ -272,9 +272,10 @@ def key_poses(rig, gender, base, info):
 
     # Left hand on hip.
     apply(rig, base)
-    hip = Vector((info["hip_x"] + 0.01, info["hip_y"], info["hip_z"]))
-    _arm_ik(rig, "l", hip, Vector((1, 0.9, 0)))
-    aim(rig, "hand_l", (-0.35, -0.55, -0.75))
+    # Hand on the side of the hip (a little forward), elbow out to the side.
+    hip = Vector((info["hip_x"] + 0.008, info["hip_y"] - 0.04, info["hip_z"]))
+    _arm_ik(rig, "l", hip, Vector((1, 0.25, -0.1)))
+    aim(rig, "hand_l", (-0.45, -0.35, -0.8))
     twist(rig, "hand_l", 0)
     shift(rig, (0.012, 0, 0))
     turn(rig, "spine_02", (0, 1, 0), -1.5)
@@ -304,17 +305,87 @@ def key_poses(rig, gender, base, info):
         turn(rig, "upperarm_" + s, (0, 1, 0), -6 * sx)
         turn(rig, "lowerarm_" + s, (1, 0, 0), -28)
     P["look"] = read(rig)
+
+    # Both hands on the hips, chest open, chin up: the "model" pose.
+    apply(rig, base)
+    for s in LR:
+        sx = 1 if s == "l" else -1
+        hip_s = Vector((sx * (info["hip_x"] + 0.01), info["hip_y"] - 0.04, info["hip_z"]))
+        _arm_ik(rig, s, hip_s, Vector((sx * 1, 0.25, -0.1)))
+        aim(rig, "hand_" + s, mirror((-0.45, -0.35, -0.8), s))
+    shift(rig, (-0.014, 0, 0))
+    turn(rig, "spine_03", (1, 0, 0), -2.5)
+    turn(rig, "head", (1, 0, 0), -3)
+    turn(rig, "head", (0, 0, 1), -4)
+    keep_feet(rig, planted)
+    P["hips"] = read(rig)
+
+    # Look back over the right shoulder (shows the back of the outfit).
+    apply(rig, base)
+    turn(rig, "pelvis", (0, 0, 1), -9)
+    for b, deg in (("spine_01", -6), ("spine_02", -7), ("spine_03", -8), ("neck_01", -9), ("head", -14)):
+        turn(rig, b, (0, 0, 1), deg)
+    turn(rig, "head", (1, 0, 0), 3)
+    keep_feet(rig, planted)
+    turn(rig, "upperarm_l", (1, 0, 0), -7)
+    turn(rig, "lowerarm_l", (1, 0, 0), -10)
+    turn(rig, "upperarm_r", (1, 0, 0), 5)
+    P["shoulder"] = read(rig)
+
+    # Left hand up to the hair, head tilting into it.
+    apply(rig, base)
+    hp = rig.pose.bones["head"].head.copy()
+    _arm_ik(rig, "l", hp + Vector((0.11, 0.045, -0.025)), Vector((1, -0.15, 0.0)))
+    aim(rig, "hand_l", (-0.3, 0.35, 1.0))
+    turn(rig, "head", (0, 1, 0), -5)
+    turn(rig, "head", (0, 0, 1), 4)
+    turn(rig, "spine_03", (0, 1, 0), -2)
+    shift(rig, (-0.012, 0, 0))
+    keep_feet(rig, planted)
+    P["hair"] = read(rig)
+
+    # Fashion step: right foot forward and out, weight on the back leg.
+    apply(rig, base)
+    target = dict(planted)
+    target["r"] = planted["r"] + Vector((-0.025, -0.13, 0.0))
+    shift(rig, (0.018, 0.025, -0.012))
+    turn(rig, "pelvis", (0, 0, 1), 5)
+    turn(rig, "spine_02", (0, 0, 1), -3)
+    turn(rig, "spine_03", (0, 0, 1), -3)
+    turn(rig, "head", (0, 0, 1), -2)
+    keep_feet(rig, target)
+    turn(rig, "upperarm_l", (1, 0, 0), 5)
+    turn(rig, "upperarm_r", (1, 0, 0), -5)
+    P["step"] = read(rig)
+
+    # Wave hello with the right hand (two ends of the wave).
+    apply(rig, base)
+    aim(rig, "upperarm_r", mirror((0.62, -0.22, 0.12), "r"))
+    aim(rig, "lowerarm_r", mirror((0.12, -0.18, 1.0), "r"))
+    aim(rig, "hand_r", mirror((0.05, -0.05, 1.0), "r"))
+    turn(rig, "head", (0, 1, 0), 4)
+    turn(rig, "spine_03", (0, 1, 0), 1.5)
+    shift(rig, (0.008, 0, 0))
+    keep_feet(rig, planted)
+    P["wave"] = read(rig)
+    turn(rig, "lowerarm_r", (0, 1, 0), 16)
+    P["wave_b"] = read(rig)
     apply(rig, base)
     return P
 
 
 ANIMS = {
-    # name: (seconds, key pose or None, loop)
-    "idle": (4.0, None, True),
+    # name: (seconds, key pose or None, loop[, (oscillation pose, waves/s)])
+    "idle": (8.0, None, True),
     "weight_shift": (5.0, "shift", False),
     "hand_on_hip": (5.5, "hip", False),
     "turn": (4.0, "turn", False),
     "look_down": (4.5, "look", False),
+    "hands_on_hips": (5.5, "hips", False),
+    "over_shoulder": (5.0, "shoulder", False),
+    "hair_touch": (4.5, "hair", False),
+    "step_pose": (5.5, "step", False),
+    "wave": (3.6, "wave", False, ("wave_b", 1.6)),
 }
 
 
@@ -333,24 +404,34 @@ def bake_animations(rig, base, P):
     d_sway = delta(base, P["sway"])
     rig.animation_data_create()
     actions = []
-    for name, (dur, key, loop) in ANIMS.items():
+    for name, spec in ANIMS.items():
+        dur, key, loop = spec[:3]
+        osc = spec[3] if len(spec) > 3 else None
         act = bpy.data.actions.new(name)
         act.use_fake_user = True
         rig.animation_data.action = act
         frames = int(round(dur * FPS))
         d_key = delta(base, P[key]) if key else None
+        d_osc = delta(P[key], P[osc[0]]) if osc else None
+        rise = 0.8 if osc else (1.5 if name == "turn" else 1.2)
         for f in range(0, frames + 1, 2):
             t = f / frames
             pose = dict(base)
             if d_key:
-                e = _envelope(t, dur, rise=1.2 if name != "turn" else 1.5, fall=1.4)
-                # A tiny settle while holding, so holds never look frozen.
-                hold = 0.06 * math.sin(2 * math.pi * t * 1.0) * (e > 0.99)
+                e = _envelope(t, dur, rise=rise, fall=1.0 if osc else 1.4)
+                # A slow, small settle while holding, so holds never freeze.
+                hold = 0.05 * math.sin(2 * math.pi * t * max(1, round(dur / 2.5))) * e * e
                 pose = add(pose, d_key, e + hold)
-            breath = (1 - math.cos(2 * math.pi * t * (1 if loop else round(dur / 4.0)))) / 2
+                if d_osc:
+                    s = t * dur
+                    pose = add(pose, d_osc, e * (0.5 - 0.5 * math.cos(2 * math.pi * osc[1] * s)))
+            # About one breath every 4 s, a whole number of them per clip.
+            breath = (1 - math.cos(2 * math.pi * t * max(1, round(dur / 4.0)))) / 2
             pose = add(pose, d_breath, breath)
             if loop:
-                pose = add(pose, d_sway, math.sin(2 * math.pi * t))
+                # Two sways of different speeds, so the loop doesn't read as
+                # a metronome.
+                pose = add(pose, d_sway, math.sin(2 * math.pi * t) + 0.35 * math.sin(4 * math.pi * t + 1.1))
             apply(rig, pose)
             for pb in rig.pose.bones:
                 pb.keyframe_insert("rotation_quaternion", frame=f + 1)

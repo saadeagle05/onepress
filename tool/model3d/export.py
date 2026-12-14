@@ -166,7 +166,10 @@ def export_glb(gender, path):
         export_animation_mode="ACTIONS",
         export_force_sampling=True,
         export_frame_step=2,
-        export_morph=False,
+        export_morph=True,
+        export_morph_normal=False,
+        export_morph_tangent=False,
+        export_try_sparse_sk=True,
         export_extras=False,
         export_yup=True,
     )

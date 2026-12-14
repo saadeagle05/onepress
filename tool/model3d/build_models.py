@@ -21,6 +21,7 @@ import preview  # noqa: E402
 import garments as G  # noqa: E402
 import catalog  # noqa: E402
 import export  # noqa: E402
+import morphs  # noqa: E402
 import json  # noqa: E402
 import numpy as np  # noqa: E402
 from common import OUT_MODELS  # noqa: E402
@@ -32,6 +33,7 @@ ensure_dirs()
 clear_scene()
 
 rig, body, parts = humans.build_human(gender)
+captured = parts.pop("morphs")
 height = max((body.matrix_world @ v.co).z for v in body.data.vertices)
 print("HEIGHT", gender, round(height, 3), "verts", len(body.data.vertices))
 
@@ -48,7 +50,7 @@ for gid, (slot, genders, colour) in catalog.GARMENTS.items():
 
 # Blazers and jackets sit clearly outside every top that can be worn under
 # them, so the shirt never shows through the sleeves or sides.
-inner_tops = [built[g] for g in ("tshirt", "shirt", "hoodie", "dress") if g in built]
+inner_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress") if g in built]
 for gid, obj in built.items():
     if catalog.GARMENTS[gid][0] == "outer" and inner_tops:
         n = G.layer_over(info, obj, inner_tops, margin=0.005, z_max=info.z_neck - 0.03)
@@ -109,7 +111,7 @@ if "--preview" in a:
 if "--preview" in a:
     # Key poses, to check the animations.
     show(["tshirt", "jeans_straight", "sneakers"])
-    for k in ("shift", "hip", "turn", "look"):
+    for k in ("shift", "hip", "turn", "look", "hips", "shoulder", "hair", "step", "wave"):
         posing.apply(rig, P[k])
         preview.frame(cam, height)
         preview.render(os.path.join(PREVIEW, "%s_pose_%s.png" % (gender, k)))
@@ -118,8 +120,15 @@ if "--preview" in a:
 if "--no-export" not in a:
     posing.reset(rig)
     actions = posing.bake_animations(rig, base, P)
+    # Shape keys: blink/smile/heavy/slim on the body, copied onto the rest.
+    deltas = morphs.body_deltas(body, captured)
+    morphs.add_keys(body, deltas)
+    morphs.transfer(body, deltas, {
+        "garment": list(built.values()),
+        "lashes": [parts["lashes"]],
+    })
     export.tidy_materials(body, parts)
-    export.subdivide_body(body)
+    morphs.subdivide_with_keys(body)
     export.split_feet(body, info.z_ankle - 0.025)
     for gid, o in built.items():
         o["garment"] = gid
@@ -137,6 +146,7 @@ if "--no-export" not in a:
         "garments": {gid: {"node": "G_" + gid, "slot": catalog.GARMENTS[gid][0],
                            "color": catalog.GARMENTS[gid][2]} for gid in built},
         "heels": heel,
+        "morphs": list(morphs.KEYS),
     }
     with open(os.path.join(OUT_MODELS, gender + ".json"), "w") as fh:
         json.dump(manifest, fh, indent=1)

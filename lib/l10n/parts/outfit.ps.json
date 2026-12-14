@@ -71,5 +71,12 @@
   "outfitPhotoAccessory": "لوازم",
   "outfitNoJacketYet": "لا جاکټ نشته",
   "outfitNoAccessoryYet": "لا لوازم نشته",
-  "outfitPreviewComingSoon": "مخکتنه ډېر ژر"
+  "outfitPreviewComingSoon": "مخکتنه ډېر ژر",
+  "modelBody": "بدن",
+  "modelHeight": "قد",
+  "modelWeight": "وزن",
+  "modelHeightValue": "{cm} سانتي",
+  "modelWeightValue": "{kg} کیلو",
+  "modelBodyReset": "بیا تنظیمول",
+  "outfitNoPieces": "دلته لا توکي نشته. کله چې پلورنځي ته محصولات ور زیات شي، دلته به ښکاره شي."
 }

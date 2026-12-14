@@ -3752,6 +3752,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String get outfitPreviewComingSoon => 'پیش‌نمایش به زودی';
 
   @override
+  String get modelBody => 'بدن';
+
+  @override
+  String get modelHeight => 'قد';
+
+  @override
+  String get modelWeight => 'وزن';
+
+  @override
+  String modelHeightValue(int cm) {
+    return '$cm سانتی';
+  }
+
+  @override
+  String modelWeightValue(int kg) {
+    return '$kg کیلو';
+  }
+
+  @override
+  String get modelBodyReset => 'بازنشانی';
+
+  @override
+  String get outfitNoPieces =>
+      'هنوز هیچ جنسی اینجا نیست. به محض اضافه شدن اجناس به فروشگاه، اینجا نشان داده می‌شود.';
+
+  @override
   String get commonBack => 'بازگشت';
 
   @override

@@ -3744,6 +3744,32 @@ class AppLocalizationsPs extends AppLocalizations {
   String get outfitPreviewComingSoon => 'مخکتنه ډېر ژر';
 
   @override
+  String get modelBody => 'بدن';
+
+  @override
+  String get modelHeight => 'قد';
+
+  @override
+  String get modelWeight => 'وزن';
+
+  @override
+  String modelHeightValue(int cm) {
+    return '$cm سانتي';
+  }
+
+  @override
+  String modelWeightValue(int kg) {
+    return '$kg کیلو';
+  }
+
+  @override
+  String get modelBodyReset => 'بیا تنظیمول';
+
+  @override
+  String get outfitNoPieces =>
+      'دلته لا توکي نشته. کله چې پلورنځي ته محصولات ور زیات شي، دلته به ښکاره شي.';
+
+  @override
   String get commonBack => 'شاته';
 
   @override

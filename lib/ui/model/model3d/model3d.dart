@@ -135,6 +135,8 @@ abstract final class Model3D {
       'skinTone': toneSlug(tone),
       'hair': hairSlug(figure, styling.hairStyle),
       'hairColor': _hex(styling.hairColour.color),
+      'heightCm': styling.heightOf(figure),
+      'weightKg': styling.weightOf(figure),
       'garments': garments,
     });
   }

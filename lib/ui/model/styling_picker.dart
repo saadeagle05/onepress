@@ -7,9 +7,11 @@ import '../../data/models/garment.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import '../components/chips.dart';
+import 'model3d/model3d.dart';
 
-/// Hair cut, hair colour, hijab, sunglasses and jewellery for the 2D model.
-/// With the hijab on, its colours replace the hair controls.
+/// Hair cut, hair colour, hijab, sunglasses and jewellery, and (on the 3D
+/// model) height and weight. With the hijab on, its colours replace the hair
+/// controls.
 class ModelStylingPicker extends StatelessWidget {
   const ModelStylingPicker({
     super.key,
@@ -38,7 +40,8 @@ class ModelStylingPicker extends StatelessWidget {
           selectedIndex: styling.hairStyle.index,
           onChanged: (i) =>
               onChanged(styling.copyWith(hairStyle: HairStyle.values[i])),
-          width: 132,
+          // Four cuts: 132px squeezed them to "S… M… S…".
+          width: 300,
           height: 36,
         ),
       ),
@@ -123,6 +126,149 @@ class ModelStylingPicker extends StatelessWidget {
                   onChanged(styling.copyWith(jewellery: !styling.jewellery)),
             ),
           ],
+        ),
+        // Height and weight: only the 3D model can change its body.
+        ValueListenableBuilder<bool>(
+          valueListenable: Model3D.active,
+          builder: (context, active, _) =>
+              active && Model3D.supported && Model3D.handles(styling, figure)
+              ? _BodyControls(
+                  figure: figure,
+                  styling: styling,
+                  onChanged: onChanged,
+                )
+              : const SizedBox.shrink(),
+        ),
+      ],
+    );
+  }
+}
+
+/// Height and weight sliders for the 3D model.
+class _BodyControls extends StatelessWidget {
+  const _BodyControls({
+    required this.figure,
+    required this.styling,
+    required this.onChanged,
+  });
+
+  final ModelFigure figure;
+  final ModelStyling styling;
+  final ValueChanged<ModelStyling> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final height = styling.heightOf(figure);
+    final weight = styling.weightOf(figure);
+    return Padding(
+      padding: const EdgeInsets.only(top: OPSpace.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Fixed height: "Reset" appearing mid-drag mustn't move the sliders.
+          SizedBox(
+            height: 36,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.modelBody.toUpperCase(),
+                    style: context.text.labelSmall?.copyWith(
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                ),
+                if (styling.customBody)
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    onPressed: () => onChanged(styling.withBody()),
+                    child: Text(l.modelBodyReset),
+                  ),
+              ],
+            ),
+          ),
+          _BodySlider(
+            label: l.modelHeight,
+            valueLabel: l.modelHeightValue(height),
+            value: height,
+            min: ModelStyling.minHeightCm,
+            max: ModelStyling.maxHeightCm,
+            onChanged: (v) => onChanged(
+              styling.withBody(heightCm: v, weightKg: styling.weightKg),
+            ),
+          ),
+          _BodySlider(
+            label: l.modelWeight,
+            valueLabel: l.modelWeightValue(weight),
+            value: weight,
+            min: ModelStyling.minWeightKg,
+            max: ModelStyling.maxWeightKg,
+            onChanged: (v) => onChanged(
+              styling.withBody(heightCm: styling.heightCm, weightKg: v),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BodySlider extends StatelessWidget {
+  const _BodySlider({
+    required this.label,
+    required this.valueLabel,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String valueLabel;
+  final int value;
+  final int min;
+  final int max;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final op = context.op;
+    return Row(
+      children: [
+        SizedBox(width: 64, child: Text(label, style: context.text.bodySmall)),
+        Expanded(
+          child: SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: 3,
+              activeTrackColor: op.primary,
+              thumbColor: op.primary,
+              inactiveTrackColor: op.ink.withValues(alpha: 0.12),
+              overlayColor: op.primary.withValues(alpha: 0.12),
+            ),
+            child: Slider(
+              value: value.clamp(min, max).toDouble(),
+              min: min.toDouble(),
+              max: max.toDouble(),
+              divisions: max - min,
+              semanticFormatterCallback: (_) => valueLabel,
+              onChanged: (v) => onChanged(v.round()),
+            ),
+          ),
+        ),
+        SizedBox(
+          width: 64,
+          child: Text(
+            valueLabel,
+            textAlign: TextAlign.end,
+            style: context.text.bodySmall?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
         ),
       ],
     );

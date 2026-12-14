@@ -3763,6 +3763,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String get outfitPreviewComingSoon => 'Önizleme yakında';
 
   @override
+  String get modelBody => 'Vücut';
+
+  @override
+  String get modelHeight => 'Boy';
+
+  @override
+  String get modelWeight => 'Kilo';
+
+  @override
+  String modelHeightValue(int cm) {
+    return '$cm cm';
+  }
+
+  @override
+  String modelWeightValue(int kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String get modelBodyReset => 'Sıfırla';
+
+  @override
+  String get outfitNoPieces =>
+      'Burada henüz ürün yok. Mağazaya ürün eklenir eklenmez burada görünecek.';
+
+  @override
   String get commonBack => 'Geri';
 
   @override

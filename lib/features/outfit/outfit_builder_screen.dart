@@ -884,6 +884,11 @@ class _SlotSection extends StatelessWidget {
           ],
         ),
         const SizedBox(height: OPSpace.lg),
+        if (pieces.isEmpty)
+          Text(
+            context.l10n.outfitNoPieces,
+            style: context.text.bodyMedium?.copyWith(color: context.op.muted),
+          ),
         LayoutBuilder(
           builder: (context, constraints) {
             const gap = OPSpace.lg;

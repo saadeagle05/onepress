@@ -61,6 +61,42 @@ project root, then open
   the body, feet split off (`Body_feet`, hidden under shoes), GLB with
   Draco geometry + WebP textures, and the skin tone textures.
 
+## Motion and look in the viewer (viewer.js)
+
+- **Moves:** `idle` (8 s loop: breathing + two sways) and the one-off clips
+  `weight_shift`, `hand_on_hip`, `hands_on_hips`, `over_shoulder`,
+  `hair_touch`, `step_pose`, `turn`, `look_down`, `wave` (plays once as a
+  hello when the model loads). `MOVES` picks one at random every 6-10 s.
+- **Spin:** `cue('spin')` (also in `MOVES`) turns the model once on the spot.
+- **Gaze:** head and neck turn towards the mouse anywhere on the page;
+  without a mouse the model glances around now and then (`_gazeStep`).
+- **Drag:** turns all the way round with momentum, then faces front again
+  after about 3 s.
+- **Fabric:** garments use `MeshPhysicalMaterial` with sheen and a
+  procedural normal map per fabric (`FABRIC`, `FABRIC_LOOK`: knit, weave,
+  denim, leather).
+
+## Shape keys: blink, smile, body weight (morphs.py)
+
+The GLBs carry three morph targets: `blink`, `smile` and `heavy`, made from
+MakeHuman's own CC0 targets (eye closure, mouth corner puller, the weight
+macro's average-muscle max-weight target). They are read on the whole base
+mesh straight after baking (`morphs.capture`); body vertices keep their
+original number in the `orig_idx` attribute so the deltas still match after
+helper geometry is removed. Clothes and lashes copy the movement of the
+nearest body skin (`morphs.transfer`). The body is subdivided with its keys
+by `morphs.subdivide_with_keys` (Blender can't apply a Subdivision modifier
+to a mesh with shape keys).
+
+In the viewer: blinks every 2.5-6 s, a light smile in some moves (`SMILE`),
+and `heightCm` / `weightKg` from the look. Height scales the whole model;
+weight sets `heavy` from the BMI difference to the built body (`BODY`), up
+to 2.4 heavier and -1.1 slimmer (checked by eye). In the app these are the
+Height and Weight sliders under the 3D model (`ModelStyling.heightCm/weightKg`).
+
+After rebuilding models or the viewer, change `_model3dVersion` in
+`lib/ui/model/model3d/model3d_view_web.dart` so browsers fetch the new files.
+
 ## How garments are made
 
 A garment is a **shell**: the region of the body it covers, pushed out a
