@@ -528,7 +528,8 @@ class Viewer {
       if (this.actions.idle) this.actions.idle.play();
       this._mix(0);
       this.nextMoveAt = this.clock.getElapsedTime() + 3 + Math.random() * 3;
-      this.headBones = ['neck_01', 'head'].map((n) => model.getObjectByName(n)).filter(Boolean);
+      this.headBones = ['spine_03', 'neck_01', 'head'].map((n) => model.getObjectByName(n));
+      if (this.headBones.some((b) => !b)) this.headBones = null;
       this._dress();
       this.onEvent('ready');
       // Say hello once the model is on screen.
@@ -832,40 +833,62 @@ class Viewer {
     }
   }
 
-  /** Head and neck turn towards the pointer (or glance around when there
-   *  is none), on top of whatever the animation did this frame. */
+  /** Head and neck turn towards the pointer while it is near the model
+   *  (otherwise the model looks ahead and glances now and then), on top of
+   *  whatever the animation did this frame. Kept small and slow: people
+   *  move their eyes first and the head only a little, and a head that
+   *  snaps after every mouse move looks mechanical. */
   _gazeStep(dt, t) {
     const bones = this.headBones;
-    if (!bones || !bones.length) return;
+    if (!bones) return;
     const G = this.gaze;
     const rect = this.el.getBoundingClientRect();
     const facing = Math.cos(this.yaw + this.spinYaw);
-    if (this.pointer && t - this.pointerAt < 5 && rect.width > 0) {
-      const nx = (this.pointer.x - (rect.left + rect.width / 2)) / Math.max(rect.width, 320);
-      const ny = (this.pointer.y - (rect.top + rect.height * 0.12)) / Math.max(rect.height, 320);
-      G.tyaw = Math.max(-0.55, Math.min(0.55, nx * 1.1));
-      G.tpitch = Math.max(-0.18, Math.min(0.28, ny * 0.5));
-    } else if (t >= this.glanceAt) {
-      // No pointer: an occasional glance, then back to the camera.
-      const look = Math.random() < 0.55;
-      G.tyaw = look ? (Math.random() - 0.5) * 0.5 : 0;
-      G.tpitch = look ? (Math.random() - 0.3) * 0.12 : 0;
-      this.glanceAt = t + (look ? 1.2 + Math.random() * 1.5 : 2.5 + Math.random() * 3);
+    let follow = false;
+    if (this.pointer && t - this.pointerAt < 4 && rect.width > 0) {
+      const p = this.pointer;
+      const mx = rect.width * 0.6;
+      const my = rect.height * 0.2;
+      follow = p.x > rect.left - mx && p.x < rect.right + mx && p.y > rect.top - my && p.y < rect.bottom + my;
+      if (follow) {
+        const nx = (p.x - (rect.left + rect.width / 2)) / Math.max(rect.width, 320);
+        const ny = (p.y - (rect.top + rect.height * 0.12)) / Math.max(rect.height, 320);
+        // Dead zone: small moves near the middle don't turn the head.
+        const dz = (v, z) => (Math.abs(v) < z ? 0 : v - Math.sign(v) * z);
+        G.tyaw = Math.max(-0.32, Math.min(0.32, dz(nx, 0.08) * 0.8));
+        G.tpitch = Math.max(-0.1, Math.min(0.16, dz(ny, 0.1) * 0.35));
+      }
     }
-    // Look less while the clip moves the head, and not at all from behind.
+    if (!follow && t >= this.glanceAt) {
+      const look = Math.random() < 0.45;
+      G.tyaw = look ? (Math.random() - 0.5) * 0.36 : 0;
+      G.tpitch = look ? (Math.random() - 0.3) * 0.08 : 0;
+      this.glanceAt = t + (look ? 1.5 + Math.random() * 1.5 : 3 + Math.random() * 4);
+    }
+    // Look less while the clip moves the head, and not while turned away,
+    // spinning or being dragged.
     const busy = HEAD_BUSY[this.current] != null ? HEAD_BUSY[this.current] : 1;
-    const want = busy * Math.max(0, facing);
-    G.weight += (want - G.weight) * Math.min(1, dt * 3);
-    const k = Math.min(1, dt * 4.5);
-    G.yaw += (G.tyaw - G.yaw) * k;
-    G.pitch += (G.tpitch - G.pitch) * k;
+    const still = this.dragging || this.spin ? 0 : 1;
+    const want = busy * still * Math.max(0, facing);
+    G.weight += (want - G.weight) * Math.min(1, dt * 2.5);
+    // Critically damped spring: starts and stops softly.
+    const w0 = 5;
+    for (const [k, tk, vk] of [['yaw', 'tyaw', 'vyaw'], ['pitch', 'tpitch', 'vpitch']]) {
+      const v = G[vk] || 0;
+      const a = w0 * w0 * (G[tk] - G[k]) - 2 * w0 * v;
+      G[vk] = v + a * dt;
+      G[k] += G[vk] * dt;
+    }
     const yaw = G.yaw * G.weight;
     const pitch = G.pitch * G.weight;
     if (Math.abs(yaw) < 1e-4 && Math.abs(pitch) < 1e-4) return;
-    const share = [0.4, 0.6];
+    // Upper back, neck, head.
+    const share = [0.15, 0.35, 0.5];
+    const up = new THREE.Vector3(0, 1, 0);
+    const side = new THREE.Vector3(1, 0, 0);
     bones.forEach((b, i) => {
-      this._turnBone(b, new THREE.Vector3(0, 1, 0), yaw * share[i]);
-      this._turnBone(b, new THREE.Vector3(1, 0, 0), pitch * share[i]);
+      this._turnBone(b, up, yaw * share[i]);
+      this._turnBone(b, side, pitch * share[i]);
     });
   }
 

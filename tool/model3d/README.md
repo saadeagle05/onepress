@@ -68,7 +68,7 @@ project root, then open
   `hair_touch`, `step_pose`, `turn`, `look_down`, `wave` (plays once as a
   hello when the model loads). `MOVES` picks one at random every 6-10 s.
 - **Spin:** `cue('spin')` (also in `MOVES`) turns the model once on the spot.
-- **Gaze:** head and neck turn towards the mouse anywhere on the page;
+- **Gaze:** upper back, neck and head turn a little (max ~18°, soft spring) towards the mouse while it is near the model;
   without a mouse the model glances around now and then (`_gazeStep`).
 - **Drag:** turns all the way round with momentum, then faces front again
   after about 3 s.
