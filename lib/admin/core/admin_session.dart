@@ -86,6 +86,11 @@ Future<AdminSession> sessionFor(fb.User user, {bool refresh = false}) async {
   );
 }
 
+/// A "Skip sign-in" action for the sign-in page. Only the local admin
+/// preview (tool/admin_preview.dart, sample data, never deployed) sets it;
+/// on the website it stays null, so the website has no way past sign-in.
+final adminSkipSignInProvider = Provider<void Function()?>((ref) => null);
+
 /// The signed-in admin, or null when nobody is signed in. Follows token
 /// refreshes, so a role change shows after the next refresh.
 final adminSessionProvider = StreamProvider<AdminSession?>((ref) {

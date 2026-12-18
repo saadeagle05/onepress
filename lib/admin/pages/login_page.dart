@@ -186,6 +186,22 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
               expand: true,
               onPressed: _busy ? null : () => _run(auth.signInWithGoogle),
             ),
+            // Local preview only (see adminSkipSignInProvider).
+            if (ref.watch(adminSkipSignInProvider) case final skip?) ...[
+              const SizedBox(height: OPSpace.xl),
+              OPButton(
+                label: l.admSkipSignIn,
+                variant: OPButtonVariant.secondary,
+                expand: true,
+                onPressed: _busy ? null : skip,
+              ),
+              const SizedBox(height: OPSpace.sm),
+              Text(
+                l.admSkipSignInNote,
+                textAlign: TextAlign.center,
+                style: context.text.bodySmall!.copyWith(color: op.muted),
+              ),
+            ],
           ],
         ),
       );

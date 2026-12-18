@@ -1,5 +1,6 @@
 // Admin panel PREVIEW: look around every admin page on this computer,
-// without signing in, with made-up sample data.
+// with made-up sample data. It opens on the sign-in page; press
+// "Skip sign-in" to go in without an account.
 //
 //   flutter run -d chrome -t tool/admin_preview.dart
 //
@@ -11,6 +12,8 @@
 // Nothing here talks to the real database: changes are kept in memory and
 // are gone when you close or reload the page. Buttons that need Cloud
 // Functions (user list, invites, sync, backups…) show an error here.
+
+import 'dart:async';
 
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -26,10 +29,17 @@ import 'package:onepress/main.dart';
 
 const _roleName = String.fromEnvironment('ROLE', defaultValue: 'owner');
 
-/// Signing out, MFA and other account actions do nothing in the preview.
+/// Signing out goes back to the sign-in page; MFA and other account
+/// actions do nothing in the preview.
 class _PreviewAuth implements AdminAuth {
+  _PreviewAuth(this.onSignOut);
+  final void Function() onSignOut;
+
   @override
-  dynamic noSuchMethod(Invocation invocation) => Future<void>.value();
+  dynamic noSuchMethod(Invocation invocation) {
+    if (invocation.memberName == #signOut) onSignOut();
+    return Future<void>.value();
+  }
 }
 
 Future<void> main() async {
@@ -46,12 +56,27 @@ Future<void> main() async {
     mfaGraceUntil: null,
     lockedUntil: null,
   );
+  // Starts signed out: the sign-in page shows, with a "Skip sign-in" button
+  // (only here, never on the website) that signs in as the preview user.
+  final sessions = StreamController<AdminSession?>.broadcast();
+  AdminSession? current;
+  void setSession(AdminSession? s) {
+    current = s;
+    sessions.add(s);
+  }
+
+  Stream<AdminSession?> sessionStream() async* {
+    yield current;
+    yield* sessions.stream;
+  }
+
   final container = ProviderContainer(
     overrides: [
       localStoreProvider.overrideWithValue(MemoryStore()),
-      adminSessionProvider.overrideWith((ref) => Stream.value(session)),
+      adminSessionProvider.overrideWith((ref) => sessionStream()),
       firestoreProvider.overrideWithValue(await _sampleData(role)),
-      adminAuthProvider.overrideWithValue(_PreviewAuth()),
+      adminAuthProvider.overrideWithValue(_PreviewAuth(() => setSession(null))),
+      adminSkipSignInProvider.overrideWithValue(() => setSession(session)),
     ],
   );
   runApp(

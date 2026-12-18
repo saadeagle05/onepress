@@ -5060,6 +5060,18 @@ abstract class AppLocalizations {
   /// **'Visitors per day'**
   String get admVisitorsPerDay;
 
+  /// No description provided for @admSkipSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip sign-in'**
+  String get admSkipSignIn;
+
+  /// Under the Skip sign-in button, shown only in the local admin preview (tool/admin_preview.dart).
+  ///
+  /// In en, this message translates to:
+  /// **'Preview on this computer only, with sample data. The live website always asks you to sign in.'**
+  String get admSkipSignInNote;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:

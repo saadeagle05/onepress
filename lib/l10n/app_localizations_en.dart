@@ -2765,6 +2765,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admVisitorsPerDay => 'Visitors per day';
 
   @override
+  String get admSkipSignIn => 'Skip sign-in';
+
+  @override
+  String get admSkipSignInNote =>
+      'Preview on this computer only, with sample data. The live website always asks you to sign in.';
+
+  @override
   String get navHome => 'Home';
 
   @override

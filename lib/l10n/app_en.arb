@@ -1334,6 +1334,11 @@
   "admSearchesPerDay": "Searches per day",
   "admSignupsPerDay": "Sign-ups per day",
   "admVisitorsPerDay": "Visitors per day",
+  "admSkipSignIn": "Skip sign-in",
+  "admSkipSignInNote": "Preview on this computer only, with sample data. The live website always asks you to sign in.",
+  "@admSkipSignInNote": {
+    "description": "Under the Skip sign-in button, shown only in the local admin preview (tool/admin_preview.dart)."
+  },
   "navHome": "Home",
   "navSearch": "Search",
   "navOutfit": "Outfit",

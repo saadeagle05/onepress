@@ -826,6 +826,8 @@
   "admSearchesPerDay": "عمليات البحث يوميًا",
   "admSignupsPerDay": "التسجيلات يوميًا",
   "admVisitorsPerDay": "الزوار يوميًا",
+  "admSkipSignIn": "تخطي تسجيل الدخول",
+  "admSkipSignInNote": "معاينة على هذا الكمبيوتر فقط ببيانات تجريبية. الموقع المباشر يطلب تسجيل الدخول دائمًا.",
   "navHome": "الرئيسية",
   "navSearch": "بحث",
   "navOutfit": "الإطلالة",

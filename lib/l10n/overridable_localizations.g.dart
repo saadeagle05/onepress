@@ -1541,6 +1541,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admVisitorsPerDay => _base.admVisitorsPerDay;
   @override
+  String get admSkipSignIn => _base.admSkipSignIn;
+  @override
+  String get admSkipSignInNote => _base.admSkipSignInNote;
+  @override
   String get navHome => _o('navHome') ?? _base.navHome;
   @override
   String get navSearch => _o('navSearch') ?? _base.navSearch;

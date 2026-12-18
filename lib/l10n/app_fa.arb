@@ -826,6 +826,8 @@
   "admSearchesPerDay": "جستجوها در روز",
   "admSignupsPerDay": "ثبت‌نام‌ها در روز",
   "admVisitorsPerDay": "بازدیدکنندگان در روز",
+  "admSkipSignIn": "رد شدن از ورود",
+  "admSkipSignInNote": "پیش‌نمایش فقط روی همین کمپیوتر، با معلومات نمونه. سایت اصلی همیشه ورود را می‌خواهد.",
   "navHome": "صفحهٔ اصلی",
   "navSearch": "جستجو",
   "navOutfit": "استایل",

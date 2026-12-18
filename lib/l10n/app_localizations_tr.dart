@@ -2777,6 +2777,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get admVisitorsPerDay => 'Günlük ziyaretçiler';
 
   @override
+  String get admSkipSignIn => 'Girişi atla';
+
+  @override
+  String get admSkipSignInNote =>
+      'Yalnızca bu bilgisayarda, örnek verilerle önizleme. Canlı sitede her zaman giriş yapmanız gerekir.';
+
+  @override
   String get navHome => 'Ana sayfa';
 
   @override

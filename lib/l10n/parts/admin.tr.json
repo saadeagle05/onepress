@@ -682,5 +682,7 @@
   "admSearchTerm": "Arama",
   "admSearchesPerDay": "Günlük aramalar",
   "admSignupsPerDay": "Günlük kayıtlar",
-  "admVisitorsPerDay": "Günlük ziyaretçiler"
+  "admVisitorsPerDay": "Günlük ziyaretçiler",
+  "admSkipSignIn": "Girişi atla",
+  "admSkipSignInNote": "Yalnızca bu bilgisayarda, örnek verilerle önizleme. Canlı sitede her zaman giriş yapmanız gerekir."
 }

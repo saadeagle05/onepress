@@ -2760,6 +2760,13 @@ class AppLocalizationsPs extends AppLocalizations {
   String get admVisitorsPerDay => 'په ورځ کې لیدونکي';
 
   @override
+  String get admSkipSignIn => 'له ننوتلو تېرېدل';
+
+  @override
+  String get admSkipSignInNote =>
+      'یوازې په دې کمپیوټر کې مخکتنه، د بېلګې معلوماتو سره. اصلي وېبپاڼه تل ننوتل غواړي.';
+
+  @override
   String get navHome => 'کور پاڼه';
 
   @override

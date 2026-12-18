@@ -682,5 +682,7 @@
   "admSearchTerm": "لټون",
   "admSearchesPerDay": "په ورځ کې لټونونه",
   "admSignupsPerDay": "په ورځ کې نوم لیکنې",
-  "admVisitorsPerDay": "په ورځ کې لیدونکي"
+  "admVisitorsPerDay": "په ورځ کې لیدونکي",
+  "admSkipSignIn": "له ننوتلو تېرېدل",
+  "admSkipSignInNote": "یوازې په دې کمپیوټر کې مخکتنه، د بېلګې معلوماتو سره. اصلي وېبپاڼه تل ننوتل غواړي."
 }

@@ -2766,6 +2766,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get admVisitorsPerDay => 'بازدیدکنندگان در روز';
 
   @override
+  String get admSkipSignIn => 'رد شدن از ورود';
+
+  @override
+  String get admSkipSignInNote =>
+      'پیش‌نمایش فقط روی همین کمپیوتر، با معلومات نمونه. سایت اصلی همیشه ورود را می‌خواهد.';
+
+  @override
   String get navHome => 'صفحهٔ اصلی';
 
   @override

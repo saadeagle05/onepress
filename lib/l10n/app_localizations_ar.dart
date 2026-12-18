@@ -2762,6 +2762,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admVisitorsPerDay => 'الزوار يوميًا';
 
   @override
+  String get admSkipSignIn => 'تخطي تسجيل الدخول';
+
+  @override
+  String get admSkipSignInNote =>
+      'معاينة على هذا الكمبيوتر فقط ببيانات تجريبية. الموقع المباشر يطلب تسجيل الدخول دائمًا.';
+
+  @override
   String get navHome => 'الرئيسية';
 
   @override
