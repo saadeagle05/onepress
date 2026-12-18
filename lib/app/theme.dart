@@ -183,7 +183,7 @@ abstract final class OPTheme {
   /// fonts at runtime and this flag no longer changes anything.
   static bool useGoogleFonts = false;
 
-  /// Arabic and Dari letters come from Noto Sans Arabic: Fraunces and Inter
+  /// Arabic letters come from Noto Sans Arabic: Fraunces and Inter
   /// have none.
   static const _arabicFallback = ['NotoSansArabic'];
 

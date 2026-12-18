@@ -8,11 +8,9 @@ import 'models/store.dart';
 enum AppLanguage {
   english('English', 'English', 'en'),
   turkish('Turkish', 'Türkçe', 'tr'),
-  // Dari is the Persian spoken in Afghanistan; it uses the Persian ('fa')
-  // translations, written with Afghan word choices.
-  dari('Dari', 'دری', 'fa'),
-  pashto('Pashto', 'پښتو', 'ps'),
-  arabic('Arabic', 'العربية', 'ar');
+  arabic('Arabic', 'العربية', 'ar'),
+  french('French', 'Français', 'fr'),
+  somali('Somali', 'Soomaali', 'so');
 
   const AppLanguage(this.label, this.nativeName, this.code);
   final String label;
@@ -23,8 +21,8 @@ enum AppLanguage {
 
   Locale get locale => Locale(code);
 
-  /// Arabic, Dari and Pashto read right to left.
-  bool get isRtl => code == 'ar' || code == 'fa' || code == 'ps';
+  /// Arabic reads right to left.
+  bool get isRtl => code == 'ar';
 }
 
 /// Style tags the shopper can pick on their profile.

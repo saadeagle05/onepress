@@ -1,14 +1,14 @@
 """Builds lib/l10n/app_<lang>.arb from the pieces in lib/l10n/parts/.
 
 Each piece is <name>.json (English, with @key notes for placeholders) plus
-<name>.tr.json, <name>.fa.json, <name>.ps.json and <name>.ar.json (Turkish,
-Dari, Pashto, Arabic).
+<name>.tr.json, <name>.ar.json, <name>.fr.json and <name>.so.json (Turkish,
+Arabic, French, Somali).
 
 Run: python3 tool/merge_arb.py && flutter gen-l10n
 """
 import glob, json, os, re, sys
 
-LANGS = ["en", "tr", "fa", "ps", "ar"]
+LANGS = ["en", "tr", "ar", "fr", "so"]
 problems = []
 merged = {lang: {"@@locale": lang} for lang in LANGS}
 owner = {}

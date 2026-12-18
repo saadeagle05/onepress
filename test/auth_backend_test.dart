@@ -198,7 +198,7 @@ void main() {
       AuthError.network,
     );
     expect(FirebaseAuthBackend.errorForCode('???'), AuthError.unknown);
-    for (final code in ['en', 'tr', 'fa', 'ps', 'ar']) {
+    for (final code in ['en', 'tr', 'ar', 'fr', 'so']) {
       final l = lookupAppLocalizations(Locale(code));
       for (final e in AuthError.values) {
         expect(e.message(l), isNotEmpty, reason: '$code ${e.name}');

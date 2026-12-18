@@ -16,7 +16,7 @@ import '../../core/roles.dart';
 import '../../ui/table.dart';
 import '../../ui/widgets.dart';
 
-const _langs = ['en', 'tr', 'fa', 'ps', 'ar'];
+const _langs = ['en', 'tr', 'ar', 'fr', 'so'];
 
 /// The overrides saved in `translations/{lang}.strings`, per language.
 final _overridesProvider =

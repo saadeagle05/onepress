@@ -17,7 +17,7 @@ Run after merge_arb.py and gen-l10n:
 """
 import json, re
 
-LANGS = ["en", "tr", "fa", "ps", "ar"]
+LANGS = ["en", "tr", "ar", "fr", "so"]
 arbs = {l: json.load(open(f"lib/l10n/app_{l}.arb", encoding="utf-8")) for l in LANGS}
 src = open("lib/l10n/app_localizations.dart", encoding="utf-8").read()
 

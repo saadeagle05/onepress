@@ -153,7 +153,7 @@ service cloud.firestore {
     match /translations/{lang} {
       allow get, list: if true;
       allow write: if editors() && stamped()
-        && lang in ['en', 'tr', 'fa', 'ps', 'ar'];
+        && lang in ['en', 'tr', 'ar', 'fr', 'so'];
     }
 
     match /coupons/{couponId} {

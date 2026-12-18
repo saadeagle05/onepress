@@ -608,7 +608,7 @@
   "admShow": "Göster",
   "admTextReadOnly": "Bu metin bir sayıya göre değişiyor (çoğul biçimleri), bu yüzden yalnızca uygulamanın kodunda değiştirilebilir.",
   "admTexts": "Metinler",
-  "admTranslationsCsvHelp": "CSV dışa aktarma, key, en, tr, fa, ps, ar sütunlarıyla her metin için bir satır verir. Dosyayı düzenleyin (örneğin bir tablo programında), ardından CSV içe aktar’ı kullanın; yalnızca değişen hücreler kaydedilir.",
+  "admTranslationsCsvHelp": "CSV dışa aktarma, key, en, tr, ar, fr, so sütunlarıyla her metin için bir satır verir. Dosyayı düzenleyin (örneğin bir tablo programında), ardından CSV içe aktar’ı kullanın; yalnızca değişen hücreler kaydedilir.",
   "admTranslationsSubtitle": "Mağazadaki her metin, beş dilde. Kaydedilen değişiklikler yeni sürüm gerekmeden mağazada hemen görünür.",
   "admAfter": "Sonra",
   "admArea": "Alan",

@@ -2523,7 +2523,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admTranslationsCsvHelp =>
-      'Export CSV gives one row per text with the columns key, en, tr, fa, ps, ar. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.';
+      'Export CSV gives one row per text with the columns key, en, tr, ar, fr, so. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.';
 
   @override
   String get admTranslationsSubtitle =>

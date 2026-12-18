@@ -580,7 +580,7 @@ bool missingImage(AdminDoc p) {
 /// other languages.
 bool missingTranslation(AdminDoc p) {
   final i18n = p['i18n'];
-  for (final lang in const ['tr', 'fa', 'ps', 'ar']) {
+  for (final lang in const ['tr', 'ar', 'fr', 'so']) {
     final t = i18n is Map ? i18n[lang] : null;
     if (t is! Map || '${t['name'] ?? ''}'.trim().isEmpty) return true;
   }

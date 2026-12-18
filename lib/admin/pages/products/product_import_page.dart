@@ -24,14 +24,14 @@ import 'product_model.dart';
 final importFields = <String, List<String>>{
   'id': ['id', 'product_id', 'sku'],
   'name': ['name', 'title', 'name_en'],
-  for (final lang in ['tr', 'fa', 'ps', 'ar'])
+  for (final lang in ['tr', 'ar', 'fr', 'so'])
     'name_$lang': ['name_$lang', 'title_$lang'],
   'brand': ['brand', 'marka'],
   'subcategory': ['subcategory', 'category', 'kategori'],
   'gender': ['gender', 'for'],
   'images': ['image_url', 'image_urls', 'images', 'image', 'picture'],
   'description': ['description', 'description_en'],
-  for (final lang in ['tr', 'fa', 'ps', 'ar'])
+  for (final lang in ['tr', 'ar', 'fr', 'so'])
     'description_$lang': ['description_$lang'],
   'tags': ['tags'],
   'featured': ['featured'],
@@ -148,7 +148,7 @@ class _ProductImportPageState extends ConsumerState<ProductImportPage> {
       data['brand'] = get('brand').trim();
       data['description'] = get('description').trim();
       final i18n = <String, dynamic>{};
-      for (final lang in const ['tr', 'fa', 'ps', 'ar']) {
+      for (final lang in const ['tr', 'ar', 'fr', 'so']) {
         final n = get('name_$lang').trim(), d = get('description_$lang').trim();
         if (n.isNotEmpty || d.isNotEmpty) {
           i18n[lang] = {'name': n, 'description': d};

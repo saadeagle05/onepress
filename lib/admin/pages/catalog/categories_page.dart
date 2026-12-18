@@ -87,7 +87,7 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
   Map<String, String> _nameOf(String key) =>
       _names[key] ??
       {
-        for (final lang in const ['en', 'tr', 'fa', 'ps', 'ar'])
+        for (final lang in const ['en', 'tr', 'ar', 'fr', 'so'])
           lang: _overrides[lang]?[key] ?? l10nTable[key]?[lang] ?? '',
       };
 
@@ -100,7 +100,7 @@ class _CategoriesPageState extends ConsumerState<CategoriesPage> {
         'hidden': _hidden.toList(),
         'icons': _icons,
       }, merge: false);
-      for (final lang in const ['en', 'tr', 'fa', 'ps', 'ar']) {
+      for (final lang in const ['en', 'tr', 'ar', 'fr', 'so']) {
         final strings = <String, String>{
           for (final e in _names.entries)
             if ((e.value[lang] ?? '') != (l10nTable[e.key]?[lang] ?? ''))

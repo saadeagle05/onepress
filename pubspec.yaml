@@ -45,7 +45,7 @@ flutter:
   assets:
     # The OnePress logo (eagle with a shopping bag), light and dark versions.
     - assets/images/logo/
-    # Arabic, Dari and Pashto letters (Inter and Fraunces have none). Plain
+    # Arabic letters (Inter and Fraunces have none). Plain
     # assets, not `fonts:`, so English and Turkish visitors don't download
     # them before the first page: lib/app/arabic_font.dart loads them.
     - assets/fonts/NotoSansArabic-Regular.ttf

@@ -459,12 +459,12 @@ const adminLanguages = AppLanguage.values;
 String languageShort(AppLanguage l) => switch (l) {
   AppLanguage.english => 'EN',
   AppLanguage.turkish => 'TR',
-  AppLanguage.dari => 'دری',
-  AppLanguage.pashto => 'پښتو',
   AppLanguage.arabic => 'AR',
+  AppLanguage.french => 'FR',
+  AppLanguage.somali => 'SO',
 };
 
-/// A text in all five languages: `{en, tr, fa, ps, ar}`. Tabs show which
+/// A text in all five languages: `{en, tr, ar, fr, so}`. Tabs show which
 /// languages are still missing.
 class I18nField extends StatefulWidget {
   const I18nField({

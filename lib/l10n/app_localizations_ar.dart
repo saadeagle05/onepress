@@ -2520,7 +2520,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get admTranslationsCsvHelp =>
-      'يعطي «تصدير CSV» صفًّا لكل نص بالأعمدة key وen وtr وfa وps وar. عدّله (في جدول بيانات مثلًا)، ثم استخدم «استيراد CSV»؛ لا تُحفظ إلا الخلايا المعدّلة.';
+      'يعطي «تصدير CSV» صفًّا لكل نص بالأعمدة key وen وtr وar وfr وso. عدّله (في جدول بيانات مثلًا)، ثم استخدم «استيراد CSV»؛ لا تُحفظ إلا الخلايا المعدّلة.';
 
   @override
   String get admTranslationsSubtitle =>

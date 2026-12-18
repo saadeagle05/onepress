@@ -2535,7 +2535,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get admTranslationsCsvHelp =>
-      'CSV dışa aktarma, key, en, tr, fa, ps, ar sütunlarıyla her metin için bir satır verir. Dosyayı düzenleyin (örneğin bir tablo programında), ardından CSV içe aktar’ı kullanın; yalnızca değişen hücreler kaydedilir.';
+      'CSV dışa aktarma, key, en, tr, ar, fr, so sütunlarıyla her metin için bir satır verir. Dosyayı düzenleyin (örneğin bir tablo programında), ardından CSV içe aktar’ı kullanın; yalnızca değişen hücreler kaydedilir.';
 
   @override
   String get admTranslationsSubtitle =>

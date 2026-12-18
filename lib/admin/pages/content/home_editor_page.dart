@@ -58,7 +58,7 @@ class HomeEditorPage extends ConsumerWidget {
       area: AdminArea.content,
       beforeSave: (ref, data) async {
         final hero = (data['hero'] as Map?) ?? const {};
-        for (final lang in const ['en', 'tr', 'fa', 'ps', 'ar']) {
+        for (final lang in const ['en', 'tr', 'ar', 'fr', 'so']) {
           final strings = <String, String>{
             for (final k in heroKeys)
               if (hero[k] is Map) k: '${(hero[k] as Map)[lang] ?? ''}',

@@ -95,7 +95,7 @@ bool isLive(Map<String, dynamic> d, String endField) {
       (end == null || end.isAfter(now));
 }
 
-/// The text for [lang] from a `{en, tr, fa, ps, ar}` map, falling back to
+/// The text for [lang] from a `{en, tr, ar, fr, so}` map, falling back to
 /// English.
 String pick(Object? i18n, String lang) {
   if (i18n is! Map) return i18n is String ? i18n : '';

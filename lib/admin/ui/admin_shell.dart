@@ -186,8 +186,8 @@ final adminNav = <AdminNavGroup>[
 ];
 
 /// Sidebar + top bar around every admin page. The sidebar collapses to
-/// icons on tablets and becomes a drawer on phones; in Arabic, Dari and
-/// Pashto it sits on the right.
+/// icons on tablets and becomes a drawer on phones; in Arabic it sits
+/// on the right.
 class AdminShell extends ConsumerStatefulWidget {
   const AdminShell({
     super.key,

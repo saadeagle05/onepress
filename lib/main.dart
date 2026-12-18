@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -23,6 +24,7 @@ import 'data/providers.dart';
 import 'data/site_content.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/fallback_localizations.dart';
 
 /// Keeps the web accessibility tree switched on for the life of the app.
 // ignore: unused_element
@@ -133,7 +135,7 @@ class _OnePressAppState extends ConsumerState<OnePressApp> {
       _router = router..routerDelegate.addListener(_scheduleTitle);
       _scheduleTitle();
     }
-    // Switching to Arabic, Dari or Pashto before the background download
+    // Switching to Arabic before the background download
     // finished: fetch the font now.
     if (language.isRtl) unawaited(ArabicFont.ensureLoaded());
     // The tab title follows the shopper's language too.
@@ -148,7 +150,7 @@ class _OnePressAppState extends ConsumerState<OnePressApp> {
       theme: OPTheme.light,
       darkTheme: OPTheme.dark,
       themeMode: themeMode,
-      // The shopper's language. Arabic, Dari and Pashto also turn the layout right to
+      // The shopper's language. Arabic also turns the layout right to
       // left.
       locale: language.locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -158,6 +160,17 @@ class _OnePressAppState extends ConsumerState<OnePressApp> {
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
+        // Flutter's own labels have no Somali: use English for those. The
+        // types are spelt out: inside this list they would become dynamic.
+        const FallbackLocalizationsDelegate<MaterialLocalizations>(
+          GlobalMaterialLocalizations.delegate,
+        ),
+        const FallbackLocalizationsDelegate<WidgetsLocalizations>(
+          GlobalWidgetsLocalizations.delegate,
+        ),
+        const FallbackLocalizationsDelegate<CupertinoLocalizations>(
+          GlobalCupertinoLocalizations.delegate,
+        ),
       ],
       // The dark-mode switch crossfades every colour in the app.
       themeAnimationDuration: OPMotion.slow,

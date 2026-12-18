@@ -217,7 +217,7 @@ abstract final class OPFormat {
         ? '${AppCurrency.decimalSeparator}${parts[1]}'
         : '';
     // Wrapped in an invisible left-to-right isolate (U+2066 ... U+2069) so
-    // the sign stays before the number inside Arabic, Dari and Pashto
+    // the sign stays before the number inside Arabic
     // sentences: next to Arabic letters, digits otherwise turn "Arabic" and
     // the ₺ jumps to the other side ("7.574,97₺"). No effect in English.
     return '$_ltrIsolate${negative ? '-' : ''}'

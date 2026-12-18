@@ -1245,7 +1245,7 @@
   "admShow": "Show",
   "admTextReadOnly": "This text changes with a number (plural forms), so it can only be changed in the app's code.",
   "admTexts": "Texts",
-  "admTranslationsCsvHelp": "Export CSV gives one row per text with the columns key, en, tr, fa, ps, ar. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.",
+  "admTranslationsCsvHelp": "Export CSV gives one row per text with the columns key, en, tr, ar, fr, so. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.",
   "admTranslationsSubtitle": "Every text in the shop in five languages. Saved changes appear in the shop right away, without a new release.",
   "admAfter": "After",
   "admArea": "Area",

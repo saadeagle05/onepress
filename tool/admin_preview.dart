@@ -166,7 +166,7 @@ Future<FakeFirebaseFirestore> _sampleData(AdminRole role) async {
     'name': 'Ahmad',
     'email': 'ahmad@example.com',
     'subject': 'Language',
-    'message': 'Thank you for the Dari version!',
+    'message': 'Thank you for the French version!',
     'status': 'done',
     'createdAt': now.subtract(const Duration(days: 2)),
   });

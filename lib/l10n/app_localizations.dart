@@ -7,8 +7,8 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
-import 'app_localizations_fa.dart';
-import 'app_localizations_ps.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_so.dart';
 import 'app_localizations_tr.dart';
 
 // ignore_for_file: type=lint
@@ -99,8 +99,8 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('en'),
-    Locale('fa'),
-    Locale('ps'),
+    Locale('fr'),
+    Locale('so'),
     Locale('tr'),
   ];
 
@@ -4613,7 +4613,7 @@ abstract class AppLocalizations {
   /// No description provided for @admTranslationsCsvHelp.
   ///
   /// In en, this message translates to:
-  /// **'Export CSV gives one row per text with the columns key, en, tr, fa, ps, ar. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.'**
+  /// **'Export CSV gives one row per text with the columns key, en, tr, ar, fr, so. Edit it (for example in a spreadsheet), then use Import CSV; only changed cells are saved.'**
   String get admTranslationsCsvHelp;
 
   /// No description provided for @admTranslationsSubtitle.
@@ -8137,7 +8137,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'fa', 'ps', 'tr'].contains(locale.languageCode);
+      <String>['ar', 'en', 'fr', 'so', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -8150,10 +8150,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsAr();
     case 'en':
       return AppLocalizationsEn();
-    case 'fa':
-      return AppLocalizationsFa();
-    case 'ps':
-      return AppLocalizationsPs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'so':
+      return AppLocalizationsSo();
     case 'tr':
       return AppLocalizationsTr();
   }

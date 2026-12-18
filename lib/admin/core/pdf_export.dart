@@ -5,8 +5,8 @@ import 'package:pdf/widgets.dart' as pw;
 import 'files.dart';
 import 'format.dart';
 
-/// Exports a titled table as a PDF, in the panel's language. Arabic, Dari
-/// and Pashto pages run right to left with the shop's Noto Sans Arabic.
+/// Exports a titled table as a PDF, in the panel's language. Arabic
+/// pages run right to left with the shop's Noto Sans Arabic.
 Future<void> exportPdf({
   required String fileName,
   required String title,

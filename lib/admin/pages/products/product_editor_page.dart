@@ -198,13 +198,13 @@ class _ProductEditorPageState extends ConsumerState<ProductEditorPage> {
 
   Map<String, String> _i18n(String field) => {
     'en': _str(field),
-    for (final lang in const ['tr', 'fa', 'ps', 'ar'])
+    for (final lang in const ['tr', 'ar', 'fr', 'so'])
       lang: _str('i18n.$lang.$field'),
   };
 
   void _setI18n(String field, Map<String, String> v) {
     _set(field, v['en'] ?? '');
-    for (final lang in const ['tr', 'fa', 'ps', 'ar']) {
+    for (final lang in const ['tr', 'ar', 'fr', 'so']) {
       _set('i18n.$lang.$field', v[lang] ?? '');
     }
   }

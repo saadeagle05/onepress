@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
-/// Noto Sans Arabic, for Arabic, Dari and Pashto text.
+/// Noto Sans Arabic, for Arabic text.
 ///
 /// It is about 1 MB, and the web downloads every font in pubspec's `fonts:`
 /// before showing anything. So it is a plain asset instead, loaded here:

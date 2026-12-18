@@ -7,8 +7,16 @@ import 'package:intl/intl.dart';
 class AdminFormat {
   AdminFormat(this.locale);
 
-  factory AdminFormat.of(BuildContext context) =>
-      AdminFormat(Localizations.localeOf(context).languageCode);
+  /// Languages the number and date library doesn't know (Somali) format
+  /// numbers and dates the English way.
+  factory AdminFormat.of(BuildContext context) => AdminFormat(
+    Intl.verifiedLocale(
+          Localizations.localeOf(context).languageCode,
+          (l) => NumberFormat.localeExists(l) && DateFormat.localeExists(l),
+          onFailure: (_) => 'en',
+        ) ??
+        'en',
+  );
 
   final String locale;
 

@@ -17,7 +17,7 @@
   <img alt="Dart" src="https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white">
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Firestore%20%7C%20Auth%20%7C%20Functions-FFCA28?logo=firebase&logoColor=black">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Web%20%7C%20Android%20%7C%20iOS-555">
-  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR%20%7C%20AR%20%7C%20Dari%20%7C%20Pashto-555">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR%20%7C%20AR%20%7C%20FR%20%7C%20SO-555">
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 - **Product pages** and side-by-side **compare**
 - **Outfit Builder:** dress a model, pick skin tone and figure, save looks, then buy every piece from the store that has it cheapest
 - **Saved items and looks**, account settings, light and dark mode
-- **Five languages:** English, Turkish, Arabic, Dari and Pashto, with right-to-left layouts
+- **Five languages:** English, Turkish, Arabic, French and Somali, with a right-to-left layout for Arabic
 - **Admin panel** at `/admin` with roles, two-step verification and an audit log
 - Everything the shopper saves is kept on the device between visits
 
@@ -146,8 +146,10 @@ worker, which used to delay every first visit by about 3 seconds.
   drawn picture (`art`). Home-page collections are the optional `collections`
   collection: `{title, subtitle, productIds, order}`. The demo catalogue
   lives in `test/support/mock/` for the tests only.
-- **Languages**: English, Turkish, Arabic, Dari and Pashto (Account →
-  Language). Arabic, Dari and Pashto flip the layout right to left.
+- **Languages**: English, Turkish, Arabic, French and Somali (Account →
+  Language). Arabic flips the layout right to left. Flutter's own labels
+  (tooltips, date pickers) have no Somali, so they show in English there
+  (`lib/l10n/fallback_localizations.dart`).
   Translations are built from `lib/l10n/parts/` with
   `python3 tool/merge_arb.py && flutter gen-l10n && python3 tool/gen_l10n_overrides.py`.
   Any text can also be changed live in Admin → Translations. Product names
@@ -183,8 +185,8 @@ engines are told to skip it (`web/robots.txt`). Shoppers never download it:
 it loads only when someone opens `/admin`.
 
 It uses the shop's own look (colours, fonts, buttons), has light and dark
-mode, and works in English, Türkçe, دری, پښتو and العربية. Arabic, Dari and
-Pashto are right to left. Each admin's theme and language are remembered for
+mode, and works in English, Türkçe, العربية, Français and Soomaali. Arabic is
+right to left. Each admin's theme and language are remembered for
 them. Prices are Turkish lira (₺).
 
 ### Who can do what
