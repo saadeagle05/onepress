@@ -426,6 +426,11 @@ class AdminIdleGuard {
 
   void _persist() => _store.write(_key, _last.millisecondsSinceEpoch);
 
+  /// Forgets the stored last activity. Called when the timeout signs the
+  /// admin out, so the next sign-in starts fresh instead of being treated
+  /// as "away too long" and signed straight out again.
+  void clear() => _store.write(_key, null);
+
   void stop() {
     _timer?.cancel();
     _timer = null;

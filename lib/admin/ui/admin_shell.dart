@@ -238,6 +238,7 @@ class _AdminShellState extends ConsumerState<AdminShell> {
 
   void _timedOut() {
     _started.remove(widget.session.uid);
+    _idle.clear();
     ref.read(adminAuthProvider).signOut();
     final messenger = ScaffoldMessenger.maybeOf(context);
     if (mounted && messenger != null) {
