@@ -13,7 +13,7 @@ import '../../core/labels.dart';
 import '../../core/roles.dart';
 import '../../ui/widgets.dart';
 
-const storeKeys = ['amazon', 'trendyol', 'shein'];
+const storeKeys = ['amazon', 'trendyol', 'shein', 'aliexpress'];
 
 /// The Firebase secrets each store's connection needs. Their values are
 /// set from a terminal and never pass through the admin panel.
@@ -25,6 +25,11 @@ const storeSecrets = {
   ],
   'trendyol': ['TRENDYOL_API_KEY'],
   'shein': ['SHEIN_API_KEY'],
+  'aliexpress': [
+    'ALIEXPRESS_APP_KEY',
+    'ALIEXPRESS_APP_SECRET',
+    'ALIEXPRESS_TRACKING_ID',
+  ],
 };
 
 /// Default estimate numbers, the same as the daily stats function uses.
@@ -130,6 +135,27 @@ class _StoreCard extends ConsumerWidget {
               ),
             ],
           ),
+          if (storeKey == 'aliexpress' && s.canWrite(AdminArea.stores)) ...[
+            gapField,
+            Text(l.admImportProductsHelp, style: context.text.bodySmall),
+            const SizedBox(height: OPSpace.sm),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OPButton(
+                label: l.admImportProducts,
+                icon: Icons.download_rounded,
+                compact: true,
+                variant: OPButtonVariant.secondary,
+                onPressed: connected
+                    ? () => runWithToast(
+                        context,
+                        () => callAdmin(ref, 'adminImportAliexpress'),
+                        success: l.admImportProductsDone,
+                      )
+                    : null,
+              ),
+            ),
+          ],
           if (lastError.isNotEmpty) ...[
             gapField,
             Text(

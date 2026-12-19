@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/market.dart';
 import 'local_store.dart';
 import 'models/store.dart';
 
@@ -43,7 +44,7 @@ const shoeSizes = ['38', '39', '40', '41', '42', '43', '44'];
 class ShopperPreferences {
   const ShopperPreferences({
     this.styles = const {'Minimal', 'Smart casual'},
-    this.stores = const {Store.amazonTr, Store.trendyol, Store.shein},
+    this.stores = const {...Store.shown},
     this.language = AppLanguage.english,
     // Off until the shopper asks: alerts need an account or an email.
     this.priceAlerts = false,
@@ -51,6 +52,7 @@ class ShopperPreferences {
     this.shoeSize = '41',
     this.displayName,
     this.email,
+    this.country,
   });
 
   final Set<String> styles;
@@ -64,6 +66,9 @@ class ShopperPreferences {
   final String? displayName;
   final String? email;
 
+  /// Where the shopper lives (East Africa shop); null until they pick.
+  final ShopCountry? country;
+
   ShopperPreferences copyWith({
     Set<String>? styles,
     Set<Store>? stores,
@@ -73,6 +78,7 @@ class ShopperPreferences {
     String? shoeSize,
     String? displayName,
     String? email,
+    ShopCountry? country,
   }) {
     return ShopperPreferences(
       styles: styles ?? this.styles,
@@ -83,6 +89,7 @@ class ShopperPreferences {
       shoeSize: shoeSize ?? this.shoeSize,
       displayName: displayName ?? this.displayName,
       email: email ?? this.email,
+      country: country ?? this.country,
     );
   }
 
@@ -95,6 +102,7 @@ class ShopperPreferences {
     'shoeSize': shoeSize,
     'displayName': displayName,
     'email': email,
+    'country': country?.name,
   };
 
   /// Rebuilds saved settings. Anything missing or unknown keeps its default.
@@ -107,7 +115,7 @@ class ShopperPreferences {
         .where(styleOptions.contains)
         .toSet();
     final stores = jsonAs<List<dynamic>>(m['stores'])
-        ?.map((n) => enumByName(Store.values, n))
+        ?.map((n) => enumByName(Store.shown, n))
         .whereType<Store>()
         .toSet();
     final clothing = jsonAs<String>(m['clothingSize']);
@@ -123,6 +131,7 @@ class ShopperPreferences {
       shoeSize: shoeSizes.contains(shoe) ? shoe! : d.shoeSize,
       displayName: jsonAs<String>(m['displayName']),
       email: jsonAs<String>(m['email']),
+      country: enumByName(ShopCountry.values, m['country']),
     );
   }
 }
@@ -159,6 +168,9 @@ class PreferencesController extends Notifier<ShopperPreferences> {
 
   void setLanguage(AppLanguage language) =>
       state = state.copyWith(language: language);
+
+  void setCountry(ShopCountry country) =>
+      state = state.copyWith(country: country);
 
   void setPriceAlerts(bool on) => state = state.copyWith(priceAlerts: on);
 

@@ -56,7 +56,16 @@ class ProductPhoto extends StatelessWidget {
         return _frame(
           context,
           Image(
-            image: ResizeImage.resizeIfNeeded(width, null, NetworkImage(url)),
+            image: ResizeImage.resizeIfNeeded(
+              width,
+              null,
+              // Stores whose image servers don't allow other sites to read
+              // their pictures (CORS) still show, as a plain web image.
+              NetworkImage(
+                url,
+                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              ),
+            ),
             fit: BoxFit.cover,
             gaplessPlayback: true,
             frameBuilder: (context, child, frame, sync) => sync

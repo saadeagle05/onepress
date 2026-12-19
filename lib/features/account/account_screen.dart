@@ -209,7 +209,7 @@ class _SettingsList extends ConsumerWidget {
     final name =
         prefs.displayName ?? user?.displayName(l) ?? l.accountGuestName;
     final email = prefs.email ?? user?.email ?? '';
-    final stores = Store.values
+    final stores = Store.shown
         .where(prefs.stores.contains)
         .map((s) => s.label)
         .join(l.outfitListSeparator);

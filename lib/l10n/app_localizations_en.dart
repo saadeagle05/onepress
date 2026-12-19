@@ -2772,6 +2772,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Preview on this computer only, with sample data. The live website always asks you to sign in.';
 
   @override
+  String get admImportProducts => 'Import products';
+
+  @override
+  String get admImportProductsDone => 'New AliExpress products added';
+
+  @override
+  String get admImportProductsHelp =>
+      'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -4250,6 +4260,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productOutOfStock => 'Out of stock';
 
   @override
+  String get reelRedSea => 'Red Sea';
+
+  @override
+  String get reelGulfOfAden => 'Gulf of Aden';
+
+  @override
+  String get reelIndianOcean => 'Indian Ocean';
+
+  @override
+  String get reelBabElMandeb => 'Bab-el-Mandeb';
+
+  @override
+  String get reelSeaTitle => 'Red Sea & Gulf of Aden';
+
+  @override
+  String get reelSeaBody =>
+      'One of the world’s busiest shipping lanes, linking Europe and Asia, right on East Africa’s doorstep.';
+
+  @override
+  String get reelKenya =>
+      'Mombasa, on the Indian Ocean, is East Africa’s biggest port.';
+
+  @override
+  String get reelDjibouti =>
+      'Sits on the Bab-el-Mandeb strait, where the Red Sea meets the Gulf of Aden.';
+
+  @override
+  String get reelSomalia =>
+      'Africa’s longest mainland coastline, along the Indian Ocean.';
+
+  @override
+  String get reelSomaliland => 'The port of Berbera faces the Gulf of Aden.';
+
+  @override
+  String get reelEthiopia =>
+      'Landlocked: most of its trade goes through the port of Djibouti.';
+
+  @override
   String get catWomen => 'Women';
 
   @override
@@ -4652,4 +4700,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get siteFaq => 'FAQ';
+
+  @override
+  String get countryPickerTitle => 'Where do you live?';
+
+  @override
+  String get countryPickerBody =>
+      'We’ll show clothes that deliver to your country.';
+
+  @override
+  String get countryButtonTooltip => 'Delivery country';
+
+  @override
+  String get countryKenya => 'Kenya';
+
+  @override
+  String get countryDjibouti => 'Djibouti';
+
+  @override
+  String get countrySomalia => 'Somalia';
+
+  @override
+  String get countrySomaliland => 'Somaliland';
+
+  @override
+  String get countryEthiopia => 'Ethiopia';
 }

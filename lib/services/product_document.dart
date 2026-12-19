@@ -113,7 +113,7 @@ abstract final class ProductDocument {
     final offers = <StoreOffer>[];
     final prices = data['prices'];
     if (prices is Map) {
-      for (final store in Store.values) {
+      for (final store in Store.shown) {
         final raw = prices[store.key];
         if (raw is! Map) continue;
         final price = raw['price'];

@@ -2794,6 +2794,17 @@ class AppLocalizationsSo extends AppLocalizations {
       'Hordhac kombiyuutarkan oo keliya, oo leh xog tusaale ah. Website-ka tooska ah had iyo jeer wuxuu ku weydiinayaa inaad gasho.';
 
   @override
+  String get admImportProducts => 'Soo dejiso alaabta';
+
+  @override
+  String get admImportProductsDone =>
+      'Alaab cusub oo AliExpress ah ayaa la daray';
+
+  @override
+  String get admImportProductsHelp =>
+      'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee loo diro Kenya, qiimahooduna yahay doolarka Mareykanka. Si toos ah ayay u shaqaysaa maalin kasta; alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
+
+  @override
   String get navHome => 'Hoyga';
 
   @override
@@ -4276,6 +4287,45 @@ class AppLocalizationsSo extends AppLocalizations {
   String get productOutOfStock => 'Wuu dhammaaday';
 
   @override
+  String get reelRedSea => 'Badda Cas';
+
+  @override
+  String get reelGulfOfAden => 'Gacanka Cadmeed';
+
+  @override
+  String get reelIndianOcean => 'Badweynta Hindiya';
+
+  @override
+  String get reelBabElMandeb => 'Baab al-Mandab';
+
+  @override
+  String get reelSeaTitle => 'Badda Cas iyo Gacanka Cadmeed';
+
+  @override
+  String get reelSeaBody =>
+      'Mid ka mid ah waddooyinka badda ee ugu mashquulsan adduunka, oo isku xira Yurub iyo Aasiya, kuna yaal albaabka Bariga Afrika.';
+
+  @override
+  String get reelKenya =>
+      'Dekedda Mombasa ee Badweynta Hindiya waa dekedda ugu weyn Bariga Afrika.';
+
+  @override
+  String get reelDjibouti =>
+      'Waxay ku taal marinka Baab al-Mandab, halkaas oo Badda Cas ay kula kulanto Gacanka Cadmeed.';
+
+  @override
+  String get reelSomalia =>
+      'Xeebta ugu dheer dhulweynaha Afrika, oo ku teedsan Badweynta Hindiya.';
+
+  @override
+  String get reelSomaliland =>
+      'Dekedda Berbera waxay wajahaysaa Gacanka Cadmeed.';
+
+  @override
+  String get reelEthiopia =>
+      'Bad ma leh: inta badan ganacsigeedu wuxuu maraa dekedda Jabuuti.';
+
+  @override
   String get catWomen => 'Dumar';
 
   @override
@@ -4680,4 +4730,29 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get siteFaq => 'Su’aalaha';
+
+  @override
+  String get countryPickerTitle => 'Xagee ku nooshahay?';
+
+  @override
+  String get countryPickerBody =>
+      'Waxaan ku tusi doonaa dharka la keeno dalkaaga.';
+
+  @override
+  String get countryButtonTooltip => 'Dalka keenista';
+
+  @override
+  String get countryKenya => 'Kenya';
+
+  @override
+  String get countryDjibouti => 'Jabuuti';
+
+  @override
+  String get countrySomalia => 'Soomaaliya';
+
+  @override
+  String get countrySomaliland => 'Somaliland';
+
+  @override
+  String get countryEthiopia => 'Itoobiya';
 }

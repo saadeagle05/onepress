@@ -127,7 +127,7 @@ class SearchFilterPanel extends StatelessWidget {
         ),
         const SizedBox(height: OPSpace.xl),
         _GroupTitle(l.navFooterStores),
-        for (final s in Store.values)
+        for (final s in Store.shown)
           _CheckRow(
             label: s.label,
             count: countWith(f.copyWith(stores: {s})),

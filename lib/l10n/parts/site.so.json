@@ -28,5 +28,13 @@
   "siteFeaturedSubtitle": "Waxaa doortay kooxda OnePress.",
   "siteCampaignEndedTitle": "Ololahan wuu dhammaaday",
   "siteCampaignEndedBody": "Bal eeg alaabta maanta caanka ah.",
-  "siteFaq": "Su’aalaha"
+  "siteFaq": "Su’aalaha",
+  "countryPickerTitle": "Xagee ku nooshahay?",
+  "countryPickerBody": "Waxaan ku tusi doonaa dharka la keeno dalkaaga.",
+  "countryButtonTooltip": "Dalka keenista",
+  "countryKenya": "Kenya",
+  "countryDjibouti": "Jabuuti",
+  "countrySomalia": "Soomaaliya",
+  "countrySomaliland": "Somaliland",
+  "countryEthiopia": "Itoobiya"
 }

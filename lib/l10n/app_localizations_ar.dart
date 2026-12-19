@@ -2769,6 +2769,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'معاينة على هذا الكمبيوتر فقط ببيانات تجريبية. الموقع المباشر يطلب تسجيل الدخول دائمًا.';
 
   @override
+  String get admImportProducts => 'استيراد المنتجات';
+
+  @override
+  String get admImportProductsDone => 'أُضيفت منتجات جديدة من AliExpress';
+
+  @override
+  String get admImportProductsHelp =>
+      'يضيف الأكثر مبيعًا من AliExpress مما يُشحن إلى كينيا، بأسعار بالدولار الأمريكي. يعمل تلقائيًا كل يوم؛ وتبقى تعديلاتك على المنتجات الموجودة في المتجر.';
+
+  @override
   String get navHome => 'الرئيسية';
 
   @override
@@ -4310,6 +4320,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get productOutOfStock => 'غير متوفر';
 
   @override
+  String get reelRedSea => 'البحر الأحمر';
+
+  @override
+  String get reelGulfOfAden => 'خليج عدن';
+
+  @override
+  String get reelIndianOcean => 'المحيط الهندي';
+
+  @override
+  String get reelBabElMandeb => 'باب المندب';
+
+  @override
+  String get reelSeaTitle => 'البحر الأحمر وخليج عدن';
+
+  @override
+  String get reelSeaBody =>
+      'أحد أكثر طرق الشحن ازدحامًا في العالم، يربط أوروبا بآسيا على أبواب شرق أفريقيا.';
+
+  @override
+  String get reelKenya =>
+      'ميناء مومباسا على المحيط الهندي هو أكبر ميناء في شرق أفريقيا.';
+
+  @override
+  String get reelDjibouti =>
+      'تقع على مضيق باب المندب حيث يلتقي البحر الأحمر بخليج عدن.';
+
+  @override
+  String get reelSomalia =>
+      'أطول ساحل في البر الأفريقي، على امتداد المحيط الهندي.';
+
+  @override
+  String get reelSomaliland => 'ميناء بربرة يطل على خليج عدن.';
+
+  @override
+  String get reelEthiopia => 'دولة حبيسة: تمر معظم تجارتها عبر ميناء جيبوتي.';
+
+  @override
   String get catWomen => 'نساء';
 
   @override
@@ -4711,4 +4758,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get siteFaq => 'الأسئلة الشائعة';
+
+  @override
+  String get countryPickerTitle => 'أين تسكن؟';
+
+  @override
+  String get countryPickerBody => 'سنعرض لك الملابس التي تصل إلى بلدك.';
+
+  @override
+  String get countryButtonTooltip => 'بلد التوصيل';
+
+  @override
+  String get countryKenya => 'كينيا';
+
+  @override
+  String get countryDjibouti => 'جيبوتي';
+
+  @override
+  String get countrySomalia => 'الصومال';
+
+  @override
+  String get countrySomaliland => 'صوماليلاند';
+
+  @override
+  String get countryEthiopia => 'إثيوبيا';
 }

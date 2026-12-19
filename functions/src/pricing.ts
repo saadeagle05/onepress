@@ -15,11 +15,22 @@
  */
 
 /** Store keys, in the app's order (Store.values in store.dart). */
-export const STORES = ["amazon", "trendyol", "shein"] as const;
+export const STORES = ["amazon", "trendyol", "shein", "aliexpress"] as const;
 export type StoreKey = (typeof STORES)[number];
 
-/** Every price is in Turkish lira. */
+/** Turkish stores price in Turkish lira. */
 export const CURRENCY = "TRY";
+
+/**
+ * Each store's currency. AliExpress is asked for US dollars: its products
+ * are for the East Africa shop (see lib/app/market.dart).
+ */
+export const STORE_CURRENCY: Record<StoreKey, string> = {
+  amazon: CURRENCY,
+  trendyol: CURRENCY,
+  shein: CURRENCY,
+  aliexpress: "USD",
+};
 
 /** One store's entry in a product's `prices` map. */
 export interface StorePrice {
@@ -137,7 +148,7 @@ export function planUpdate(
     next[store] = {
       ...kept,
       price: quote.price,
-      currency: CURRENCY,
+      currency: STORE_CURRENCY[store],
       url: quote.url ?? old.url,
       inStock: quote.inStock,
       updatedAt: now,

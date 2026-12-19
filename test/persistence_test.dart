@@ -128,7 +128,7 @@ void main() {
       ]);
     final c = _open(store);
     expect(c.read(themeModeProvider), ThemeMode.light);
-    expect(c.read(preferencesProvider).stores, Store.values.toSet());
+    expect(c.read(preferencesProvider).stores, Store.shown.toSet());
     expect(c.read(preferencesProvider).clothingSize, 'M');
     expect(c.read(savedLooksProvider), isEmpty);
   });

@@ -198,6 +198,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: OPLogo(size: 32),
                     ),
                   ),
+                  const CountryButton(),
                   const LanguageButton(),
                   OPIconButton(
                     icon: OPIcons.bell,

@@ -1545,6 +1545,12 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admSkipSignInNote => _base.admSkipSignInNote;
   @override
+  String get admImportProducts => _base.admImportProducts;
+  @override
+  String get admImportProductsDone => _base.admImportProductsDone;
+  @override
+  String get admImportProductsHelp => _base.admImportProductsHelp;
+  @override
   String get navHome => _o('navHome') ?? _base.navHome;
   @override
   String get navSearch => _o('navSearch') ?? _base.navSearch;
@@ -2099,6 +2105,28 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get productOutOfStock => _o('productOutOfStock') ?? _base.productOutOfStock;
   @override
+  String get reelRedSea => _o('reelRedSea') ?? _base.reelRedSea;
+  @override
+  String get reelGulfOfAden => _o('reelGulfOfAden') ?? _base.reelGulfOfAden;
+  @override
+  String get reelIndianOcean => _o('reelIndianOcean') ?? _base.reelIndianOcean;
+  @override
+  String get reelBabElMandeb => _o('reelBabElMandeb') ?? _base.reelBabElMandeb;
+  @override
+  String get reelSeaTitle => _o('reelSeaTitle') ?? _base.reelSeaTitle;
+  @override
+  String get reelSeaBody => _o('reelSeaBody') ?? _base.reelSeaBody;
+  @override
+  String get reelKenya => _o('reelKenya') ?? _base.reelKenya;
+  @override
+  String get reelDjibouti => _o('reelDjibouti') ?? _base.reelDjibouti;
+  @override
+  String get reelSomalia => _o('reelSomalia') ?? _base.reelSomalia;
+  @override
+  String get reelSomaliland => _o('reelSomaliland') ?? _base.reelSomaliland;
+  @override
+  String get reelEthiopia => _o('reelEthiopia') ?? _base.reelEthiopia;
+  @override
   String get catWomen => _o('catWomen') ?? _base.catWomen;
   @override
   String get catMen => _o('catMen') ?? _base.catMen;
@@ -2360,6 +2388,22 @@ class OverridableLocalizations extends AppLocalizations {
   String get siteCampaignEndedBody => _o('siteCampaignEndedBody') ?? _base.siteCampaignEndedBody;
   @override
   String get siteFaq => _o('siteFaq') ?? _base.siteFaq;
+  @override
+  String get countryPickerTitle => _o('countryPickerTitle') ?? _base.countryPickerTitle;
+  @override
+  String get countryPickerBody => _o('countryPickerBody') ?? _base.countryPickerBody;
+  @override
+  String get countryButtonTooltip => _o('countryButtonTooltip') ?? _base.countryButtonTooltip;
+  @override
+  String get countryKenya => _o('countryKenya') ?? _base.countryKenya;
+  @override
+  String get countryDjibouti => _o('countryDjibouti') ?? _base.countryDjibouti;
+  @override
+  String get countrySomalia => _o('countrySomalia') ?? _base.countrySomalia;
+  @override
+  String get countrySomaliland => _o('countrySomaliland') ?? _base.countrySomaliland;
+  @override
+  String get countryEthiopia => _o('countryEthiopia') ?? _base.countryEthiopia;
   @override
   String accountSizesSummary(String clothing, String shoe) => _o('accountSizesSummary', {'clothing': clothing, 'shoe': shoe}) ?? _base.accountSizesSummary(clothing, shoe);
   @override

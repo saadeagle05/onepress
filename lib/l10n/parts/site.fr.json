@@ -28,5 +28,13 @@
   "siteFeaturedSubtitle": "Choisie par l’équipe OnePress.",
   "siteCampaignEndedTitle": "Cette campagne est terminée",
   "siteCampaignEndedBody": "Découvrez plutôt les produits tendance du jour.",
-  "siteFaq": "FAQ"
+  "siteFaq": "FAQ",
+  "countryPickerTitle": "Où habitez-vous ?",
+  "countryPickerBody": "Nous afficherons les vêtements livrés dans votre pays.",
+  "countryButtonTooltip": "Pays de livraison",
+  "countryKenya": "Kenya",
+  "countryDjibouti": "Djibouti",
+  "countrySomalia": "Somalie",
+  "countrySomaliland": "Somaliland",
+  "countryEthiopia": "Éthiopie"
 }

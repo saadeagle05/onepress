@@ -2,10 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/market.dart';
 import '../data/catalog_repository.dart';
 import '../data/models/collection.dart';
 import '../data/models/product.dart';
 import '../data/models/store.dart';
+import '../data/preferences.dart';
 import '../data/search.dart';
 import 'product_document.dart';
 
@@ -62,19 +64,37 @@ ProductService? debugProductServiceOverride;
 final productServiceProvider = Provider<ProductService>(
   (ref) =>
       debugProductServiceOverride ??
-      FirestoreProductService(FirebaseFirestore.instance),
+      FirestoreProductService(
+        FirebaseFirestore.instance,
+        // East Africa: only products that ship to the shopper's country.
+        // Somalia and Somaliland share a code, so switching between them
+        // doesn't download the catalogue again.
+        shipTo: currentMarket == Market.eastAfrica
+            ? ref.watch(preferencesProvider.select((p) => p.country?.shipTo))
+            : null,
+      ),
 );
 
 /// Reads products from the Firestore `products` collection. Documents are
 /// described in [ProductDocument]; the queries need the indexes in
 /// firestore.indexes.json.
 class FirestoreProductService implements ProductService {
-  FirestoreProductService(this._db);
+  FirestoreProductService(this._db, {this.shipTo});
 
   final FirebaseFirestore _db;
 
+  /// A delivery country code ([ShopCountry.shipTo]): lists show only
+  /// products whose `shipsTo` has it. Null shows every product. A product
+  /// opened by its link is shown either way.
+  final String? shipTo;
+
   CollectionReference<Map<String, dynamic>> get _products =>
       _db.collection(ProductDocument.collection);
+
+  /// Every product, or only those that ship to [shipTo].
+  Query<Map<String, dynamic>> get _shown => shipTo == null
+      ? _products
+      : _products.where('shipsTo', arrayContains: shipTo);
 
   @override
   Future<ProductPage> fetchPage(
@@ -112,7 +132,7 @@ class FirestoreProductService implements ProductService {
   @override
   Future<List<Product>> fetchSimilar(Product product, {int limit = 40}) =>
       _guard('fetchSimilar', () async {
-        final snap = await _products
+        final snap = await _shown
             .where('category', isEqualTo: product.category.name)
             .where('gender', isEqualTo: product.gender.name)
             .limit(limit + 1)
@@ -126,7 +146,7 @@ class FirestoreProductService implements ProductService {
   /// Builder. Read once per visit (productsProvider keeps it).
   @override
   Future<List<Product>> fetchProducts() => _guard('fetchProducts', () async {
-    final snap = await _products.get();
+    final snap = await _shown.get();
     return _decodeAll(snap.docs);
   });
 
@@ -168,14 +188,14 @@ class FirestoreProductService implements ProductService {
   /// already names its section, so the category isn't repeated (fewer
   /// indexes needed).
   Query<Map<String, dynamic>> _filtered(SearchFilters f) {
-    Query<Map<String, dynamic>> q = _products;
+    var q = _shown;
     if (f.subcategory != null) {
       q = q.where('subcategory', isEqualTo: f.subcategory!.name);
     } else if (f.category != null) {
       q = q.where('category', isEqualTo: f.category!.name);
     }
     if (f.gender != null) q = q.where('gender', isEqualTo: f.gender!.name);
-    if (f.stores.isNotEmpty && f.stores.length < Store.values.length) {
+    if (f.stores.isNotEmpty && f.stores.length < Store.shown.length) {
       q = q.where(
         'stores',
         arrayContainsAny: [for (final s in f.stores) s.key],

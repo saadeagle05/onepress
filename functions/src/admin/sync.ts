@@ -8,9 +8,11 @@ import {
   amazonCredentialId,
   amazonCredentialSecret,
   amazonPartnerTag,
+  aliexpressKeys,
   sheinApiKey,
   trendyolApiKey,
 } from "../sources/secrets.js";
+import { AliExpressSource } from "../sources/aliexpress.js";
 import { AmazonSource } from "../sources/amazon.js";
 import { SheinSource } from "../sources/shein.js";
 import type { PriceSource } from "../sources/source.js";
@@ -28,6 +30,7 @@ export function buildSources(only?: StoreKey): PriceSource[] {
     }),
     new TrendyolSource(trendyolApiKey.value()),
     new SheinSource(sheinApiKey.value()),
+    new AliExpressSource(aliexpressKeys()),
   ];
   return only ? all.filter((s) => s.store === only) : all;
 }

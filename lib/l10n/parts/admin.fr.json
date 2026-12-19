@@ -684,5 +684,8 @@
   "admSignupsPerDay": "Inscriptions par jour",
   "admVisitorsPerDay": "Visiteurs par jour",
   "admSkipSignIn": "Passer la connexion",
-  "admSkipSignInNote": "Aperçu sur cet ordinateur uniquement, avec des données d'exemple. Le site en ligne demande toujours de se connecter."
+  "admSkipSignInNote": "Aperçu sur cet ordinateur uniquement, avec des données d'exemple. Le site en ligne demande toujours de se connecter.",
+  "admImportProducts": "Importer des produits",
+  "admImportProductsDone": "Nouveaux produits AliExpress ajoutés",
+  "admImportProductsHelp": "Ajoute les meilleures ventes AliExpress livrées au Kenya, avec des prix en dollars américains. S'exécute tout seul chaque jour ; les produits déjà dans la boutique gardent vos modifications."
 }

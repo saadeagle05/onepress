@@ -2784,6 +2784,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca bu bilgisayarda, örnek verilerle önizleme. Canlı sitede her zaman giriş yapmanız gerekir.';
 
   @override
+  String get admImportProducts => 'Ürünleri içe aktar';
+
+  @override
+  String get admImportProductsDone => 'Yeni AliExpress ürünleri eklendi';
+
+  @override
+  String get admImportProductsHelp =>
+      'Kenya\'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur.';
+
+  @override
   String get navHome => 'Ana sayfa';
 
   @override
@@ -4265,6 +4275,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String get productOutOfStock => 'Stokta yok';
 
   @override
+  String get reelRedSea => 'Kızıldeniz';
+
+  @override
+  String get reelGulfOfAden => 'Aden Körfezi';
+
+  @override
+  String get reelIndianOcean => 'Hint Okyanusu';
+
+  @override
+  String get reelBabElMandeb => 'Babülmendep';
+
+  @override
+  String get reelSeaTitle => 'Kızıldeniz ve Aden Körfezi';
+
+  @override
+  String get reelSeaBody =>
+      'Avrupa ile Asya’yı bağlayan, dünyanın en yoğun deniz yollarından biri; Doğu Afrika’nın hemen kapısında.';
+
+  @override
+  String get reelKenya =>
+      'Hint Okyanusu kıyısındaki Mombasa, Doğu Afrika’nın en büyük limanıdır.';
+
+  @override
+  String get reelDjibouti =>
+      'Kızıldeniz’in Aden Körfezi ile buluştuğu Babülmendep Boğazı’nda yer alır.';
+
+  @override
+  String get reelSomalia =>
+      'Hint Okyanusu boyunca, Afrika anakarasının en uzun kıyı şeridi.';
+
+  @override
+  String get reelSomaliland => 'Berbera limanı Aden Körfezi’ne bakar.';
+
+  @override
+  String get reelEthiopia =>
+      'Denize kıyısı yok: ticaretinin çoğu Cibuti limanından geçer.';
+
+  @override
   String get catWomen => 'Kadın';
 
   @override
@@ -4668,4 +4716,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get siteFaq => 'SSS';
+
+  @override
+  String get countryPickerTitle => 'Nerede yaşıyorsunuz?';
+
+  @override
+  String get countryPickerBody =>
+      'Ülkenize teslim edilen kıyafetleri göstereceğiz.';
+
+  @override
+  String get countryButtonTooltip => 'Teslimat ülkesi';
+
+  @override
+  String get countryKenya => 'Kenya';
+
+  @override
+  String get countryDjibouti => 'Cibuti';
+
+  @override
+  String get countrySomalia => 'Somali';
+
+  @override
+  String get countrySomaliland => 'Somaliland';
+
+  @override
+  String get countryEthiopia => 'Etiyopya';
 }

@@ -93,9 +93,16 @@ class _SiteGateState extends ConsumerState<SiteGate> {
         !admin && maintenance is Map && maintenance['enabled'] == true;
     final cookies = settings['cookies'];
     final store = ref.watch(localStoreProvider);
+    // East Africa: ask where the shopper lives before anything else.
+    final askCountry =
+        askShopCountry &&
+        !admin &&
+        !closed &&
+        ref.watch(preferencesProvider.select((p) => p.country)) == null;
     final showCookies =
         !admin &&
         !closed &&
+        !askCountry &&
         // Only in the real app (tests have no database).
         ref.watch(siteDbProvider) != null &&
         !(cookies is Map && cookies['enabled'] == false) &&
@@ -108,6 +115,21 @@ class _SiteGateState extends ConsumerState<SiteGate> {
         if (closed)
           Positioned.fill(
             child: _Maintenance(message: pick(maintenance['message'], lang)),
+          ),
+        if (askCountry)
+          PositionedDirectional(
+            start: OPSpace.lg,
+            end: OPSpace.lg,
+            bottom: OPSpace.lg,
+            child: SafeArea(
+              child: Align(
+                alignment: AlignmentDirectional.bottomStart,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: const CountryPrompt(),
+                ),
+              ),
+            ),
           ),
         if (showCookies)
           PositionedDirectional(

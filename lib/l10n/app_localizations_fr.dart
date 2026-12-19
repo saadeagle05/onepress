@@ -2796,6 +2796,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Aperçu sur cet ordinateur uniquement, avec des données d\'exemple. Le site en ligne demande toujours de se connecter.';
 
   @override
+  String get admImportProducts => 'Importer des produits';
+
+  @override
+  String get admImportProductsDone => 'Nouveaux produits AliExpress ajoutés';
+
+  @override
+  String get admImportProductsHelp =>
+      'Ajoute les meilleures ventes AliExpress livrées au Kenya, avec des prix en dollars américains. S\'exécute tout seul chaque jour ; les produits déjà dans la boutique gardent vos modifications.';
+
+  @override
   String get navHome => 'Accueil';
 
   @override
@@ -4278,6 +4288,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productOutOfStock => 'En rupture de stock';
 
   @override
+  String get reelRedSea => 'Mer Rouge';
+
+  @override
+  String get reelGulfOfAden => 'Golfe d’Aden';
+
+  @override
+  String get reelIndianOcean => 'Océan Indien';
+
+  @override
+  String get reelBabElMandeb => 'Bab-el-Mandeb';
+
+  @override
+  String get reelSeaTitle => 'Mer Rouge et golfe d’Aden';
+
+  @override
+  String get reelSeaBody =>
+      'L’une des routes maritimes les plus fréquentées au monde, entre l’Europe et l’Asie, aux portes de l’Afrique de l’Est.';
+
+  @override
+  String get reelKenya =>
+      'Mombasa, sur l’océan Indien, est le plus grand port d’Afrique de l’Est.';
+
+  @override
+  String get reelDjibouti =>
+      'Au bord du détroit de Bab-el-Mandeb, là où la mer Rouge rejoint le golfe d’Aden.';
+
+  @override
+  String get reelSomalia =>
+      'Le plus long littoral d’Afrique continentale, le long de l’océan Indien.';
+
+  @override
+  String get reelSomaliland => 'Le port de Berbera fait face au golfe d’Aden.';
+
+  @override
+  String get reelEthiopia =>
+      'Sans accès à la mer : l’essentiel de son commerce passe par le port de Djibouti.';
+
+  @override
   String get catWomen => 'Femme';
 
   @override
@@ -4681,4 +4729,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get siteFaq => 'FAQ';
+
+  @override
+  String get countryPickerTitle => 'Où habitez-vous ?';
+
+  @override
+  String get countryPickerBody =>
+      'Nous afficherons les vêtements livrés dans votre pays.';
+
+  @override
+  String get countryButtonTooltip => 'Pays de livraison';
+
+  @override
+  String get countryKenya => 'Kenya';
+
+  @override
+  String get countryDjibouti => 'Djibouti';
+
+  @override
+  String get countrySomalia => 'Somalie';
+
+  @override
+  String get countrySomaliland => 'Somaliland';
+
+  @override
+  String get countryEthiopia => 'Éthiopie';
 }

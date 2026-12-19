@@ -28,5 +28,13 @@
   "siteFeaturedSubtitle": "OnePress ekibi tarafından seçildi.",
   "siteCampaignEndedTitle": "Bu kampanya sona erdi",
   "siteCampaignEndedBody": "Bunun yerine bugünün trend ürünlerine göz atın.",
-  "siteFaq": "SSS"
+  "siteFaq": "SSS",
+  "countryPickerTitle": "Nerede yaşıyorsunuz?",
+  "countryPickerBody": "Ülkenize teslim edilen kıyafetleri göstereceğiz.",
+  "countryButtonTooltip": "Teslimat ülkesi",
+  "countryKenya": "Kenya",
+  "countryDjibouti": "Cibuti",
+  "countrySomalia": "Somali",
+  "countrySomaliland": "Somaliland",
+  "countryEthiopia": "Etiyopya"
 }

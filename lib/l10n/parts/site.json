@@ -35,5 +35,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "countryPickerTitle": "Where do you live?",
+  "countryPickerBody": "We’ll show clothes that deliver to your country.",
+  "countryButtonTooltip": "Delivery country",
+  "countryKenya": "Kenya",
+  "countryDjibouti": "Djibouti",
+  "countrySomalia": "Somalia",
+  "countrySomaliland": "Somaliland",
+  "countryEthiopia": "Ethiopia"
 }

@@ -104,7 +104,7 @@ class HomeHero extends ConsumerWidget {
                   color: op.onCharcoalMuted,
                 ),
               ),
-              for (final store in Store.values) _DarkPill(store.label),
+              for (final store in Store.shown) _DarkPill(store.label),
             ],
           ),
         ],

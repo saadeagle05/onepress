@@ -284,7 +284,7 @@ class _PreferredStores extends ConsumerWidget {
           style: context.text.bodyMedium!.copyWith(color: context.op.muted),
         ),
         const SizedBox(height: OPSpace.md),
-        for (final store in Store.values)
+        for (final store in Store.shown)
           CheckboxListTile(
             value: stores.contains(store),
             controlAffinity: ListTileControlAffinity.trailing,

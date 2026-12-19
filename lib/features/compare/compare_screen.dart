@@ -204,7 +204,7 @@ class CompareTable extends StatelessWidget {
           ],
         ),
       ),
-      for (final store in Store.values)
+      for (final store in Store.shown)
         (
           store.label,
           (p) {

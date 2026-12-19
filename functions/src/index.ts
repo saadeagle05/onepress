@@ -43,6 +43,7 @@ export {
 } from "./admin/users.js";
 export * from "./admin/auditTriggers.js";
 export { adminSyncNow } from "./admin/sync.js";
+export { adminImportAliexpress, importAliexpressDaily } from "./admin/aliexpress.js";
 export { recordPriceHistory } from "./admin/priceHistory.js";
 export { adminCheckLinks } from "./admin/links.js";
 export { adminRefreshStats, rollupStats } from "./admin/stats.js";

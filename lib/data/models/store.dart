@@ -1,4 +1,7 @@
-/// The three stores OnePress searches, using each store's site for Turkey.
+import '../../app/market.dart';
+
+/// The stores OnePress shows. Amazon, Trendyol and Shein use each store's
+/// site for Turkey; AliExpress is for the East Africa shop (see [Market]).
 /// Every purchase happens on the store's own site through an affiliate link.
 enum Store {
   amazonTr(
@@ -18,6 +21,15 @@ enum Store {
     label: 'Shein',
     searchUrl: 'https://tr.shein.com/pdsearch/',
     affiliateSuffix: '/?ref=onepress',
+  ),
+
+  /// AliExpress products that ship to Kenya, in US dollars. Each imported
+  /// product carries its own affiliate link (`prices.aliexpress.url`).
+  aliexpress(
+    key: 'aliexpress',
+    label: 'AliExpress',
+    searchUrl: 'https://www.aliexpress.com/w/wholesale-',
+    affiliateSuffix: '.html',
   );
 
   const Store({
@@ -32,6 +44,12 @@ enum Store {
   final String key;
 
   final String label;
+
+  /// The stores this build's shoppers see, in order. Products only sold at
+  /// other stores are not shown.
+  static const List<Store> shown = currentMarket == Market.eastAfrica
+      ? [aliexpress]
+      : [amazonTr, trendyol, shein];
 
   /// The store with database [key], if any.
   static Store? fromKey(Object? key) =>

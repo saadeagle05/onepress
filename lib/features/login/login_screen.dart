@@ -10,6 +10,7 @@ import '../../data/auth.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/art/google_mark.dart';
 import '../../ui/components/components.dart';
+import 'east_africa_reel.dart';
 import 'login_model.dart';
 
 /// Wide screens get the split layout: charcoal model panel on the start
@@ -65,7 +66,9 @@ class _SplitLayout extends StatelessWidget {
                     const Expanded(
                       child: FadeSlideIn(
                         delay: Duration(milliseconds: 120),
-                        child: LoginModel(),
+                        // East Africa: the animated map of the countries we
+                        // deliver to; Türkiye: the model.
+                        child: askShopCountry ? EastAfricaReel() : LoginModel(),
                       ),
                     ),
                     const SizedBox(height: OPSpace.xxl),

@@ -5072,6 +5072,24 @@ abstract class AppLocalizations {
   /// **'Preview on this computer only, with sample data. The live website always asks you to sign in.'**
   String get admSkipSignInNote;
 
+  /// No description provided for @admImportProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Import products'**
+  String get admImportProducts;
+
+  /// No description provided for @admImportProductsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'New AliExpress products added'**
+  String get admImportProductsDone;
+
+  /// No description provided for @admImportProductsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.'**
+  String get admImportProductsHelp;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -7333,6 +7351,72 @@ abstract class AppLocalizations {
   /// **'Out of stock'**
   String get productOutOfStock;
 
+  /// No description provided for @reelRedSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Sea'**
+  String get reelRedSea;
+
+  /// No description provided for @reelGulfOfAden.
+  ///
+  /// In en, this message translates to:
+  /// **'Gulf of Aden'**
+  String get reelGulfOfAden;
+
+  /// No description provided for @reelIndianOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian Ocean'**
+  String get reelIndianOcean;
+
+  /// No description provided for @reelBabElMandeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Bab-el-Mandeb'**
+  String get reelBabElMandeb;
+
+  /// No description provided for @reelSeaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Sea & Gulf of Aden'**
+  String get reelSeaTitle;
+
+  /// No description provided for @reelSeaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the world’s busiest shipping lanes, linking Europe and Asia, right on East Africa’s doorstep.'**
+  String get reelSeaBody;
+
+  /// No description provided for @reelKenya.
+  ///
+  /// In en, this message translates to:
+  /// **'Mombasa, on the Indian Ocean, is East Africa’s biggest port.'**
+  String get reelKenya;
+
+  /// No description provided for @reelDjibouti.
+  ///
+  /// In en, this message translates to:
+  /// **'Sits on the Bab-el-Mandeb strait, where the Red Sea meets the Gulf of Aden.'**
+  String get reelDjibouti;
+
+  /// No description provided for @reelSomalia.
+  ///
+  /// In en, this message translates to:
+  /// **'Africa’s longest mainland coastline, along the Indian Ocean.'**
+  String get reelSomalia;
+
+  /// No description provided for @reelSomaliland.
+  ///
+  /// In en, this message translates to:
+  /// **'The port of Berbera faces the Gulf of Aden.'**
+  String get reelSomaliland;
+
+  /// No description provided for @reelEthiopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Landlocked: most of its trade goes through the port of Djibouti.'**
+  String get reelEthiopia;
+
   /// No description provided for @catWomen.
   ///
   /// In en, this message translates to:
@@ -8124,6 +8208,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FAQ'**
   String get siteFaq;
+
+  /// No description provided for @countryPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you live?'**
+  String get countryPickerTitle;
+
+  /// No description provided for @countryPickerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll show clothes that deliver to your country.'**
+  String get countryPickerBody;
+
+  /// No description provided for @countryButtonTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery country'**
+  String get countryButtonTooltip;
+
+  /// No description provided for @countryKenya.
+  ///
+  /// In en, this message translates to:
+  /// **'Kenya'**
+  String get countryKenya;
+
+  /// No description provided for @countryDjibouti.
+  ///
+  /// In en, this message translates to:
+  /// **'Djibouti'**
+  String get countryDjibouti;
+
+  /// No description provided for @countrySomalia.
+  ///
+  /// In en, this message translates to:
+  /// **'Somalia'**
+  String get countrySomalia;
+
+  /// No description provided for @countrySomaliland.
+  ///
+  /// In en, this message translates to:
+  /// **'Somaliland'**
+  String get countrySomaliland;
+
+  /// No description provided for @countryEthiopia.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopia'**
+  String get countryEthiopia;
 }
 
 class _AppLocalizationsDelegate

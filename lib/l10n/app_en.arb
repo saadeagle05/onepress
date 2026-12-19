@@ -1339,6 +1339,9 @@
   "@admSkipSignInNote": {
     "description": "Under the Skip sign-in button, shown only in the local admin preview (tool/admin_preview.dart)."
   },
+  "admImportProducts": "Import products",
+  "admImportProductsDone": "New AliExpress products added",
+  "admImportProductsHelp": "Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.",
   "navHome": "Home",
   "navSearch": "Search",
   "navOutfit": "Outfit",
@@ -2573,6 +2576,17 @@
     }
   },
   "productOutOfStock": "Out of stock",
+  "reelRedSea": "Red Sea",
+  "reelGulfOfAden": "Gulf of Aden",
+  "reelIndianOcean": "Indian Ocean",
+  "reelBabElMandeb": "Bab-el-Mandeb",
+  "reelSeaTitle": "Red Sea & Gulf of Aden",
+  "reelSeaBody": "One of the world’s busiest shipping lanes, linking Europe and Asia, right on East Africa’s doorstep.",
+  "reelKenya": "Mombasa, on the Indian Ocean, is East Africa’s biggest port.",
+  "reelDjibouti": "Sits on the Bab-el-Mandeb strait, where the Red Sea meets the Gulf of Aden.",
+  "reelSomalia": "Africa’s longest mainland coastline, along the Indian Ocean.",
+  "reelSomaliland": "The port of Berbera faces the Gulf of Aden.",
+  "reelEthiopia": "Landlocked: most of its trade goes through the port of Djibouti.",
   "catWomen": "Women",
   "catMen": "Men",
   "catTech": "Tech",
@@ -2711,5 +2725,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "countryPickerTitle": "Where do you live?",
+  "countryPickerBody": "We’ll show clothes that deliver to your country.",
+  "countryButtonTooltip": "Delivery country",
+  "countryKenya": "Kenya",
+  "countryDjibouti": "Djibouti",
+  "countrySomalia": "Somalia",
+  "countrySomaliland": "Somaliland",
+  "countryEthiopia": "Ethiopia"
 }

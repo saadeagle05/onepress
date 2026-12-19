@@ -365,7 +365,7 @@ class StoreComparison extends StatelessWidget {
         if (a.inStock != b.inStock) return a.inStock ? -1 : 1;
         return a.price.compareTo(b.price);
       });
-    final missing = Store.values.where((s) => p.offerFrom(s) == null);
+    final missing = Store.shown.where((s) => p.offerFrom(s) == null);
     // The saving compares stores you can actually buy from.
     final buyable = offers.where((o) => o.inStock).toList();
     final dearest = buyable.isEmpty ? offers.last : buyable.last;

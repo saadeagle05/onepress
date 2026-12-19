@@ -1083,5 +1083,8 @@
   "admSkipSignInNote": "Preview on this computer only, with sample data. The live website always asks you to sign in.",
   "@admSkipSignInNote": {
     "description": "Under the Skip sign-in button, shown only in the local admin preview (tool/admin_preview.dart)."
-  }
+  },
+  "admImportProducts": "Import products",
+  "admImportProductsDone": "New AliExpress products added",
+  "admImportProductsHelp": "Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits."
 }

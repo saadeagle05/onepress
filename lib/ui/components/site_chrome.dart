@@ -10,6 +10,7 @@ import '../../l10n/l10n.dart';
 import '../../l10n/labels.dart';
 import 'buttons.dart';
 import 'inputs.dart';
+import 'country_picker.dart';
 import 'language_picker.dart';
 import 'layout.dart';
 import 'logo.dart';
@@ -97,6 +98,7 @@ class SiteHeader extends StatelessWidget {
                 onPressed: () => context.go(Routes.outfit),
               ),
             ],
+            const CountryButton(),
             const LanguageButton(),
             const SizedBox(width: OPSpace.xs),
             OPIconButton(
@@ -219,7 +221,7 @@ class SiteFooter extends StatelessWidget {
       _FooterColumn(
         title: l.navFooterStores,
         links: [
-          for (final s in Store.values)
+          for (final s in Store.shown)
             (s.label, () => context.go(Routes.searchFor(s.label))),
         ],
       ),

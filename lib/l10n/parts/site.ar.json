@@ -28,5 +28,13 @@
   "siteFeaturedSubtitle": "اختارها فريق OnePress.",
   "siteCampaignEndedTitle": "انتهت هذه الحملة",
   "siteCampaignEndedBody": "ألقِ نظرة على المنتجات الرائجة اليوم بدلًا من ذلك.",
-  "siteFaq": "الأسئلة الشائعة"
+  "siteFaq": "الأسئلة الشائعة",
+  "countryPickerTitle": "أين تسكن؟",
+  "countryPickerBody": "سنعرض لك الملابس التي تصل إلى بلدك.",
+  "countryButtonTooltip": "بلد التوصيل",
+  "countryKenya": "كينيا",
+  "countryDjibouti": "جيبوتي",
+  "countrySomalia": "الصومال",
+  "countrySomaliland": "صوماليلاند",
+  "countryEthiopia": "إثيوبيا"
 }

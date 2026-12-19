@@ -225,7 +225,7 @@ abstract final class ProductSearch {
   /// The store a query names ("amazon.com.tr", "amazon", "Shein"), if any.
   static Store? storeFor(String query) {
     final q = query.trim().toLowerCase();
-    for (final s in Store.values) {
+    for (final s in Store.shown) {
       final label = s.label.toLowerCase();
       if (label == q || label.split('.').first == q) return s;
     }
