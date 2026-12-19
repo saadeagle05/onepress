@@ -2803,7 +2803,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Ajoute les meilleures ventes AliExpress livrées au Kenya, avec des prix en dollars américains. S\'exécute tout seul chaque jour ; les produits déjà dans la boutique gardent vos modifications.';
+      'Ajoute les meilleures ventes AliExpress pour le Kenya, Djibouti, la Somalie et l\'Éthiopie, en dollars américains, et met les prix à jour. S\'exécute tout seul chaque nuit sur GitHub ; ce bouton l\'ouvre là-bas, où « Run workflow » le lance tout de suite. Les produits déjà dans la boutique gardent vos modifications.';
 
   @override
   String get navHome => 'Accueil';

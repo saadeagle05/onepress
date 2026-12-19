@@ -5087,7 +5087,7 @@ abstract class AppLocalizations {
   /// No description provided for @admImportProductsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.'**
+  /// **'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.'**
   String get admImportProductsHelp;
 
   /// No description provided for @navHome.

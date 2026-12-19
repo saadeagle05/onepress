@@ -2791,7 +2791,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Kenya\'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur.';
+      'Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub\'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur.';
 
   @override
   String get navHome => 'Ana sayfa';

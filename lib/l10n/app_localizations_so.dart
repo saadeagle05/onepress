@@ -2802,7 +2802,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee loo diro Kenya, qiimahooduna yahay doolarka Mareykanka. Si toos ah ayay u shaqaysaa maalin kasta; alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
+      'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee Kenya, Jabuuti, Soomaaliya iyo Itoobiya, qiimahooduna yahay doolarka Mareykanka, waxayna cusboonaysiisaa qiimaha. Si toos ah ayay ugu shaqaysaa GitHub habeen kasta; badhankani halkaas ayuu ka furaa, “Run workflow” ayaa hadda bilaabaya. Alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
 
   @override
   String get navHome => 'Hoyga';
