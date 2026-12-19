@@ -3314,6 +3314,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'OnePress est basé en Turquie et effectue ses recherches sur le site turc de chaque boutique. Les prix sont affichés en livres turques (₺).';
 
   @override
+  String get infoAboutFounderHeading => 'Qui est derrière OnePress';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress a été fondé et est dirigé par Saad, son PDG : jeune entrepreneur diplômé en génie informatique.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Saad développe OnePress en tant que développeur full-stack : le backend qui tient les produits et les prix à jour, comme le frontend que vous utilisez en ce moment.';
+
+  @override
   String get infoContactEyebrow => 'Contact';
 
   @override

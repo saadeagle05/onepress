@@ -3302,6 +3302,17 @@ class AppLocalizationsTr extends AppLocalizations {
       'OnePress Türkiye merkezlidir ve her mağazanın Türkiye sitesinde arama yapar. Fiyatlar Türk lirası (₺) cinsinden gösterilir.';
 
   @override
+  String get infoAboutFounderHeading => 'OnePress’in arkasında kim var';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress, CEO’su Saad tarafından kuruldu ve yönetiliyor: bilgisayar mühendisliği mezunu genç bir girişimci.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Saad, OnePress’i full-stack geliştirici olarak kendisi geliştiriyor: ürünleri ve fiyatları güncel tutan backend’den şu anda kullandığınız frontend’e kadar.';
+
+  @override
   String get infoContactEyebrow => 'İletişim';
 
   @override

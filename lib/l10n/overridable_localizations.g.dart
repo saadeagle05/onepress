@@ -1733,6 +1733,12 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody => _o('infoAboutTurkeyBody') ?? _base.infoAboutTurkeyBody;
   @override
+  String get infoAboutFounderHeading => _o('infoAboutFounderHeading') ?? _base.infoAboutFounderHeading;
+  @override
+  String get infoAboutFounderBody1 => _o('infoAboutFounderBody1') ?? _base.infoAboutFounderBody1;
+  @override
+  String get infoAboutFounderBody2 => _o('infoAboutFounderBody2') ?? _base.infoAboutFounderBody2;
+  @override
   String get infoContactEyebrow => _o('infoContactEyebrow') ?? _base.infoContactEyebrow;
   @override
   String get infoContactTitle => _o('infoContactTitle') ?? _base.infoContactTitle;

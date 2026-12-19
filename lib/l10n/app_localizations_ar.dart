@@ -3316,6 +3316,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'يقع مقر OnePress في تركيا، ويبحث في موقع كل متجر الخاص بتركيا. تُعرض الأسعار بالليرة التركية.';
 
   @override
+  String get infoAboutFounderHeading => 'من يقف وراء OnePress';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'أسّس OnePress ويقوده سعد، الرئيس التنفيذي للشركة، وهو رائد أعمال شاب وخرّيج هندسة الحاسوب.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'يطوّر سعد OnePress بنفسه كمطوّر full-stack: من الواجهة الخلفية التي تُبقي المنتجات والأسعار محدّثة، إلى الواجهة الأمامية التي تستخدمها الآن.';
+
+  @override
   String get infoContactEyebrow => 'اتصل بنا';
 
   @override

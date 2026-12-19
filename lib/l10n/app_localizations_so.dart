@@ -3313,6 +3313,17 @@ class AppLocalizationsSo extends AppLocalizations {
       'OnePress waxay fadhigeedu yahay Turkiga, waxayna ka raadisaa bogga Turkiga ee dukaan kasta. Qiimaha waxaa lagu muujiyaa lacagta Turkiga (₺).';
 
   @override
+  String get infoAboutFounderHeading => 'Yaa ka dambeeya OnePress';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress waxaa aasaasay oo hoggaamiya Saad, oo ah madaxa fulinta (CEO): ganacsade dhalinyaro ah oo ka qalin jabiyay injineernimada kombiyuutarka.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Saad wuxuu OnePress u dhisayaa isagoo ah horumariye full-stack ah: laga bilaabo backend-ka cusboonaysiiya alaabta iyo qiimaha, ilaa frontend-ka aad hadda isticmaalayso.';
+
+  @override
   String get infoContactEyebrow => 'Xiriir';
 
   @override

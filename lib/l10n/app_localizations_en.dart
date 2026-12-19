@@ -3289,6 +3289,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).';
 
   @override
+  String get infoAboutFounderHeading => 'Who’s behind OnePress';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress was founded and is led by Saad, its CEO: a young entrepreneur and computer engineering graduate.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Saad builds OnePress as a full-stack developer: both the backend that keeps products and prices up to date, and the frontend you’re using right now.';
+
+  @override
   String get infoContactEyebrow => 'Contact';
 
   @override

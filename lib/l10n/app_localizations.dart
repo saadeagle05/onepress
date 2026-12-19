@@ -5846,6 +5846,24 @@ abstract class AppLocalizations {
   /// **'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).'**
   String get infoAboutTurkeyBody;
 
+  /// No description provided for @infoAboutFounderHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s behind OnePress'**
+  String get infoAboutFounderHeading;
+
+  /// No description provided for @infoAboutFounderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'OnePress was founded and is led by Saad, its CEO: a young entrepreneur and computer engineering graduate.'**
+  String get infoAboutFounderBody1;
+
+  /// No description provided for @infoAboutFounderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Saad builds OnePress as a full-stack developer: both the backend that keeps products and prices up to date, and the frontend you’re using right now.'**
+  String get infoAboutFounderBody2;
+
   /// No description provided for @infoContactEyebrow.
   ///
   /// In en, this message translates to:

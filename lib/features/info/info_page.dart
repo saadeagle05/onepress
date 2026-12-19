@@ -230,6 +230,10 @@ class AboutScreen extends StatelessWidget {
         InfoSection(l.infoAboutNotHeading, [l.infoAboutNotBody]),
         InfoSection(l.infoAboutPaidHeading, [l.infoAboutPaidBody]),
         InfoSection(l.infoAboutTurkeyHeading, [l.infoAboutTurkeyBody]),
+        InfoSection(l.infoAboutFounderHeading, [
+          l.infoAboutFounderBody1,
+          l.infoAboutFounderBody2,
+        ]),
       ],
     );
   }
