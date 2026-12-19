@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/market.dart';
 import '../../app/motion.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
@@ -323,6 +324,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         toolbar,
         const SizedBox(height: OPSpace.xl),
         grid,
+        // The East Africa shop has no Amazon products of its own, so a
+        // search also offers the same words on Amazon.com.
+        if (currentMarket == Market.eastAfrica &&
+            _typed.isNotEmpty &&
+            !loading &&
+            !failed) ...[
+          SizedBox(height: mobile ? OPSpace.xl : OPSpace.xxl),
+          AmazonSearchCard(key: ValueKey('amazon-$_typed'), query: _typed),
+        ],
       ],
     );
 

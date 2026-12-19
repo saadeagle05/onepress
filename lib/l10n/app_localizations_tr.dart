@@ -4286,6 +4286,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get productOutOfStock => 'Stokta yok';
 
   @override
+  String get amazonAlsoTitle => 'Amazon.com’a da bakın';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Amazon.com’da “$query” için neler olduğunu görün. Fiyatlar ve teslimat Amazon’da gösterilir. Bu bir satış ortaklığı bağlantısıdır.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Amazon.com’da ara';
+
+  @override
   String get reelRedSea => 'Kızıldeniz';
 
   @override

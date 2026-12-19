@@ -4298,6 +4298,17 @@ class AppLocalizationsSo extends AppLocalizations {
   String get productOutOfStock => 'Wuu dhammaaday';
 
   @override
+  String get amazonAlsoTitle => 'Sidoo kale ka eeg Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Eeg waxa Amazon.com u hayso “$query”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa Amazon. Kani waa xiriiriye affiliate ah.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Ka raadi Amazon.com';
+
+  @override
   String get reelRedSea => 'Badda Cas';
 
   @override

@@ -7369,6 +7369,24 @@ abstract class AppLocalizations {
   /// **'Out of stock'**
   String get productOutOfStock;
 
+  /// No description provided for @amazonAlsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also look on Amazon.com'**
+  String get amazonAlsoTitle;
+
+  /// No description provided for @amazonAlsoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what Amazon.com has for “{query}”. Prices and delivery are shown on Amazon. This is an affiliate link.'**
+  String amazonAlsoBody(String query);
+
+  /// No description provided for @amazonAlsoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Amazon.com'**
+  String get amazonAlsoButton;
+
   /// No description provided for @reelRedSea.
   ///
   /// In en, this message translates to:

@@ -58,6 +58,52 @@ Future<void> openStoreLink(
   }
 }
 
+/// OnePress's Amazon Associates Store ID for Amazon.com (the US programme).
+/// Not a secret: it is part of every link. It earns nothing on Amazon's
+/// other sites (Amazon.com.tr has its own programme).
+const amazonUsStoreId = 'onepressapp-20';
+
+/// The words to search Amazon.com with for a product called [title]: its
+/// first few words, since a whole marketplace title finds nothing there.
+String amazonQueryFor(String title) => title
+    .replaceAll(RegExp(r"[^\p{L}\p{N}\s'’-]", unicode: true), ' ')
+    .trim()
+    .split(RegExp(r'\s+'))
+    .take(6)
+    .join(' ');
+
+/// Amazon.com's search results for [query], credited to OnePress.
+///
+/// A plain link, with no price beside it: Amazon lets a site show its
+/// prices only through Amazon's own links or its API (Associates Program
+/// Policies).
+String amazonUsSearchUrl(String query) => Uri.https('www.amazon.com', '/s', {
+  'k': query.trim(),
+  'tag': amazonUsStoreId,
+}).toString();
+
+/// Opens Amazon.com's results for [query] in a new tab (web) or the browser
+/// (mobile). Shows a toast if it can't be opened.
+Future<void> openAmazonUsSearch(BuildContext context, String query) async {
+  var opened = false;
+  try {
+    opened = await launchUrl(
+      Uri.parse(amazonUsSearchUrl(query)),
+      mode: LaunchMode.externalApplication,
+      webOnlyWindowName: '_blank',
+    );
+  } catch (_) {
+    opened = false;
+  }
+  if (!opened && context.mounted) {
+    showOPToast(
+      context,
+      'Couldn’t open Amazon.com. Please try again.',
+      icon: OPIcons.info,
+    );
+  }
+}
+
 /// [url] with the built-in tracking suffix swapped for [code] (Admin →
 /// Stores). Links without the built-in suffix are left as they are.
 String withTrackingCode(String url, String builtIn, String? code) {

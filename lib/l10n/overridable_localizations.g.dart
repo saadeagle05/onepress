@@ -2111,6 +2111,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get productOutOfStock => _o('productOutOfStock') ?? _base.productOutOfStock;
   @override
+  String get amazonAlsoTitle => _o('amazonAlsoTitle') ?? _base.amazonAlsoTitle;
+  @override
+  String get amazonAlsoButton => _o('amazonAlsoButton') ?? _base.amazonAlsoButton;
+  @override
   String get reelRedSea => _o('reelRedSea') ?? _base.reelRedSea;
   @override
   String get reelGulfOfAden => _o('reelGulfOfAden') ?? _base.reelGulfOfAden;
@@ -2765,6 +2769,8 @@ class OverridableLocalizations extends AppLocalizations {
   String comparePickMore(int count) => _o('comparePickMore', {'count': count}) ?? _base.comparePickMore(count);
   @override
   String productPriceUpdated(String time) => _o('productPriceUpdated', {'time': time}) ?? _base.productPriceUpdated(time);
+  @override
+  String amazonAlsoBody(String query) => _o('amazonAlsoBody', {'query': query}) ?? _base.amazonAlsoBody(query);
   @override
   String siteCouponEnds(String date) => _o('siteCouponEnds', {'date': date}) ?? _base.siteCouponEnds(date);
 }

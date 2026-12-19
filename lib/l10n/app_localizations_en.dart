@@ -4271,6 +4271,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productOutOfStock => 'Out of stock';
 
   @override
+  String get amazonAlsoTitle => 'Also look on Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'See what Amazon.com has for “$query”. Prices and delivery are shown on Amazon. This is an affiliate link.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Search Amazon.com';
+
+  @override
   String get reelRedSea => 'Red Sea';
 
   @override

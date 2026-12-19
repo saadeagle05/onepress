@@ -4331,6 +4331,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get productOutOfStock => 'غير متوفر';
 
   @override
+  String get amazonAlsoTitle => 'ابحث أيضًا في Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'شاهد ما يعرضه Amazon.com عن «$query». الأسعار والتوصيل تظهر على موقع Amazon. هذا رابط تسويق بالعمولة.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'ابحث في Amazon.com';
+
+  @override
   String get reelRedSea => 'البحر الأحمر';
 
   @override
