@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme.dart';
 import '../../../app/tokens.dart';
@@ -14,6 +15,13 @@ import '../../core/roles.dart';
 import '../../ui/widgets.dart';
 
 const storeKeys = ['amazon', 'trendyol', 'shein', 'aliexpress'];
+
+/// The AliExpress import runs on GitHub Actions (free), not Cloud
+/// Functions, so Firebase can stay on the free plan. "Import products"
+/// opens this page, where "Run workflow" starts it at once.
+final _aliexpressWorkflow = Uri.parse(
+  'https://github.com/saadeagle05/onepress/actions/workflows/aliexpress-import.yml',
+);
 
 /// The Firebase secrets each store's connection needs. Their values are
 /// set from a terminal and never pass through the admin panel.
@@ -143,16 +151,13 @@ class _StoreCard extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: OPButton(
                 label: l.admImportProducts,
-                icon: Icons.download_rounded,
+                icon: Icons.open_in_new_rounded,
                 compact: true,
                 variant: OPButtonVariant.secondary,
-                onPressed: connected
-                    ? () => runWithToast(
-                        context,
-                        () => callAdmin(ref, 'adminImportAliexpress'),
-                        success: l.admImportProductsDone,
-                      )
-                    : null,
+                onPressed: () => launchUrl(
+                  _aliexpressWorkflow,
+                  webOnlyWindowName: '_blank',
+                ),
               ),
             ),
           ],

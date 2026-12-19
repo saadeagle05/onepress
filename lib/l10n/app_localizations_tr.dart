@@ -2791,7 +2791,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Kenya\'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur.';
+      'Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub\'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur.';
 
   @override
   String get navHome => 'Ana sayfa';
@@ -3300,6 +3300,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress Türkiye merkezlidir ve her mağazanın Türkiye sitesinde arama yapar. Fiyatlar Türk lirası (₺) cinsinden gösterilir.';
+
+  @override
+  String get infoAboutFounderHeading => 'Tek kurucu, tek dokunuş';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress, kurucumuz ve CEO’muz Saad’ın eseri: bilgisayar mühendisliği mezunu genç bir girişimci ve basit bir fikir. Alışveriş on sekmeyle değil, tek dokunuşla olmalı.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Şirketi sadece yönetmiyor, kodluyor da. Full-stack geliştirici olarak Saad, OnePress’in iki yüzünü de kendisi inşa ediyor: her ürünü ve her fiyatı perde arkasında güncel tutan backend’i ve şu anda dokunduğunuz frontend’i.';
 
   @override
   String get infoContactEyebrow => 'İletişim';
@@ -4275,6 +4286,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get productOutOfStock => 'Stokta yok';
 
   @override
+  String get amazonAlsoTitle => 'Amazon.com’a da bakın';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Amazon.com’da “$query” için neler olduğunu görün. Fiyatlar ve teslimat Amazon’da gösterilir. Bu bir satış ortaklığı bağlantısıdır.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Amazon.com’da ara';
+
+  @override
   String get reelRedSea => 'Kızıldeniz';
 
   @override
@@ -4311,6 +4333,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Denize kıyısı yok: ticaretinin çoğu Cibuti limanından geçer.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Yuvamız. Trendyol ve Türkiye’nin mağazaları hemen yanı başınızda.';
+
+  @override
+  String get eagleEuropeTitle => 'Avrupa';
+
+  @override
+  String get eagleEuropeBody =>
+      'Avrupa’nın sevilen markaları, kısa bir uçuş uzağınızda.';
+
+  @override
+  String get eagleAmericaTitle => 'Amerika';
+
+  @override
+  String get eagleAmericaBody => 'Amazon ve Amerika’nın büyük markaları.';
+
+  @override
+  String get eagleAfricaTitle => 'Afrika';
+
+  @override
+  String get eagleAfricaBody =>
+      'Yükselen bir kıtadan el emeği, renk ve yeni markalar.';
+
+  @override
+  String get eagleChinaTitle => 'Çin';
+
+  @override
+  String get eagleChinaBody => 'Shein ve Asya’nın en yeni trendleri.';
+
+  @override
+  String get eagleWorldTitle => 'Tüm dünya';
+
+  @override
+  String get eagleWorldBody =>
+      'Tek dokunuşla dünyanın mağazaları ayağınıza gelir.';
 
   @override
   String get catWomen => 'Kadın';

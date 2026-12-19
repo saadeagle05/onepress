@@ -2779,7 +2779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.';
+      'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.';
 
   @override
   String get navHome => 'Home';
@@ -3287,6 +3287,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).';
+
+  @override
+  String get infoAboutFounderHeading => 'One founder, one press';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress is the work of Saad, our founder and CEO: a young entrepreneur with a computer engineering degree and a simple idea. Shopping should take one press, not ten tabs.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'He doesn’t just run the company, he codes it. As a full-stack developer, Saad builds both sides of OnePress: the backend that keeps every product and price fresh behind the scenes, and the frontend you’re pressing right now.';
 
   @override
   String get infoContactEyebrow => 'Contact';
@@ -4260,6 +4271,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productOutOfStock => 'Out of stock';
 
   @override
+  String get amazonAlsoTitle => 'Also look on Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'See what Amazon.com has for “$query”. Prices and delivery are shown on Amazon. This is an affiliate link.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Search Amazon.com';
+
+  @override
   String get reelRedSea => 'Red Sea';
 
   @override
@@ -4296,6 +4318,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Landlocked: most of its trade goes through the port of Djibouti.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Home. Trendyol and Türkiye’s own shops, right on your doorstep.';
+
+  @override
+  String get eagleEuropeTitle => 'Europe';
+
+  @override
+  String get eagleEuropeBody => 'The brands Europe loves, a short flight away.';
+
+  @override
+  String get eagleAmericaTitle => 'America';
+
+  @override
+  String get eagleAmericaBody => 'Amazon and the big American names.';
+
+  @override
+  String get eagleAfricaTitle => 'Africa';
+
+  @override
+  String get eagleAfricaBody =>
+      'Crafts, colour and new brands from a rising continent.';
+
+  @override
+  String get eagleChinaTitle => 'China';
+
+  @override
+  String get eagleChinaBody => 'Shein and the newest trends from Asia.';
+
+  @override
+  String get eagleWorldTitle => 'The whole world';
+
+  @override
+  String get eagleWorldBody =>
+      'One press brings the world’s shops home to you.';
 
   @override
   String get catWomen => 'Women';

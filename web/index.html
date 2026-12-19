@@ -99,6 +99,34 @@
       setTimeout(function () { el.remove(); }, 400);
     });
   </script>
+  <script>
+    // Always the newest version. Phones keep a tab, or the home-screen app,
+    // in memory for days and show it again without asking the server. So when
+    // the page comes back into view, ask the server whether the app's program
+    // file has changed since this page loaded, and if it has, reload.
+    (function () {
+      var loaded = null;
+      function current() {
+        return fetch('main.dart.js', { method: 'HEAD', cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) return null;
+            return r.headers.get('etag') || r.headers.get('last-modified');
+          });
+      }
+      function check() {
+        if (document.visibilityState !== 'visible') return;
+        current().then(function (tag) {
+          if (!tag) return;
+          if (loaded === null) { loaded = tag; return; }
+          if (tag !== loaded) location.reload();
+        }).catch(function () {});
+      }
+      check();
+      document.addEventListener('visibilitychange', check);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+      window.addEventListener('focus', check);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

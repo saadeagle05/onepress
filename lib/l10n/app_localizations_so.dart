@@ -2802,7 +2802,7 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee loo diro Kenya, qiimahooduna yahay doolarka Mareykanka. Si toos ah ayay u shaqaysaa maalin kasta; alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
+      'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee Kenya, Jabuuti, Soomaaliya iyo Itoobiya, qiimahooduna yahay doolarka Mareykanka, waxayna cusboonaysiisaa qiimaha. Si toos ah ayay ugu shaqaysaa GitHub habeen kasta; badhankani halkaas ayuu ka furaa, “Run workflow” ayaa hadda bilaabaya. Alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
 
   @override
   String get navHome => 'Hoyga';
@@ -3311,6 +3311,17 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress waxay fadhigeedu yahay Turkiga, waxayna ka raadisaa bogga Turkiga ee dukaan kasta. Qiimaha waxaa lagu muujiyaa lacagta Turkiga (₺).';
+
+  @override
+  String get infoAboutFounderHeading => 'Hal aasaase, hal riix';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress waa shaqada Saad, aasaasahayaga iyo madaxa fulinta (CEO): ganacsade dhalinyaro ah oo haysta shahaadada injineernimada kombiyuutarka iyo fikrad fudud. Wax iibsigu waa inuu noqdaa hal riix, ma aha toban bog oo furan.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Kaliya ma maamulo shirkadda, wuu koodeeyaa. Isagoo ah horumariye full-stack ah, Saad wuxuu dhisaa labada dhinac ee OnePress: backend-ka gadaal ka cusboonaysiiya alaab kasta iyo qiime kasta, iyo frontend-ka aad hadda riixayso.';
 
   @override
   String get infoContactEyebrow => 'Xiriir';
@@ -4287,6 +4298,17 @@ class AppLocalizationsSo extends AppLocalizations {
   String get productOutOfStock => 'Wuu dhammaaday';
 
   @override
+  String get amazonAlsoTitle => 'Sidoo kale ka eeg Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Eeg waxa Amazon.com u hayso “$query”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa Amazon. Kani waa xiriiriye affiliate ah.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Ka raadi Amazon.com';
+
+  @override
   String get reelRedSea => 'Badda Cas';
 
   @override
@@ -4324,6 +4346,46 @@ class AppLocalizationsSo extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Bad ma leh: inta badan ganacsigeedu wuxuu maraa dekedda Jabuuti.';
+
+  @override
+  String get eagleTurkeyTitle => 'Turkiga';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Gurigeenna. Trendyol iyo dukaamada Turkiga, albaabkaaga agtiisa.';
+
+  @override
+  String get eagleEuropeTitle => 'Yurub';
+
+  @override
+  String get eagleEuropeBody =>
+      'Summadaha Yurub laga jecel yahay, duulimaad gaaban uun.';
+
+  @override
+  String get eagleAmericaTitle => 'Ameerika';
+
+  @override
+  String get eagleAmericaBody => 'Amazon iyo summadaha waaweyn ee Ameerika.';
+
+  @override
+  String get eagleAfricaTitle => 'Afrika';
+
+  @override
+  String get eagleAfricaBody =>
+      'Farshaxan, midabbo iyo summado cusub oo ka yimid qaarad kobcaysa.';
+
+  @override
+  String get eagleChinaTitle => 'Shiinaha';
+
+  @override
+  String get eagleChinaBody => 'Shein iyo moodooyinka ugu cusub ee Aasiya.';
+
+  @override
+  String get eagleWorldTitle => 'Adduunka oo dhan';
+
+  @override
+  String get eagleWorldBody =>
+      'Hal riix ayaa dukaamada adduunka kuu keenaya gurigaaga.';
 
   @override
   String get catWomen => 'Dumar';

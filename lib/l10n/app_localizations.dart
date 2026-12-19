@@ -5087,7 +5087,7 @@ abstract class AppLocalizations {
   /// No description provided for @admImportProductsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.'**
+  /// **'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.'**
   String get admImportProductsHelp;
 
   /// No description provided for @navHome.
@@ -5845,6 +5845,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).'**
   String get infoAboutTurkeyBody;
+
+  /// No description provided for @infoAboutFounderHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'One founder, one press'**
+  String get infoAboutFounderHeading;
+
+  /// No description provided for @infoAboutFounderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'OnePress is the work of Saad, our founder and CEO: a young entrepreneur with a computer engineering degree and a simple idea. Shopping should take one press, not ten tabs.'**
+  String get infoAboutFounderBody1;
+
+  /// No description provided for @infoAboutFounderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'He doesn’t just run the company, he codes it. As a full-stack developer, Saad builds both sides of OnePress: the backend that keeps every product and price fresh behind the scenes, and the frontend you’re pressing right now.'**
+  String get infoAboutFounderBody2;
 
   /// No description provided for @infoContactEyebrow.
   ///
@@ -7351,6 +7369,24 @@ abstract class AppLocalizations {
   /// **'Out of stock'**
   String get productOutOfStock;
 
+  /// No description provided for @amazonAlsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also look on Amazon.com'**
+  String get amazonAlsoTitle;
+
+  /// No description provided for @amazonAlsoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what Amazon.com has for “{query}”. Prices and delivery are shown on Amazon. This is an affiliate link.'**
+  String amazonAlsoBody(String query);
+
+  /// No description provided for @amazonAlsoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Amazon.com'**
+  String get amazonAlsoButton;
+
   /// No description provided for @reelRedSea.
   ///
   /// In en, this message translates to:
@@ -7416,6 +7452,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Landlocked: most of its trade goes through the port of Djibouti.'**
   String get reelEthiopia;
+
+  /// No description provided for @eagleTurkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkiye'**
+  String get eagleTurkeyTitle;
+
+  /// No description provided for @eagleTurkeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Home. Trendyol and Türkiye’s own shops, right on your doorstep.'**
+  String get eagleTurkeyBody;
+
+  /// No description provided for @eagleEuropeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get eagleEuropeTitle;
+
+  /// No description provided for @eagleEuropeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The brands Europe loves, a short flight away.'**
+  String get eagleEuropeBody;
+
+  /// No description provided for @eagleAmericaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'America'**
+  String get eagleAmericaTitle;
+
+  /// No description provided for @eagleAmericaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazon and the big American names.'**
+  String get eagleAmericaBody;
+
+  /// No description provided for @eagleAfricaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Africa'**
+  String get eagleAfricaTitle;
+
+  /// No description provided for @eagleAfricaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafts, colour and new brands from a rising continent.'**
+  String get eagleAfricaBody;
+
+  /// No description provided for @eagleChinaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get eagleChinaTitle;
+
+  /// No description provided for @eagleChinaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shein and the newest trends from Asia.'**
+  String get eagleChinaBody;
+
+  /// No description provided for @eagleWorldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole world'**
+  String get eagleWorldTitle;
+
+  /// No description provided for @eagleWorldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One press brings the world’s shops home to you.'**
+  String get eagleWorldBody;
 
   /// No description provided for @catWomen.
   ///

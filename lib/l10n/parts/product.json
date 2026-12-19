@@ -431,5 +431,15 @@
       }
     }
   },
-  "productOutOfStock": "Out of stock"
+  "productOutOfStock": "Out of stock",
+  "amazonAlsoTitle": "Also look on Amazon.com",
+  "amazonAlsoBody": "See what Amazon.com has for “{query}”. Prices and delivery are shown on Amazon. This is an affiliate link.",
+  "@amazonAlsoBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "amazonAlsoButton": "Search Amazon.com"
 }

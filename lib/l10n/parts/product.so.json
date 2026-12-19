@@ -113,5 +113,8 @@
   "compareTray": "Sanduuqa isbarbardhigga",
   "productLoadErrorTitle": "Alaabtan ma soo bixin",
   "productPriceUpdated": "La cusboonaysiiyay {time}",
-  "productOutOfStock": "Wuu dhammaaday"
+  "productOutOfStock": "Wuu dhammaaday",
+  "amazonAlsoTitle": "Sidoo kale ka eeg Amazon.com",
+  "amazonAlsoBody": "Eeg waxa Amazon.com u hayso “{query}”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa Amazon. Kani waa xiriiriye affiliate ah.",
+  "amazonAlsoButton": "Ka raadi Amazon.com"
 }

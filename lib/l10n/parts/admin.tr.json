@@ -687,5 +687,5 @@
   "admSkipSignInNote": "Yalnızca bu bilgisayarda, örnek verilerle önizleme. Canlı sitede her zaman giriş yapmanız gerekir.",
   "admImportProducts": "Ürünleri içe aktar",
   "admImportProductsDone": "Yeni AliExpress ürünleri eklendi",
-  "admImportProductsHelp": "Kenya'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur."
+  "admImportProductsHelp": "Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur."
 }

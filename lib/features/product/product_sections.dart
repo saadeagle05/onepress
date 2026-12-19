@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/links.dart';
+import '../../app/market.dart';
 import '../../app/motion.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
@@ -411,6 +412,12 @@ class StoreComparison extends StatelessWidget {
             ],
           ),
         ),
+        // The East Africa shop has no Amazon products of its own, so it
+        // offers a way to look for the same thing on Amazon.com.
+        if (currentMarket == Market.eastAfrica) ...[
+          const SizedBox(height: OPSpace.lg),
+          AmazonSearchCard(query: amazonQueryFor(p.title)),
+        ],
       ],
     );
   }
