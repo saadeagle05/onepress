@@ -2133,6 +2133,30 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get reelEthiopia => _o('reelEthiopia') ?? _base.reelEthiopia;
   @override
+  String get eagleTurkeyTitle => _o('eagleTurkeyTitle') ?? _base.eagleTurkeyTitle;
+  @override
+  String get eagleTurkeyBody => _o('eagleTurkeyBody') ?? _base.eagleTurkeyBody;
+  @override
+  String get eagleEuropeTitle => _o('eagleEuropeTitle') ?? _base.eagleEuropeTitle;
+  @override
+  String get eagleEuropeBody => _o('eagleEuropeBody') ?? _base.eagleEuropeBody;
+  @override
+  String get eagleAmericaTitle => _o('eagleAmericaTitle') ?? _base.eagleAmericaTitle;
+  @override
+  String get eagleAmericaBody => _o('eagleAmericaBody') ?? _base.eagleAmericaBody;
+  @override
+  String get eagleAfricaTitle => _o('eagleAfricaTitle') ?? _base.eagleAfricaTitle;
+  @override
+  String get eagleAfricaBody => _o('eagleAfricaBody') ?? _base.eagleAfricaBody;
+  @override
+  String get eagleChinaTitle => _o('eagleChinaTitle') ?? _base.eagleChinaTitle;
+  @override
+  String get eagleChinaBody => _o('eagleChinaBody') ?? _base.eagleChinaBody;
+  @override
+  String get eagleWorldTitle => _o('eagleWorldTitle') ?? _base.eagleWorldTitle;
+  @override
+  String get eagleWorldBody => _o('eagleWorldBody') ?? _base.eagleWorldBody;
+  @override
   String get catWomen => _o('catWomen') ?? _base.catWomen;
   @override
   String get catMen => _o('catMen') ?? _base.catMen;

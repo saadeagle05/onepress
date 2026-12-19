@@ -3316,15 +3316,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'يقع مقر OnePress في تركيا، ويبحث في موقع كل متجر الخاص بتركيا. تُعرض الأسعار بالليرة التركية.';
 
   @override
-  String get infoAboutFounderHeading => 'من يقف وراء OnePress';
+  String get infoAboutFounderHeading => 'مؤسس واحد، وضغطة واحدة';
 
   @override
   String get infoAboutFounderBody1 =>
-      'أسّس OnePress ويقوده سعد، الرئيس التنفيذي للشركة، وهو رائد أعمال شاب وخرّيج هندسة الحاسوب.';
+      'OnePress من صنع سعد، مؤسسنا ورئيسنا التنفيذي: رائد أعمال شاب يحمل شهادة في هندسة الحاسوب، وفكرة بسيطة. التسوّق يجب أن يكون بضغطة واحدة، لا بعشر نوافذ مفتوحة.';
 
   @override
   String get infoAboutFounderBody2 =>
-      'يطوّر سعد OnePress بنفسه كمطوّر full-stack: من الواجهة الخلفية التي تُبقي المنتجات والأسعار محدّثة، إلى الواجهة الأمامية التي تستخدمها الآن.';
+      'لا يكتفي بإدارة الشركة، بل يبرمجها أيضًا. بصفته مطوّر full-stack، يبني سعد جانبَي OnePress: الواجهة الخلفية التي تُبقي كل منتج وكل سعر محدّثًا خلف الكواليس، والواجهة الأمامية التي تضغط عليها الآن.';
 
   @override
   String get infoContactEyebrow => 'اتصل بنا';
@@ -4366,6 +4366,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reelEthiopia => 'دولة حبيسة: تمر معظم تجارتها عبر ميناء جيبوتي.';
+
+  @override
+  String get eagleTurkeyTitle => 'تركيا';
+
+  @override
+  String get eagleTurkeyBody => 'موطننا. Trendyol ومتاجر تركيا على عتبة بابك.';
+
+  @override
+  String get eagleEuropeTitle => 'أوروبا';
+
+  @override
+  String get eagleEuropeBody =>
+      'العلامات التي تحبها أوروبا، على بُعد رحلة قصيرة.';
+
+  @override
+  String get eagleAmericaTitle => 'أمريكا';
+
+  @override
+  String get eagleAmericaBody => 'Amazon وكبرى العلامات الأمريكية.';
+
+  @override
+  String get eagleAfricaTitle => 'أفريقيا';
+
+  @override
+  String get eagleAfricaBody => 'حِرف وألوان وعلامات جديدة من قارة صاعدة.';
+
+  @override
+  String get eagleChinaTitle => 'الصين';
+
+  @override
+  String get eagleChinaBody => 'Shein وأحدث صيحات آسيا.';
+
+  @override
+  String get eagleWorldTitle => 'العالم كله';
+
+  @override
+  String get eagleWorldBody => 'بلمسة واحدة تصل متاجر العالم إلى بابك.';
 
   @override
   String get catWomen => 'نساء';

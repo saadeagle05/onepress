@@ -74,6 +74,9 @@
   },
   "hosting": {
     "public": "build/web",
+    "i18n": {
+      "root": "/by-country"
+    },
     "ignore": [
       "firebase.json",
       "**/.*"

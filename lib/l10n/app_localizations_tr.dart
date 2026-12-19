@@ -3302,15 +3302,15 @@ class AppLocalizationsTr extends AppLocalizations {
       'OnePress Türkiye merkezlidir ve her mağazanın Türkiye sitesinde arama yapar. Fiyatlar Türk lirası (₺) cinsinden gösterilir.';
 
   @override
-  String get infoAboutFounderHeading => 'OnePress’in arkasında kim var';
+  String get infoAboutFounderHeading => 'Tek kurucu, tek dokunuş';
 
   @override
   String get infoAboutFounderBody1 =>
-      'OnePress, CEO’su Saad tarafından kuruldu ve yönetiliyor: bilgisayar mühendisliği mezunu genç bir girişimci.';
+      'OnePress, kurucumuz ve CEO’muz Saad’ın eseri: bilgisayar mühendisliği mezunu genç bir girişimci ve basit bir fikir. Alışveriş on sekmeyle değil, tek dokunuşla olmalı.';
 
   @override
   String get infoAboutFounderBody2 =>
-      'Saad, OnePress’i full-stack geliştirici olarak kendisi geliştiriyor: ürünleri ve fiyatları güncel tutan backend’den şu anda kullandığınız frontend’e kadar.';
+      'Şirketi sadece yönetmiyor, kodluyor da. Full-stack geliştirici olarak Saad, OnePress’in iki yüzünü de kendisi inşa ediyor: her ürünü ve her fiyatı perde arkasında güncel tutan backend’i ve şu anda dokunduğunuz frontend’i.';
 
   @override
   String get infoContactEyebrow => 'İletişim';
@@ -4322,6 +4322,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Denize kıyısı yok: ticaretinin çoğu Cibuti limanından geçer.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Yuvamız. Trendyol ve Türkiye’nin mağazaları hemen yanı başınızda.';
+
+  @override
+  String get eagleEuropeTitle => 'Avrupa';
+
+  @override
+  String get eagleEuropeBody =>
+      'Avrupa’nın sevilen markaları, kısa bir uçuş uzağınızda.';
+
+  @override
+  String get eagleAmericaTitle => 'Amerika';
+
+  @override
+  String get eagleAmericaBody => 'Amazon ve Amerika’nın büyük markaları.';
+
+  @override
+  String get eagleAfricaTitle => 'Afrika';
+
+  @override
+  String get eagleAfricaBody =>
+      'Yükselen bir kıtadan el emeği, renk ve yeni markalar.';
+
+  @override
+  String get eagleChinaTitle => 'Çin';
+
+  @override
+  String get eagleChinaBody => 'Shein ve Asya’nın en yeni trendleri.';
+
+  @override
+  String get eagleWorldTitle => 'Tüm dünya';
+
+  @override
+  String get eagleWorldBody =>
+      'Tek dokunuşla dünyanın mağazaları ayağınıza gelir.';
 
   @override
   String get catWomen => 'Kadın';
