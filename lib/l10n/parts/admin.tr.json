@@ -92,7 +92,6 @@
   "admEmail": "E-posta",
   "admPassword": "Şifre",
   "admSignIn": "Giriş yap",
-  "admSignInGoogle": "Google ile giriş yap",
   "admMfaRequiredTitle": "İki adımlı doğrulamayı ayarlayın",
   "admMfaIntro": "Sahipler ve yöneticiler, şifre ve bir doğrulama uygulamasından (Google Authenticator, Microsoft Authenticator, 1Password…) alınan bir kodla giriş yapar. Böylece bir şifre sızsa bile mağaza güvende kalır.",
   "admMfaStart": "QR kodunu göster",
@@ -687,5 +686,17 @@
   "admSkipSignInNote": "Yalnızca bu bilgisayarda, örnek verilerle önizleme. Canlı sitede her zaman giriş yapmanız gerekir.",
   "admImportProducts": "Ürünleri içe aktar",
   "admImportProductsDone": "Yeni AliExpress ürünleri eklendi",
-  "admImportProductsHelp": "Kenya'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur."
+  "admImportProductsHelp": "Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur.",
+  "admLoginResetNeedEmail": "Önce yukarıya e-postanızı yazın, sonra “Şifrenizi mi unuttunuz?” düğmesine basın.",
+  "admLoginResetSent": "{email} adresinin bir yönetim hesabı varsa, şifre belirleme bağlantısını e-postayla gönderdik. Gelen kutusuna ve spam klasörüne bakın.",
+  "admLoginCreate": "Yönetim hesabı oluştur",
+  "admLoginCreateIntro": "Giriş yapacağınız e-postayı ve şifreyi seçin. Hesabın yönetime girebilmesi için bir sahibin erişim vermesi gerekir.",
+  "admLoginConfirmPassword": "Şifreyi tekrar yazın",
+  "admLoginCreateButton": "Hesap oluştur",
+  "admLoginBackToSignIn": "Girişe dön",
+  "admLoginPasswordShort": "Şifre en az 8 karakter olmalı.",
+  "admLoginPasswordMismatch": "İki şifre aynı değil.",
+  "admLoginEmailInUse": "Bu e-postanın zaten bir hesabı var. Girişe dönün ve şifre belirlemek için “Şifrenizi mi unuttunuz?” düğmesine basın.",
+  "admLoginEmailInvalid": "Geçerli bir e-posta adresi girin.",
+  "admLoginNotAdminHint": "Bir sahibin bu hesaba erişim vermesi gerekir. Sonra çıkış yapıp yeniden giriş yapın."
 }

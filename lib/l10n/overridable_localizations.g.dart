@@ -451,8 +451,6 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admSignIn => _base.admSignIn;
   @override
-  String get admSignInGoogle => _base.admSignInGoogle;
-  @override
   String get admMfaRequiredTitle => _base.admMfaRequiredTitle;
   @override
   String get admMfaIntro => _base.admMfaIntro;
@@ -1551,6 +1549,28 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admImportProductsHelp => _base.admImportProductsHelp;
   @override
+  String get admLoginResetNeedEmail => _base.admLoginResetNeedEmail;
+  @override
+  String get admLoginCreate => _base.admLoginCreate;
+  @override
+  String get admLoginCreateIntro => _base.admLoginCreateIntro;
+  @override
+  String get admLoginConfirmPassword => _base.admLoginConfirmPassword;
+  @override
+  String get admLoginCreateButton => _base.admLoginCreateButton;
+  @override
+  String get admLoginBackToSignIn => _base.admLoginBackToSignIn;
+  @override
+  String get admLoginPasswordShort => _base.admLoginPasswordShort;
+  @override
+  String get admLoginPasswordMismatch => _base.admLoginPasswordMismatch;
+  @override
+  String get admLoginEmailInUse => _base.admLoginEmailInUse;
+  @override
+  String get admLoginEmailInvalid => _base.admLoginEmailInvalid;
+  @override
+  String get admLoginNotAdminHint => _base.admLoginNotAdminHint;
+  @override
   String get navHome => _o('navHome') ?? _base.navHome;
   @override
   String get navSearch => _o('navSearch') ?? _base.navSearch;
@@ -1732,6 +1752,12 @@ class OverridableLocalizations extends AppLocalizations {
   String get infoAboutTurkeyHeading => _o('infoAboutTurkeyHeading') ?? _base.infoAboutTurkeyHeading;
   @override
   String get infoAboutTurkeyBody => _o('infoAboutTurkeyBody') ?? _base.infoAboutTurkeyBody;
+  @override
+  String get infoAboutFounderHeading => _o('infoAboutFounderHeading') ?? _base.infoAboutFounderHeading;
+  @override
+  String get infoAboutFounderBody1 => _o('infoAboutFounderBody1') ?? _base.infoAboutFounderBody1;
+  @override
+  String get infoAboutFounderBody2 => _o('infoAboutFounderBody2') ?? _base.infoAboutFounderBody2;
   @override
   String get infoContactEyebrow => _o('infoContactEyebrow') ?? _base.infoContactEyebrow;
   @override
@@ -2105,6 +2131,14 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get productOutOfStock => _o('productOutOfStock') ?? _base.productOutOfStock;
   @override
+  String get amazonAlsoTitle => _o('amazonAlsoTitle') ?? _base.amazonAlsoTitle;
+  @override
+  String get amazonAlsoButton => _o('amazonAlsoButton') ?? _base.amazonAlsoButton;
+  @override
+  String get aliexpressAlsoTitle => _o('aliexpressAlsoTitle') ?? _base.aliexpressAlsoTitle;
+  @override
+  String get aliexpressAlsoButton => _o('aliexpressAlsoButton') ?? _base.aliexpressAlsoButton;
+  @override
   String get reelRedSea => _o('reelRedSea') ?? _base.reelRedSea;
   @override
   String get reelGulfOfAden => _o('reelGulfOfAden') ?? _base.reelGulfOfAden;
@@ -2126,6 +2160,30 @@ class OverridableLocalizations extends AppLocalizations {
   String get reelSomaliland => _o('reelSomaliland') ?? _base.reelSomaliland;
   @override
   String get reelEthiopia => _o('reelEthiopia') ?? _base.reelEthiopia;
+  @override
+  String get eagleTurkeyTitle => _o('eagleTurkeyTitle') ?? _base.eagleTurkeyTitle;
+  @override
+  String get eagleTurkeyBody => _o('eagleTurkeyBody') ?? _base.eagleTurkeyBody;
+  @override
+  String get eagleEuropeTitle => _o('eagleEuropeTitle') ?? _base.eagleEuropeTitle;
+  @override
+  String get eagleEuropeBody => _o('eagleEuropeBody') ?? _base.eagleEuropeBody;
+  @override
+  String get eagleAmericaTitle => _o('eagleAmericaTitle') ?? _base.eagleAmericaTitle;
+  @override
+  String get eagleAmericaBody => _o('eagleAmericaBody') ?? _base.eagleAmericaBody;
+  @override
+  String get eagleAfricaTitle => _o('eagleAfricaTitle') ?? _base.eagleAfricaTitle;
+  @override
+  String get eagleAfricaBody => _o('eagleAfricaBody') ?? _base.eagleAfricaBody;
+  @override
+  String get eagleChinaTitle => _o('eagleChinaTitle') ?? _base.eagleChinaTitle;
+  @override
+  String get eagleChinaBody => _o('eagleChinaBody') ?? _base.eagleChinaBody;
+  @override
+  String get eagleWorldTitle => _o('eagleWorldTitle') ?? _base.eagleWorldTitle;
+  @override
+  String get eagleWorldBody => _o('eagleWorldBody') ?? _base.eagleWorldBody;
   @override
   String get catWomen => _o('catWomen') ?? _base.catWomen;
   @override
@@ -2157,6 +2215,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subWomenBeauty => _o('subWomenBeauty') ?? _base.subWomenBeauty;
   @override
+  String get subWomenClothing => _o('subWomenClothing') ?? _base.subWomenClothing;
+  @override
+  String get subWomenAccessories => _o('subWomenAccessories') ?? _base.subWomenAccessories;
+  @override
   String get subMenJeans => _o('subMenJeans') ?? _base.subMenJeans;
   @override
   String get subMenShirts => _o('subMenShirts') ?? _base.subMenShirts;
@@ -2173,6 +2235,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subMenGrooming => _o('subMenGrooming') ?? _base.subMenGrooming;
   @override
+  String get subMenCoats => _o('subMenCoats') ?? _base.subMenCoats;
+  @override
+  String get subMenClothing => _o('subMenClothing') ?? _base.subMenClothing;
+  @override
   String get subTechAudio => _o('subTechAudio') ?? _base.subTechAudio;
   @override
   String get subTechSmartwatches => _o('subTechSmartwatches') ?? _base.subTechSmartwatches;
@@ -2183,6 +2249,8 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subTechSpeakers => _o('subTechSpeakers') ?? _base.subTechSpeakers;
   @override
+  String get subTechGadgets => _o('subTechGadgets') ?? _base.subTechGadgets;
+  @override
   String get subHomeLamps => _o('subHomeLamps') ?? _base.subHomeLamps;
   @override
   String get subHomeBedding => _o('subHomeBedding') ?? _base.subHomeBedding;
@@ -2192,6 +2260,8 @@ class OverridableLocalizations extends AppLocalizations {
   String get subHomeStorage => _o('subHomeStorage') ?? _base.subHomeStorage;
   @override
   String get subHomeDecor => _o('subHomeDecor') ?? _base.subHomeDecor;
+  @override
+  String get subHomeOutdoor => _o('subHomeOutdoor') ?? _base.subHomeOutdoor;
   @override
   String get sortRelevance => _o('sortRelevance') ?? _base.sortRelevance;
   @override
@@ -2533,6 +2603,8 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String admChangedFields(String fields) => _base.admChangedFields(fields);
   @override
+  String admLoginResetSent(String email) => _base.admLoginResetSent(email);
+  @override
   String navSubcategorySemantic(String section, String subcategory) => _o('navSubcategorySemantic', {'section': section, 'subcategory': subcategory}) ?? _base.navSubcategorySemantic(section, subcategory);
   @override
   String navFooterCommission(String amazonDisclosure) => _o('navFooterCommission', {'amazonDisclosure': amazonDisclosure}) ?? _base.navFooterCommission(amazonDisclosure);
@@ -2735,6 +2807,10 @@ class OverridableLocalizations extends AppLocalizations {
   String comparePickMore(int count) => _o('comparePickMore', {'count': count}) ?? _base.comparePickMore(count);
   @override
   String productPriceUpdated(String time) => _o('productPriceUpdated', {'time': time}) ?? _base.productPriceUpdated(time);
+  @override
+  String amazonAlsoBody(String query) => _o('amazonAlsoBody', {'query': query}) ?? _base.amazonAlsoBody(query);
+  @override
+  String aliexpressAlsoBody(String query) => _o('aliexpressAlsoBody', {'query': query}) ?? _base.aliexpressAlsoBody(query);
   @override
   String siteCouponEnds(String date) => _o('siteCouponEnds', {'date': date}) ?? _base.siteCouponEnds(date);
 }

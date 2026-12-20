@@ -37,6 +37,35 @@ Map<String, Object?> aliexpressDoc() => {
   'rating': 4.8,
 };
 
+/// An AliExpress product for the Türkiye shop, priced in lira, as
+/// tool/admin/upload_aliexpress_products.mjs writes it.
+Map<String, Object?> aliexpressLiraDoc() => {
+  'name': 'Polarized Sunglasses',
+  'brand': 'AliExpress',
+  'category': 'men',
+  'subcategory': 'menAccessories',
+  'gender': 'unisex',
+  'imageUrl': 'https://ae-pic-a1.aliexpress-media.com/kf/Sdef.jpg',
+  'prices': {
+    'aliexpress': {
+      'price': 1639.79,
+      'originalPrice': 3904.33,
+      'currency': 'TRY',
+      'url': 'https://s.click.aliexpress.com/e/_def',
+      'inStock': true,
+      'productId': '1005012179213055',
+      'shipTo': 'TR',
+    },
+  },
+  'stores': ['aliexpress'],
+  'lowestPrice': 1639.79,
+  'lowestStore': 'aliexpress',
+  'onSale': true,
+  'rating': 5.0,
+  'reviewCount': 0,
+  'shipsTo': ['TR'],
+};
+
 /// A Turkish-store product.
 Map<String, Object?> turkishDoc() => {
   'name': 'Linen shirt',
@@ -69,18 +98,35 @@ void main() {
       test('hides Turkish-store products', () {
         expect(ProductDocument.decode('p1', turkishDoc()), isNull);
       });
+
+      test('hides AliExpress products priced in lira', () {
+        expect(ProductDocument.decode('ae_2', aliexpressLiraDoc()), isNull);
+      });
     });
   } else {
     group('Türkiye build', () {
       test('shows the Turkish stores, in lira', () {
-        expect(Store.shown, [Store.amazonTr, Store.trendyol, Store.shein]);
+        expect(Store.shown, [
+          Store.amazonTr,
+          Store.trendyol,
+          Store.shein,
+          Store.aliexpress,
+        ]);
         expect(AppCurrency.code, 'TRY');
         expect(OPFormat.plainPrice(1234.5), '₺1.234,50');
       });
 
-      test('hides AliExpress products', () {
+      test('hides AliExpress products priced in dollars', () {
         expect(ProductDocument.decode('ae_1', aliexpressDoc()), isNull);
         expect(ProductDocument.decode('p1', turkishDoc()), isNotNull);
+      });
+
+      test('reads AliExpress products priced in lira, with their link', () {
+        final p = ProductDocument.decode('ae_2', aliexpressLiraDoc())!;
+        expect(p.bestOffer.store, Store.aliexpress);
+        expect(p.bestOffer.price, 1639.79);
+        expect(p.bestOffer.originalPrice, 3904.33);
+        expect(p.bestOffer.url, 'https://s.click.aliexpress.com/e/_def');
       });
     });
   }

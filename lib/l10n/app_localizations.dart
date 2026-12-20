@@ -1514,12 +1514,6 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get admSignIn;
 
-  /// No description provided for @admSignInGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Google'**
-  String get admSignInGoogle;
-
   /// No description provided for @admMfaRequiredTitle.
   ///
   /// In en, this message translates to:
@@ -5087,8 +5081,80 @@ abstract class AppLocalizations {
   /// No description provided for @admImportProductsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.'**
+  /// **'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.'**
   String get admImportProductsHelp;
+
+  /// No description provided for @admLoginResetNeedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email above first, then press “Forgot password?”.'**
+  String get admLoginResetNeedEmail;
+
+  /// No description provided for @admLoginResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.'**
+  String admLoginResetSent(String email);
+
+  /// No description provided for @admLoginCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an admin account'**
+  String get admLoginCreate;
+
+  /// No description provided for @admLoginCreateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.'**
+  String get admLoginCreateIntro;
+
+  /// No description provided for @admLoginConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat password'**
+  String get admLoginConfirmPassword;
+
+  /// No description provided for @admLoginCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get admLoginCreateButton;
+
+  /// No description provided for @admLoginBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get admLoginBackToSignIn;
+
+  /// No description provided for @admLoginPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters for the password.'**
+  String get admLoginPasswordShort;
+
+  /// No description provided for @admLoginPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are not the same.'**
+  String get admLoginPasswordMismatch;
+
+  /// No description provided for @admLoginEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.'**
+  String get admLoginEmailInUse;
+
+  /// No description provided for @admLoginEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get admLoginEmailInvalid;
+
+  /// No description provided for @admLoginNotAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An owner has to give this account access. After that, sign out and sign in again.'**
+  String get admLoginNotAdminHint;
 
   /// No description provided for @navHome.
   ///
@@ -5845,6 +5911,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).'**
   String get infoAboutTurkeyBody;
+
+  /// No description provided for @infoAboutFounderHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'One founder, one press'**
+  String get infoAboutFounderHeading;
+
+  /// No description provided for @infoAboutFounderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'OnePress is the work of Saad, our founder and CEO: a young entrepreneur with a computer engineering degree and a simple idea. Shopping should take one press, not ten tabs.'**
+  String get infoAboutFounderBody1;
+
+  /// No description provided for @infoAboutFounderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'He doesn’t just run the company, he codes it. As a full-stack developer, Saad builds both sides of OnePress: the backend that keeps every product and price fresh behind the scenes, and the frontend you’re pressing right now.'**
+  String get infoAboutFounderBody2;
 
   /// No description provided for @infoContactEyebrow.
   ///
@@ -7351,6 +7435,42 @@ abstract class AppLocalizations {
   /// **'Out of stock'**
   String get productOutOfStock;
 
+  /// No description provided for @amazonAlsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also look on Amazon.com'**
+  String get amazonAlsoTitle;
+
+  /// No description provided for @amazonAlsoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what Amazon.com has for “{query}”. Prices and delivery are shown on Amazon. This is an affiliate link.'**
+  String amazonAlsoBody(String query);
+
+  /// No description provided for @amazonAlsoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Amazon.com'**
+  String get amazonAlsoButton;
+
+  /// No description provided for @aliexpressAlsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also look on AliExpress'**
+  String get aliexpressAlsoTitle;
+
+  /// No description provided for @aliexpressAlsoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what AliExpress has for “{query}”. Prices and delivery are shown on AliExpress. This is an affiliate link.'**
+  String aliexpressAlsoBody(String query);
+
+  /// No description provided for @aliexpressAlsoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search AliExpress'**
+  String get aliexpressAlsoButton;
+
   /// No description provided for @reelRedSea.
   ///
   /// In en, this message translates to:
@@ -7416,6 +7536,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Landlocked: most of its trade goes through the port of Djibouti.'**
   String get reelEthiopia;
+
+  /// No description provided for @eagleTurkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Türkiye'**
+  String get eagleTurkeyTitle;
+
+  /// No description provided for @eagleTurkeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Home. Trendyol and Türkiye’s own shops, right on your doorstep.'**
+  String get eagleTurkeyBody;
+
+  /// No description provided for @eagleEuropeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get eagleEuropeTitle;
+
+  /// No description provided for @eagleEuropeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The brands Europe loves, a short flight away.'**
+  String get eagleEuropeBody;
+
+  /// No description provided for @eagleAmericaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'America'**
+  String get eagleAmericaTitle;
+
+  /// No description provided for @eagleAmericaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazon and the big American names.'**
+  String get eagleAmericaBody;
+
+  /// No description provided for @eagleAfricaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Africa'**
+  String get eagleAfricaTitle;
+
+  /// No description provided for @eagleAfricaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafts, colour and new brands from a rising continent.'**
+  String get eagleAfricaBody;
+
+  /// No description provided for @eagleChinaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get eagleChinaTitle;
+
+  /// No description provided for @eagleChinaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shein and the newest trends from Asia.'**
+  String get eagleChinaBody;
+
+  /// No description provided for @eagleWorldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole world'**
+  String get eagleWorldTitle;
+
+  /// No description provided for @eagleWorldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One press brings the world’s shops home to you.'**
+  String get eagleWorldBody;
 
   /// No description provided for @catWomen.
   ///
@@ -7507,6 +7699,18 @@ abstract class AppLocalizations {
   /// **'Beauty'**
   String get subWomenBeauty;
 
+  /// No description provided for @subWomenClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get subWomenClothing;
+
+  /// No description provided for @subWomenAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry & Accessories'**
+  String get subWomenAccessories;
+
   /// No description provided for @subMenJeans.
   ///
   /// In en, this message translates to:
@@ -7555,6 +7759,18 @@ abstract class AppLocalizations {
   /// **'Grooming'**
   String get subMenGrooming;
 
+  /// No description provided for @subMenCoats.
+  ///
+  /// In en, this message translates to:
+  /// **'Coats & Jackets'**
+  String get subMenCoats;
+
+  /// No description provided for @subMenClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get subMenClothing;
+
   /// No description provided for @subTechAudio.
   ///
   /// In en, this message translates to:
@@ -7585,6 +7801,12 @@ abstract class AppLocalizations {
   /// **'Speakers'**
   String get subTechSpeakers;
 
+  /// No description provided for @subTechGadgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Projectors & Gadgets'**
+  String get subTechGadgets;
+
   /// No description provided for @subHomeLamps.
   ///
   /// In en, this message translates to:
@@ -7614,6 +7836,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decor & Candles'**
   String get subHomeDecor;
+
+  /// No description provided for @subHomeOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor & Sports'**
+  String get subHomeOutdoor;
 
   /// No description provided for @sortRelevance.
   ///

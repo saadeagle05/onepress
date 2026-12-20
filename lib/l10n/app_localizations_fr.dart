@@ -811,9 +811,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get admSignIn => 'Se connecter';
 
   @override
-  String get admSignInGoogle => 'Se connecter avec Google';
-
-  @override
   String get admMfaRequiredTitle => 'Configurer la validation en deux étapes';
 
   @override
@@ -2803,7 +2800,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Ajoute les meilleures ventes AliExpress livrées au Kenya, avec des prix en dollars américains. S\'exécute tout seul chaque jour ; les produits déjà dans la boutique gardent vos modifications.';
+      'Ajoute les meilleures ventes AliExpress pour le Kenya, Djibouti, la Somalie et l\'Éthiopie, en dollars américains, et met les prix à jour. S\'exécute tout seul chaque nuit sur GitHub ; ce bouton l\'ouvre là-bas, où « Run workflow » le lance tout de suite. Les produits déjà dans la boutique gardent vos modifications.';
+
+  @override
+  String get admLoginResetNeedEmail =>
+      'Saisissez d’abord votre e-mail ci-dessus, puis appuyez sur « Mot de passe oublié ? ».';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'Si $email a un compte admin, nous lui avons envoyé un lien pour choisir un mot de passe. Vérifiez la boîte de réception et les spams.';
+  }
+
+  @override
+  String get admLoginCreate => 'Créer un compte admin';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Choisissez l’e-mail et le mot de passe de connexion. Un propriétaire doit donner l’accès au compte avant qu’il puisse entrer dans l’admin.';
+
+  @override
+  String get admLoginConfirmPassword => 'Répétez le mot de passe';
+
+  @override
+  String get admLoginCreateButton => 'Créer le compte';
+
+  @override
+  String get admLoginBackToSignIn => 'Retour à la connexion';
+
+  @override
+  String get admLoginPasswordShort =>
+      'Le mot de passe doit contenir au moins 8 caractères.';
+
+  @override
+  String get admLoginPasswordMismatch =>
+      'Les deux mots de passe ne sont pas identiques.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'Cet e-mail a déjà un compte. Revenez à la connexion et appuyez sur « Mot de passe oublié ? » pour lui choisir un mot de passe.';
+
+  @override
+  String get admLoginEmailInvalid => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'Un propriétaire doit donner l’accès à ce compte. Ensuite, déconnectez-vous puis reconnectez-vous.';
 
   @override
   String get navHome => 'Accueil';
@@ -3312,6 +3353,17 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress est basé en Turquie et effectue ses recherches sur le site turc de chaque boutique. Les prix sont affichés en livres turques (₺).';
+
+  @override
+  String get infoAboutFounderHeading => 'Un fondateur, un seul geste';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress, c’est l’œuvre de Saad, notre fondateur et PDG : un jeune entrepreneur diplômé en génie informatique, parti d’une idée simple. Faire ses achats devrait tenir en un seul geste, pas en dix onglets.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Il ne se contente pas de diriger l’entreprise, il la code. Développeur full-stack, Saad construit les deux côtés de OnePress : le backend qui garde chaque produit et chaque prix à jour en coulisses, et le frontend sur lequel vous appuyez en ce moment.';
 
   @override
   String get infoContactEyebrow => 'Contact';
@@ -4288,6 +4340,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productOutOfStock => 'En rupture de stock';
 
   @override
+  String get amazonAlsoTitle => 'Voir aussi sur Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Découvrez ce qu’Amazon.com propose pour « $query ». Les prix et la livraison sont indiqués sur Amazon. Ceci est un lien d’affiliation.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Chercher sur Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'Voir aussi sur AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'Découvrez ce qu’AliExpress propose pour « $query ». Les prix et la livraison sont indiqués sur AliExpress. Ceci est un lien d’affiliation.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'Chercher sur AliExpress';
+
+  @override
   String get reelRedSea => 'Mer Rouge';
 
   @override
@@ -4324,6 +4398,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Sans accès à la mer : l’essentiel de son commerce passe par le port de Djibouti.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Chez nous. Trendyol et les boutiques de Türkiye, à votre porte.';
+
+  @override
+  String get eagleEuropeTitle => 'Europe';
+
+  @override
+  String get eagleEuropeBody =>
+      'Les marques préférées de l’Europe, à un court vol d’ici.';
+
+  @override
+  String get eagleAmericaTitle => 'Amérique';
+
+  @override
+  String get eagleAmericaBody => 'Amazon et les grands noms américains.';
+
+  @override
+  String get eagleAfricaTitle => 'Afrique';
+
+  @override
+  String get eagleAfricaBody =>
+      'Artisanat, couleurs et nouvelles marques d’un continent en plein essor.';
+
+  @override
+  String get eagleChinaTitle => 'Chine';
+
+  @override
+  String get eagleChinaBody => 'Shein et les dernières tendances d’Asie.';
+
+  @override
+  String get eagleWorldTitle => 'Le monde entier';
+
+  @override
+  String get eagleWorldBody =>
+      'Une pression suffit pour ramener chez vous les boutiques du monde.';
 
   @override
   String get catWomen => 'Femme';
@@ -4371,6 +4485,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subWomenBeauty => 'Beauté';
 
   @override
+  String get subWomenClothing => 'Vêtements';
+
+  @override
+  String get subWomenAccessories => 'Bijoux et accessoires';
+
+  @override
   String get subMenJeans => 'Jeans';
 
   @override
@@ -4395,6 +4515,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenGrooming => 'Soins';
 
   @override
+  String get subMenCoats => 'Manteaux et vestes';
+
+  @override
+  String get subMenClothing => 'Vêtements';
+
+  @override
   String get subTechAudio => 'Écouteurs et casques';
 
   @override
@@ -4410,6 +4536,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subTechSpeakers => 'Enceintes';
 
   @override
+  String get subTechGadgets => 'Projecteurs et gadgets';
+
+  @override
   String get subHomeLamps => 'Lampes';
 
   @override
@@ -4423,6 +4552,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'Déco et bougies';
+
+  @override
+  String get subHomeOutdoor => 'Plein air et sport';
 
   @override
   String get sortRelevance => 'Pertinence';

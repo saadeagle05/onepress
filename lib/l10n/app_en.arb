@@ -388,7 +388,6 @@
   "admEmail": "Email",
   "admPassword": "Password",
   "admSignIn": "Sign in",
-  "admSignInGoogle": "Sign in with Google",
   "admMfaRequiredTitle": "Set up two-step verification",
   "admMfaIntro": "Owners and managers sign in with a password and a code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). It keeps the shop safe even if a password leaks.",
   "admMfaStart": "Show the QR code",
@@ -1341,7 +1340,26 @@
   },
   "admImportProducts": "Import products",
   "admImportProductsDone": "New AliExpress products added",
-  "admImportProductsHelp": "Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.",
+  "admImportProductsHelp": "Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.",
+  "admLoginResetNeedEmail": "Type your email above first, then press “Forgot password?”.",
+  "admLoginResetSent": "If {email} has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.",
+  "@admLoginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admLoginCreate": "Create an admin account",
+  "admLoginCreateIntro": "Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.",
+  "admLoginConfirmPassword": "Repeat password",
+  "admLoginCreateButton": "Create account",
+  "admLoginBackToSignIn": "Back to sign in",
+  "admLoginPasswordShort": "Use at least 8 characters for the password.",
+  "admLoginPasswordMismatch": "The two passwords are not the same.",
+  "admLoginEmailInUse": "This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.",
+  "admLoginEmailInvalid": "Enter a valid email address.",
+  "admLoginNotAdminHint": "An owner has to give this account access. After that, sign out and sign in again.",
   "navHome": "Home",
   "navSearch": "Search",
   "navOutfit": "Outfit",
@@ -1768,6 +1786,9 @@
   "infoAboutPaidBody": "Some links to stores are affiliate links. If you buy after following one, the store may pay us a small commission. It never changes the price you pay, and it never decides which store we show first.",
   "infoAboutTurkeyHeading": "Based in Turkey",
   "infoAboutTurkeyBody": "OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).",
+  "infoAboutFounderHeading": "One founder, one press",
+  "infoAboutFounderBody1": "OnePress is the work of Saad, our founder and CEO: a young entrepreneur with a computer engineering degree and a simple idea. Shopping should take one press, not ten tabs.",
+  "infoAboutFounderBody2": "He doesn’t just run the company, he codes it. As a full-stack developer, Saad builds both sides of OnePress: the backend that keeps every product and price fresh behind the scenes, and the frontend you’re pressing right now.",
   "infoContactEyebrow": "Contact",
   "infoContactTitle": "Get in touch",
   "infoContactIntro": "Questions, feedback or a partnership idea? Email us and a person will reply within two working days.",
@@ -2576,6 +2597,26 @@
     }
   },
   "productOutOfStock": "Out of stock",
+  "amazonAlsoTitle": "Also look on Amazon.com",
+  "amazonAlsoBody": "See what Amazon.com has for “{query}”. Prices and delivery are shown on Amazon. This is an affiliate link.",
+  "@amazonAlsoBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "amazonAlsoButton": "Search Amazon.com",
+  "aliexpressAlsoTitle": "Also look on AliExpress",
+  "aliexpressAlsoBody": "See what AliExpress has for “{query}”. Prices and delivery are shown on AliExpress. This is an affiliate link.",
+  "@aliexpressAlsoBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "aliexpressAlsoButton": "Search AliExpress",
   "reelRedSea": "Red Sea",
   "reelGulfOfAden": "Gulf of Aden",
   "reelIndianOcean": "Indian Ocean",
@@ -2587,6 +2628,18 @@
   "reelSomalia": "Africa’s longest mainland coastline, along the Indian Ocean.",
   "reelSomaliland": "The port of Berbera faces the Gulf of Aden.",
   "reelEthiopia": "Landlocked: most of its trade goes through the port of Djibouti.",
+  "eagleTurkeyTitle": "Türkiye",
+  "eagleTurkeyBody": "Home. Trendyol and Türkiye’s own shops, right on your doorstep.",
+  "eagleEuropeTitle": "Europe",
+  "eagleEuropeBody": "The brands Europe loves, a short flight away.",
+  "eagleAmericaTitle": "America",
+  "eagleAmericaBody": "Amazon and the big American names.",
+  "eagleAfricaTitle": "Africa",
+  "eagleAfricaBody": "Crafts, colour and new brands from a rising continent.",
+  "eagleChinaTitle": "China",
+  "eagleChinaBody": "Shein and the newest trends from Asia.",
+  "eagleWorldTitle": "The whole world",
+  "eagleWorldBody": "One press brings the world’s shops home to you.",
   "catWomen": "Women",
   "catMen": "Men",
   "catTech": "Tech",
@@ -2602,6 +2655,8 @@
   "subWomenCoats": "Coats & Jackets",
   "subWomenSwimwear": "Swimwear",
   "subWomenBeauty": "Beauty",
+  "subWomenClothing": "Clothing",
+  "subWomenAccessories": "Jewelry & Accessories",
   "subMenJeans": "Jeans",
   "subMenShirts": "Shirts & Tees",
   "subMenOvershirts": "Overshirts",
@@ -2610,16 +2665,20 @@
   "subMenWatches": "Watches",
   "subMenAccessories": "Wallets & Accessories",
   "subMenGrooming": "Grooming",
+  "subMenCoats": "Coats & Jackets",
+  "subMenClothing": "Clothing",
   "subTechAudio": "Earbuds & Headphones",
   "subTechSmartwatches": "Smartwatches",
   "subTechPhoneAccessories": "Phone Accessories",
   "subTechChargers": "Chargers & Power Banks",
   "subTechSpeakers": "Speakers",
+  "subTechGadgets": "Projectors & Gadgets",
   "subHomeLamps": "Lamps",
   "subHomeBedding": "Bedding",
   "subHomeKitchen": "Kitchen",
   "subHomeStorage": "Storage",
   "subHomeDecor": "Decor & Candles",
+  "subHomeOutdoor": "Outdoor & Sports",
   "sortRelevance": "Best match",
   "sortPriceLow": "Price: low to high",
   "sortPriceHigh": "Price: high to low",

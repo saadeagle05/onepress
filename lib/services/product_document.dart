@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/painting.dart';
 
+import '../app/currency.dart';
 import '../data/models/garment.dart';
 import '../data/models/product.dart';
 import '../data/models/store.dart';
@@ -118,6 +119,11 @@ abstract final class ProductDocument {
         if (raw is! Map) continue;
         final price = raw['price'];
         if (price is! num) continue;
+        // AliExpress prices are in dollars for the East Africa shop and in
+        // lira for the Türkiye one: a price in the other shop's money isn't
+        // this shop's offer.
+        final money = raw['currency'];
+        if (money is String && money != AppCurrency.code) continue;
         final original = raw['originalPrice'];
         offers.add(
           StoreOffer(
@@ -191,6 +197,7 @@ abstract final class ProductDocument {
             if (layerImage[f.name] case final String path) f: path,
       },
       imageUrl: _stringOrNull(data['imageUrl']),
+      images: [for (final u in _list(data['images'])) ?_stringOrNull(u)],
     );
   }
 

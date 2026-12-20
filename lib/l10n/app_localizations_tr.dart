@@ -801,9 +801,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get admSignIn => 'Giriş yap';
 
   @override
-  String get admSignInGoogle => 'Google ile giriş yap';
-
-  @override
   String get admMfaRequiredTitle => 'İki adımlı doğrulamayı ayarlayın';
 
   @override
@@ -2791,7 +2788,49 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Kenya\'ya gönderilen çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler. Her gün kendiliğinden çalışır; mağazada zaten olan ürünlerdeki düzenlemeleriniz korunur.';
+      'Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub\'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur.';
+
+  @override
+  String get admLoginResetNeedEmail =>
+      'Önce yukarıya e-postanızı yazın, sonra “Şifrenizi mi unuttunuz?” düğmesine basın.';
+
+  @override
+  String admLoginResetSent(String email) {
+    return '$email adresinin bir yönetim hesabı varsa, şifre belirleme bağlantısını e-postayla gönderdik. Gelen kutusuna ve spam klasörüne bakın.';
+  }
+
+  @override
+  String get admLoginCreate => 'Yönetim hesabı oluştur';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Giriş yapacağınız e-postayı ve şifreyi seçin. Hesabın yönetime girebilmesi için bir sahibin erişim vermesi gerekir.';
+
+  @override
+  String get admLoginConfirmPassword => 'Şifreyi tekrar yazın';
+
+  @override
+  String get admLoginCreateButton => 'Hesap oluştur';
+
+  @override
+  String get admLoginBackToSignIn => 'Girişe dön';
+
+  @override
+  String get admLoginPasswordShort => 'Şifre en az 8 karakter olmalı.';
+
+  @override
+  String get admLoginPasswordMismatch => 'İki şifre aynı değil.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'Bu e-postanın zaten bir hesabı var. Girişe dönün ve şifre belirlemek için “Şifrenizi mi unuttunuz?” düğmesine basın.';
+
+  @override
+  String get admLoginEmailInvalid => 'Geçerli bir e-posta adresi girin.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'Bir sahibin bu hesaba erişim vermesi gerekir. Sonra çıkış yapıp yeniden giriş yapın.';
 
   @override
   String get navHome => 'Ana sayfa';
@@ -3300,6 +3339,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress Türkiye merkezlidir ve her mağazanın Türkiye sitesinde arama yapar. Fiyatlar Türk lirası (₺) cinsinden gösterilir.';
+
+  @override
+  String get infoAboutFounderHeading => 'Tek kurucu, tek dokunuş';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress, kurucumuz ve CEO’muz Saad’ın eseri: bilgisayar mühendisliği mezunu genç bir girişimci ve basit bir fikir. Alışveriş on sekmeyle değil, tek dokunuşla olmalı.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'Şirketi sadece yönetmiyor, kodluyor da. Full-stack geliştirici olarak Saad, OnePress’in iki yüzünü de kendisi inşa ediyor: her ürünü ve her fiyatı perde arkasında güncel tutan backend’i ve şu anda dokunduğunuz frontend’i.';
 
   @override
   String get infoContactEyebrow => 'İletişim';
@@ -4275,6 +4325,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get productOutOfStock => 'Stokta yok';
 
   @override
+  String get amazonAlsoTitle => 'Amazon.com’a da bakın';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'Amazon.com’da “$query” için neler olduğunu görün. Fiyatlar ve teslimat Amazon’da gösterilir. Bu bir satış ortaklığı bağlantısıdır.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Amazon.com’da ara';
+
+  @override
+  String get aliexpressAlsoTitle => 'AliExpress’e de bakın';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'AliExpress’te “$query” için neler olduğunu görün. Fiyatlar ve teslimat AliExpress’te gösterilir. Bu bir satış ortaklığı bağlantısıdır.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'AliExpress’te ara';
+
+  @override
   String get reelRedSea => 'Kızıldeniz';
 
   @override
@@ -4311,6 +4383,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Denize kıyısı yok: ticaretinin çoğu Cibuti limanından geçer.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Yuvamız. Trendyol ve Türkiye’nin mağazaları hemen yanı başınızda.';
+
+  @override
+  String get eagleEuropeTitle => 'Avrupa';
+
+  @override
+  String get eagleEuropeBody =>
+      'Avrupa’nın sevilen markaları, kısa bir uçuş uzağınızda.';
+
+  @override
+  String get eagleAmericaTitle => 'Amerika';
+
+  @override
+  String get eagleAmericaBody => 'Amazon ve Amerika’nın büyük markaları.';
+
+  @override
+  String get eagleAfricaTitle => 'Afrika';
+
+  @override
+  String get eagleAfricaBody =>
+      'Yükselen bir kıtadan el emeği, renk ve yeni markalar.';
+
+  @override
+  String get eagleChinaTitle => 'Çin';
+
+  @override
+  String get eagleChinaBody => 'Shein ve Asya’nın en yeni trendleri.';
+
+  @override
+  String get eagleWorldTitle => 'Tüm dünya';
+
+  @override
+  String get eagleWorldBody =>
+      'Tek dokunuşla dünyanın mağazaları ayağınıza gelir.';
 
   @override
   String get catWomen => 'Kadın';
@@ -4358,6 +4470,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subWomenBeauty => 'Güzellik';
 
   @override
+  String get subWomenClothing => 'Giyim';
+
+  @override
+  String get subWomenAccessories => 'Takı ve aksesuarlar';
+
+  @override
   String get subMenJeans => 'Kot pantolonlar';
 
   @override
@@ -4382,6 +4500,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subMenGrooming => 'Kişisel bakım';
 
   @override
+  String get subMenCoats => 'Mont ve ceketler';
+
+  @override
+  String get subMenClothing => 'Giyim';
+
+  @override
   String get subTechAudio => 'Kulaklıklar';
 
   @override
@@ -4397,6 +4521,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subTechSpeakers => 'Hoparlörler';
 
   @override
+  String get subTechGadgets => 'Projektörler ve cihazlar';
+
+  @override
   String get subHomeLamps => 'Lambalar';
 
   @override
@@ -4410,6 +4537,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'Dekor ve mumlar';
+
+  @override
+  String get subHomeOutdoor => 'Outdoor ve spor';
 
   @override
   String get sortRelevance => 'En uygun eşleşme';

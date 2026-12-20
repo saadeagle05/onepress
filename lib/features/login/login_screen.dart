@@ -10,6 +10,7 @@ import '../../data/auth.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/art/google_mark.dart';
 import '../../ui/components/components.dart';
+import 'eagle_reel.dart';
 import 'east_africa_reel.dart';
 import 'login_model.dart';
 
@@ -67,8 +68,9 @@ class _SplitLayout extends StatelessWidget {
                       child: FadeSlideIn(
                         delay: Duration(milliseconds: 120),
                         // East Africa: the animated map of the countries we
-                        // deliver to; Türkiye: the model.
-                        child: askShopCountry ? EastAfricaReel() : LoginModel(),
+                        // deliver to; Türkiye: the eagle that flies out to
+                        // the world's shops and brings them home.
+                        child: askShopCountry ? EastAfricaReel() : EagleReel(),
                       ),
                     ),
                     const SizedBox(height: OPSpace.xxl),
@@ -151,59 +153,63 @@ class _StackedLayout extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Compact hero: headline beside a small model.
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: op.charcoal,
-                        borderRadius: OPRadius.panelAll,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                OPSpace.xl,
-                                OPSpace.xl,
-                                0,
-                                OPSpace.xl,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Semantics(
-                                    header: true,
-                                    child: Text(
-                                      l.loginHeroTitle,
-                                      style: text.headlineSmall!.copyWith(
-                                        color: op.onCharcoal,
+                    // Türkiye: the eagle's flight, on phones too.
+                    if (!askShopCountry)
+                      const SizedBox(height: 300, child: EagleReel())
+                    else
+                      // Compact hero: headline beside a small model.
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: op.charcoal,
+                          borderRadius: OPRadius.panelAll,
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
+                                  OPSpace.xl,
+                                  OPSpace.xl,
+                                  0,
+                                  OPSpace.xl,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Semantics(
+                                      header: true,
+                                      child: Text(
+                                        l.loginHeroTitle,
+                                        style: text.headlineSmall!.copyWith(
+                                          color: op.onCharcoal,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  const SizedBox(height: OPSpace.sm),
-                                  Text(
-                                    l.loginHeroBody,
-                                    style: text.bodySmall!.copyWith(
-                                      color: op.onCharcoalMuted,
+                                    const SizedBox(height: OPSpace.sm),
+                                    Text(
+                                      l.loginHeroBody,
+                                      style: text.bodySmall!.copyWith(
+                                        color: op.onCharcoalMuted,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(
-                            width: 120,
-                            height: 200,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: OPSpace.md,
+                            const SizedBox(
+                              width: 120,
+                              height: 200,
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: OPSpace.md,
+                                ),
+                                child: LoginModel(),
                               ),
-                              child: LoginModel(),
                             ),
-                          ),
-                          const SizedBox(width: OPSpace.sm),
-                        ],
+                            const SizedBox(width: OPSpace.sm),
+                          ],
+                        ),
                       ),
-                    ),
                     const SizedBox(height: OPSpace.xxl),
                     const _AuthForm(),
                   ],
@@ -217,7 +223,8 @@ class _StackedLayout extends StatelessWidget {
   }
 }
 
-/// Logo (on small screens), dark-mode toggle and "Skip for now".
+/// Logo (on small screens) and the dark-mode toggle. There is no way past
+/// this page without an account: shoppers sign in or create one.
 class _TopBar extends ConsumerWidget {
   const _TopBar({required this.showLogo});
 
@@ -250,22 +257,10 @@ class _TopBar extends ConsumerWidget {
             tooltip: dark ? l.loginSwitchToLightMode : l.loginSwitchToDarkMode,
             onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
           ),
-          const SizedBox(width: OPSpace.xs),
-          OPButton(
-            label: context.isMobile ? l.loginSkip : l.loginSkipForNow,
-            variant: OPButtonVariant.ghost,
-            compact: true,
-            onPressed: () => _continueAsGuest(context, ref),
-          ),
         ],
       ),
     );
   }
-}
-
-void _continueAsGuest(BuildContext context, WidgetRef ref) {
-  ref.read(authProvider.notifier).continueAsGuest();
-  context.go(Routes.home);
 }
 
 // ---------------------------------------------------------------------------
@@ -585,13 +580,6 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
           onPressed: _buttonState == OPButtonState.idle
               ? _signInWithGoogle
               : null,
-        ),
-        const SizedBox(height: OPSpace.md),
-        OPButton(
-          label: l.loginContinueAsGuest,
-          variant: OPButtonVariant.secondary,
-          expand: true,
-          onPressed: _busy ? null : () => _continueAsGuest(context, ref),
         ),
         const SizedBox(height: OPSpace.md),
         // The team's own sign-in (two-step code, roles) is a separate page;

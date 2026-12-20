@@ -801,9 +801,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admSignIn => 'تسجيل الدخول';
 
   @override
-  String get admSignInGoogle => 'تسجيل الدخول باستخدام Google';
-
-  @override
   String get admMfaRequiredTitle => 'إعداد التحقق بخطوتين';
 
   @override
@@ -2776,7 +2773,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'يضيف الأكثر مبيعًا من AliExpress مما يُشحن إلى كينيا، بأسعار بالدولار الأمريكي. يعمل تلقائيًا كل يوم؛ وتبقى تعديلاتك على المنتجات الموجودة في المتجر.';
+      'يضيف الأكثر مبيعًا من AliExpress لكينيا وجيبوتي والصومال وإثيوبيا بأسعار بالدولار الأمريكي ويحدّث الأسعار. يعمل تلقائيًا كل ليلة على GitHub؛ يفتحه هذا الزر هناك، و“Run workflow” يشغّله فورًا. تبقى تعديلاتك على المنتجات الموجودة في المتجر.';
+
+  @override
+  String get admLoginResetNeedEmail =>
+      'اكتب بريدك الإلكتروني في الأعلى أولًا، ثم اضغط «نسيت كلمة المرور؟».';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'إذا كان للعنوان $email حساب إدارة، فقد أرسلنا إليه رابطًا لاختيار كلمة مرور. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.';
+  }
+
+  @override
+  String get admLoginCreate => 'إنشاء حساب إدارة';
+
+  @override
+  String get admLoginCreateIntro =>
+      'اختر البريد الإلكتروني وكلمة المرور اللذين ستسجّل الدخول بهما. يجب أن يمنح أحد المالكين الحساب صلاحية قبل أن يدخل الإدارة.';
+
+  @override
+  String get admLoginConfirmPassword => 'أعد كتابة كلمة المرور';
+
+  @override
+  String get admLoginCreateButton => 'إنشاء الحساب';
+
+  @override
+  String get admLoginBackToSignIn => 'العودة إلى تسجيل الدخول';
+
+  @override
+  String get admLoginPasswordShort => 'استخدم 8 أحرف على الأقل لكلمة المرور.';
+
+  @override
+  String get admLoginPasswordMismatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'لهذا البريد حساب بالفعل. عُد إلى تسجيل الدخول واضغط «نسيت كلمة المرور؟» لاختيار كلمة مرور له.';
+
+  @override
+  String get admLoginEmailInvalid => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'يجب أن يمنح أحد المالكين هذا الحساب صلاحية. بعد ذلك سجّل الخروج ثم سجّل الدخول من جديد.';
 
   @override
   String get navHome => 'الرئيسية';
@@ -3314,6 +3353,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'يقع مقر OnePress في تركيا، ويبحث في موقع كل متجر الخاص بتركيا. تُعرض الأسعار بالليرة التركية.';
+
+  @override
+  String get infoAboutFounderHeading => 'مؤسس واحد، وضغطة واحدة';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress من صنع سعد، مؤسسنا ورئيسنا التنفيذي: رائد أعمال شاب يحمل شهادة في هندسة الحاسوب، وفكرة بسيطة. التسوّق يجب أن يكون بضغطة واحدة، لا بعشر نوافذ مفتوحة.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'لا يكتفي بإدارة الشركة، بل يبرمجها أيضًا. بصفته مطوّر full-stack، يبني سعد جانبَي OnePress: الواجهة الخلفية التي تُبقي كل منتج وكل سعر محدّثًا خلف الكواليس، والواجهة الأمامية التي تضغط عليها الآن.';
 
   @override
   String get infoContactEyebrow => 'اتصل بنا';
@@ -4320,6 +4370,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get productOutOfStock => 'غير متوفر';
 
   @override
+  String get amazonAlsoTitle => 'ابحث أيضًا في Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'شاهد ما يعرضه Amazon.com عن «$query». الأسعار والتوصيل تظهر على موقع Amazon. هذا رابط تسويق بالعمولة.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'ابحث في Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'ابحث أيضًا في AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'شاهد ما يعرضه AliExpress عن «$query». الأسعار والتوصيل تظهر على موقع AliExpress. هذا رابط تسويق بالعمولة.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'ابحث في AliExpress';
+
+  @override
   String get reelRedSea => 'البحر الأحمر';
 
   @override
@@ -4355,6 +4427,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reelEthiopia => 'دولة حبيسة: تمر معظم تجارتها عبر ميناء جيبوتي.';
+
+  @override
+  String get eagleTurkeyTitle => 'تركيا';
+
+  @override
+  String get eagleTurkeyBody => 'موطننا. Trendyol ومتاجر تركيا على عتبة بابك.';
+
+  @override
+  String get eagleEuropeTitle => 'أوروبا';
+
+  @override
+  String get eagleEuropeBody =>
+      'العلامات التي تحبها أوروبا، على بُعد رحلة قصيرة.';
+
+  @override
+  String get eagleAmericaTitle => 'أمريكا';
+
+  @override
+  String get eagleAmericaBody => 'Amazon وكبرى العلامات الأمريكية.';
+
+  @override
+  String get eagleAfricaTitle => 'أفريقيا';
+
+  @override
+  String get eagleAfricaBody => 'حِرف وألوان وعلامات جديدة من قارة صاعدة.';
+
+  @override
+  String get eagleChinaTitle => 'الصين';
+
+  @override
+  String get eagleChinaBody => 'Shein وأحدث صيحات آسيا.';
+
+  @override
+  String get eagleWorldTitle => 'العالم كله';
+
+  @override
+  String get eagleWorldBody => 'بلمسة واحدة تصل متاجر العالم إلى بابك.';
 
   @override
   String get catWomen => 'نساء';
@@ -4402,6 +4511,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subWomenBeauty => 'الجمال';
 
   @override
+  String get subWomenClothing => 'ملابس';
+
+  @override
+  String get subWomenAccessories => 'مجوهرات وإكسسوارات';
+
+  @override
   String get subMenJeans => 'جينز';
 
   @override
@@ -4426,6 +4541,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subMenGrooming => 'العناية الشخصية';
 
   @override
+  String get subMenCoats => 'معاطف وجاكيتات';
+
+  @override
+  String get subMenClothing => 'ملابس';
+
+  @override
   String get subTechAudio => 'سماعات';
 
   @override
@@ -4441,6 +4562,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subTechSpeakers => 'مكبرات صوت';
 
   @override
+  String get subTechGadgets => 'أجهزة عرض وأدوات';
+
+  @override
   String get subHomeLamps => 'مصابيح';
 
   @override
@@ -4454,6 +4578,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'ديكور وشموع';
+
+  @override
+  String get subHomeOutdoor => 'الهواء الطلق والرياضة';
 
   @override
   String get sortRelevance => 'الأكثر صلة';

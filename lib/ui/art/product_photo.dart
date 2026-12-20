@@ -19,9 +19,23 @@ class ProductPhoto extends StatelessWidget {
     required this.product,
     this.radius = 12,
     this.semanticLabel,
+    this.url,
+    this.fit = BoxFit.cover,
+    this.detail = 1,
   });
 
   final Product product;
+
+  /// Another of the product's pictures to show instead of the main one
+  /// (the product page's gallery).
+  final String? url;
+
+  /// How the picture fills its box: covering it (cards), or whole (zoomed).
+  final BoxFit fit;
+
+  /// How many times sharper than its box the picture is decoded: above 1
+  /// where it gets magnified (the product page's zoom).
+  final double detail;
   final double radius;
 
   /// Describes the picture for screen readers. Omit when the surrounding card
@@ -43,7 +57,7 @@ class ProductPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final url = _webUrl(product);
+    final url = this.url ?? _webUrl(product);
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final picture = LayoutBuilder(
       builder: (context, constraints) {
@@ -51,7 +65,7 @@ class ProductPhoto extends StatelessWidget {
         if (url == null) return placeholder;
         // Decode at the size it is shown, not the full upload resolution.
         final width = constraints.maxWidth.isFinite
-            ? (constraints.maxWidth * dpr).round()
+            ? (constraints.maxWidth * dpr * detail).round()
             : null;
         return _frame(
           context,
@@ -66,7 +80,7 @@ class ProductPhoto extends StatelessWidget {
                 webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
               ),
             ),
-            fit: BoxFit.cover,
+            fit: fit,
             gaplessPlayback: true,
             frameBuilder: (context, child, frame, sync) => sync
                 ? child

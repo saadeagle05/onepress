@@ -46,6 +46,12 @@ enum Subcategory {
   womenCoats(ProductCategory.women, 'Coats & Jackets', 'coats-jackets'),
   womenSwimwear(ProductCategory.women, 'Swimwear', 'swimwear'),
   womenBeauty(ProductCategory.women, 'Beauty', 'beauty'),
+  womenClothing(ProductCategory.women, 'Clothing', 'clothing'),
+  womenAccessories(
+    ProductCategory.women,
+    'Jewelry & Accessories',
+    'jewelry-accessories',
+  ),
 
   menJeans(ProductCategory.men, 'Jeans', 'jeans'),
   menShirts(ProductCategory.men, 'Shirts & Tees', 'shirts-tees'),
@@ -59,6 +65,8 @@ enum Subcategory {
     'wallets-accessories',
   ),
   menGrooming(ProductCategory.men, 'Grooming', 'grooming'),
+  menCoats(ProductCategory.men, 'Coats & Jackets', 'coats-jackets'),
+  menClothing(ProductCategory.men, 'Clothing', 'clothing'),
 
   techAudio(ProductCategory.tech, 'Earbuds & Headphones', 'earbuds-headphones'),
   techSmartwatches(ProductCategory.tech, 'Smartwatches', 'smartwatches'),
@@ -73,12 +81,18 @@ enum Subcategory {
     'chargers-power-banks',
   ),
   techSpeakers(ProductCategory.tech, 'Speakers', 'speakers'),
+  techGadgets(
+    ProductCategory.tech,
+    'Projectors & Gadgets',
+    'projectors-gadgets',
+  ),
 
   homeLamps(ProductCategory.home, 'Lamps', 'lamps'),
   homeBedding(ProductCategory.home, 'Bedding', 'bedding'),
   homeKitchen(ProductCategory.home, 'Kitchen', 'kitchen'),
   homeStorage(ProductCategory.home, 'Storage', 'storage'),
-  homeDecor(ProductCategory.home, 'Decor & Candles', 'decor-candles');
+  homeDecor(ProductCategory.home, 'Decor & Candles', 'decor-candles'),
+  homeOutdoor(ProductCategory.home, 'Outdoor & Sports', 'outdoor-sports');
 
   const Subcategory(this.section, this.label, this.slug);
 
@@ -238,6 +252,7 @@ class Product {
     this.layer,
     this.layerImage = const {},
     this.imageUrl,
+    this.images = const [],
     this.translations = const {},
   }) : assert(offers.length > 0, 'A product needs at least one store offer');
 
@@ -275,6 +290,7 @@ class Product {
       layer: layer,
       layerImage: layerImage,
       imageUrl: imageUrl,
+      images: images,
       translations: translations,
     );
   }
@@ -328,6 +344,25 @@ class Product {
   /// The product picture's web address (`https://...`), from the backend.
   /// Anything else (or null) shows a plain placeholder.
   final String? imageUrl;
+
+  /// More pictures of it (`images` in the backend), main one first. Empty
+  /// when it only has [imageUrl].
+  final List<String> images;
+
+  /// Every picture to show on its page, as web addresses, main one first:
+  /// [images], or else [imageUrl] alone. Empty when it has no photo.
+  List<String> get photos {
+    bool web(String? u) =>
+        u != null &&
+        (Uri.tryParse(u)?.hasScheme ?? false) &&
+        u.startsWith('http');
+    final all = [
+      for (final u in images)
+        if (web(u)) u,
+    ];
+    if (all.isNotEmpty) return all;
+    return [if (web(imageUrl)) imageUrl!];
+  }
 
   /// The section it is shown in: Women, Men, Tech or Home.
   ProductCategory get section => subcategory.section;

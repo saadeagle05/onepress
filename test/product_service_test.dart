@@ -360,7 +360,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('list: Firestore pages of 20 with Show more', (tester) async {
+    testWidgets('list: Firestore pages of 20, the next loads on scroll', (
+      tester,
+    ) async {
       final service = FirestoreProductService(await _seeded());
       await open(tester, Routes.searchCategory(ProductCategory.women), service);
       await settle(tester);
@@ -371,14 +373,23 @@ void main() {
           )
           .map((w) => w.product.id)
           .toList();
-      expect(grid(), hasLength(20));
-      expect(find.text('Showing 20 of ${women.length}'), findsOneWidget);
+      // Pages of 20: the first, and any more the window has room for.
+      expect(grid().length % 20, 0);
+      expect(grid().length, lessThan(women.length));
+      expect(
+        find.text('Showing ${grid().length} of ${women.length}'),
+        findsOneWidget,
+      );
+      // Scrolling down to "Show more" loads the next page by itself, until
+      // everything is shown.
       final more = find.widgetWithText(OPButton, 'Show more');
-      await tester.ensureVisible(more);
-      await tester.tap(more);
-      await settle(tester);
-      expect(grid(), hasLength(40));
-      expect(grid().toSet(), hasLength(40), reason: 'no product twice');
+      for (var i = 0; i < 5 && more.evaluate().isNotEmpty; i++) {
+        await tester.ensureVisible(more);
+        await settle(tester);
+      }
+      expect(more, findsNothing);
+      expect(grid(), hasLength(women.length));
+      expect(grid().toSet(), hasLength(women.length), reason: 'none twice');
       expect(tester.takeException(), isNull);
     });
 

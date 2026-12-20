@@ -113,5 +113,11 @@
   "compareTray": "Panneau de comparaison",
   "productLoadErrorTitle": "Ce produit ne s’est pas chargé",
   "productPriceUpdated": "Mis à jour {time}",
-  "productOutOfStock": "En rupture de stock"
+  "productOutOfStock": "En rupture de stock",
+  "amazonAlsoTitle": "Voir aussi sur Amazon.com",
+  "amazonAlsoBody": "Découvrez ce qu’Amazon.com propose pour « {query} ». Les prix et la livraison sont indiqués sur Amazon. Ceci est un lien d’affiliation.",
+  "amazonAlsoButton": "Chercher sur Amazon.com",
+  "aliexpressAlsoTitle": "Voir aussi sur AliExpress",
+  "aliexpressAlsoBody": "Découvrez ce qu’AliExpress propose pour « {query} ». Les prix et la livraison sont indiqués sur AliExpress. Ceci est un lien d’affiliation.",
+  "aliexpressAlsoButton": "Chercher sur AliExpress"
 }

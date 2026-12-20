@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/market.dart';
 import '../../app/motion.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart';
@@ -323,6 +324,24 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         toolbar,
         const SizedBox(height: OPSpace.xl),
         grid,
+        // A search also offers the same words on AliExpress, through
+        // OnePress's affiliate link.
+        if (_typed.isNotEmpty && !loading && !failed) ...[
+          SizedBox(height: mobile ? OPSpace.xl : OPSpace.xxl),
+          AliExpressSearchCard(
+            key: ValueKey('aliexpress-$_typed'),
+            query: _typed,
+          ),
+        ],
+        // The East Africa shop has no Amazon products of its own, so a
+        // search also offers the same words on Amazon.com.
+        if (currentMarket == Market.eastAfrica &&
+            _typed.isNotEmpty &&
+            !loading &&
+            !failed) ...[
+          const SizedBox(height: OPSpace.lg),
+          AmazonSearchCard(key: ValueKey('amazon-$_typed'), query: _typed),
+        ],
       ],
     );
 
@@ -796,8 +815,11 @@ class _LoadError extends StatelessWidget {
   }
 }
 
-/// "Showing 20 of 48" and the button that loads the next page.
-class _ShowMore extends StatelessWidget {
+/// "Showing 20 of 48" and the button that loads the next page. The next
+/// page also loads by itself as the shopper scrolls near it, so a list
+/// shows everything without pressing anything; the button stays for
+/// keyboards, screen readers and a failed load.
+class _ShowMore extends StatefulWidget {
   const _ShowMore({
     required this.shown,
     required this.total,
@@ -815,6 +837,62 @@ class _ShowMore extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
+  State<_ShowMore> createState() => _ShowMoreState();
+}
+
+class _ShowMoreState extends State<_ShowMore> {
+  /// How far below the window's bottom edge the button may be when the next
+  /// page starts loading.
+  static const _lead = 900.0;
+
+  ScrollPosition? _position;
+
+  /// [_ShowMore.shown] when the next page was last asked for by scrolling:
+  /// each page is asked for once.
+  int? _askedAt;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final position = Scrollable.maybeOf(context)?.position;
+    if (position != _position) {
+      _position?.removeListener(_check);
+      _position = position?..addListener(_check);
+    }
+    _checkAfterLayout();
+  }
+
+  @override
+  void didUpdateWidget(_ShowMore old) {
+    super.didUpdateWidget(old);
+    _checkAfterLayout();
+  }
+
+  @override
+  void dispose() {
+    _position?.removeListener(_check);
+    super.dispose();
+  }
+
+  void _checkAfterLayout() =>
+      WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+
+  /// Loads the next page once the button is within [_lead] of the window.
+  void _check() {
+    if (!mounted || widget.loading || widget.failed) return;
+    if (_askedAt == widget.shown) return;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return;
+    final top = box.localToGlobal(Offset.zero).dy;
+    if (top > MediaQuery.sizeOf(context).height + _lead) return;
+    _askedAt = widget.shown;
+    // Not during the scroll's own notification: loading rebuilds the page.
+    Future.microtask(() {
+      if (mounted) widget.onPressed();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final muted = context.text.bodySmall!.copyWith(color: context.op.muted);
@@ -822,19 +900,19 @@ class _ShowMore extends StatelessWidget {
       padding: const EdgeInsets.only(top: OPSpace.xxl),
       child: Column(
         children: [
-          if (failed)
+          if (widget.failed)
             Semantics(
               liveRegion: true,
               child: Text(l.searchLoadMoreError, style: muted),
             )
-          else if (total != null)
-            Text(l.searchShowingOf(shown, total!), style: muted),
+          else if (widget.total != null)
+            Text(l.searchShowingOf(widget.shown, widget.total!), style: muted),
           const SizedBox(height: OPSpace.md),
           OPButton(
-            label: failed ? l.commonTryAgain : l.searchShowMore,
+            label: widget.failed ? l.commonTryAgain : l.searchShowMore,
             variant: OPButtonVariant.secondary,
-            state: loading ? OPButtonState.loading : OPButtonState.idle,
-            onPressed: loading ? null : onPressed,
+            state: widget.loading ? OPButtonState.loading : OPButtonState.idle,
+            onPressed: widget.loading ? null : widget.onPressed,
           ),
         ],
       ),

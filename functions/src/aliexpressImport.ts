@@ -86,7 +86,10 @@ export function productDoc(
     lowestStore: "aliexpress",
     onSale: quote.originalPrice !== undefined,
     previousPrice: null,
-    ...(rating !== null ? { rating } : {}),
+    // The shop orders lists by these two, and Firestore leaves out a
+    // document that lacks the field it orders by: so always written.
+    rating: rating ?? 0,
+    reviewCount: 0,
     ...(typeof p.lastest_volume === "number" ? { trending: p.lastest_volume >= 100 } : {}),
     source: "aliexpress",
     market: "eastAfrica",

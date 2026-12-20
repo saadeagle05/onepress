@@ -92,7 +92,6 @@
   "admEmail": "Iimayl",
   "admPassword": "Furaha sirta",
   "admSignIn": "Gal",
-  "admSignInGoogle": "Ku gal Google",
   "admMfaRequiredTitle": "Diyaari xaqiijinta laba-tallaabada",
   "admMfaIntro": "Milkiilayaasha iyo maamulayaashu waxay ku galaan furaha sirta iyo koodh ka yimaada app xaqiijin (Google Authenticator, Microsoft Authenticator, 1Password…). Waxay dukaanka ilaalisaa xitaa haddii furaha sirta uu baxo.",
   "admMfaStart": "Muuji koodhka QR",
@@ -687,5 +686,17 @@
   "admSkipSignInNote": "Hordhac kombiyuutarkan oo keliya, oo leh xog tusaale ah. Website-ka tooska ah had iyo jeer wuxuu ku weydiinayaa inaad gasho.",
   "admImportProducts": "Soo dejiso alaabta",
   "admImportProductsDone": "Alaab cusub oo AliExpress ah ayaa la daray",
-  "admImportProductsHelp": "Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee loo diro Kenya, qiimahooduna yahay doolarka Mareykanka. Si toos ah ayay u shaqaysaa maalin kasta; alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga."
+  "admImportProductsHelp": "Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee Kenya, Jabuuti, Soomaaliya iyo Itoobiya, qiimahooduna yahay doolarka Mareykanka, waxayna cusboonaysiisaa qiimaha. Si toos ah ayay ugu shaqaysaa GitHub habeen kasta; badhankani halkaas ayuu ka furaa, “Run workflow” ayaa hadda bilaabaya. Alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.",
+  "admLoginResetNeedEmail": "Marka hore ku qor iimaylkaaga kor, kadibna taabo “Ma ilowday furaha sirta ah?”.",
+  "admLoginResetSent": "Haddii {email} uu leeyahay akoon maamul, waxaan u dirnay xiriiriye uu ku doorto furaha sirta ah. Hubi sanduuqa iyo spam-ka.",
+  "admLoginCreate": "Samee akoon maamul",
+  "admLoginCreateIntro": "Dooro iimaylka iyo furaha sirta ah ee aad ku geli doonto. Milkiile waa inuu akoonka siiyo ogolaansho ka hor inta uusan gelin maamulka.",
+  "admLoginConfirmPassword": "Ku celi furaha sirta ah",
+  "admLoginCreateButton": "Samee akoon",
+  "admLoginBackToSignIn": "Ku noqo gelitaanka",
+  "admLoginPasswordShort": "Furaha sirta ah ha noqdo ugu yaraan 8 xaraf.",
+  "admLoginPasswordMismatch": "Labada furaha sirta ah isma laha.",
+  "admLoginEmailInUse": "Iimaylkan hore ayuu akoon u leeyahay. Ku noqo gelitaanka oo taabo “Ma ilowday furaha sirta ah?” si aad ugu doorato fure sir ah.",
+  "admLoginEmailInvalid": "Geli iimayl sax ah.",
+  "admLoginNotAdminHint": "Milkiile waa inuu akoonkan siiyo ogolaansho. Kadib ka bax oo mar kale gal."
 }

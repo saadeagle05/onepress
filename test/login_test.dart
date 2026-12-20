@@ -112,14 +112,17 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  testWidgets('continue as guest goes home', (tester) async {
-    final container = await _open(tester, 360);
-    await tester.ensureVisible(find.text('Continue as guest'));
-    await tester.tap(find.text('Continue as guest'));
-    await _frames(tester);
-    expect(container.read(authProvider)?.isGuest, isTrue);
-    expect(find.byType(HomeScreen), findsOneWidget);
-    expect(container.read(routerProvider).state.uri.path, Routes.home);
+  testWidgets('no Skip and no guest button: an account is the only way in', (
+    tester,
+  ) async {
+    for (final width in [360.0, 1440.0]) {
+      final container = await _open(tester, width);
+      expect(find.text('Skip'), findsNothing);
+      expect(find.text('Skip for now'), findsNothing);
+      expect(find.text('Continue as guest'), findsNothing);
+      expect(container.read(authProvider), isNull);
+      expect(find.byType(LoginScreen), findsOneWidget);
+    }
   });
 
   testWidgets('continue with Google signs in and goes home', (tester) async {

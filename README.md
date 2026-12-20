@@ -101,6 +101,31 @@ builds. The Outfit Builder, Compare, Login, the info pages and the design
 gallery download on first use (`deferred as` imports in
 `lib/app/router.dart`), so the first download stays smaller.
 
+### Two shops on one address
+
+onepressapp.com shows the East Africa shop to visitors in Africa and the
+Türkiye shop to everyone else. Build both and publish them together:
+
+```sh
+sh tool/build_web_markets.sh
+firebase deploy --only hosting
+```
+
+The script builds the Türkiye shop into `build/web`, builds the East Africa
+shop (`--dart-define=MARKET=eastAfrica`) beside it, and copies the East
+Africa program files into `build/web/by-country/ALL_<country>/` for every
+African country. `firebase.json` names that folder as Hosting's `i18n` root,
+so Firebase picks the files by the visitor's country (from their IP address).
+The list of countries is at the top of the script.
+
+A plain `flutter build web` wipes `build/web`, the `by-country` folder with
+it: publishing that would give everyone the Türkiye shop. Always build with
+the script before `firebase deploy`.
+
+To see the other shop from where you are, run this in the browser console
+and reload: `document.cookie = "firebase-country-override=ke"` (Kenya), or
+`=tr` to go back. It only works on the published site, not locally.
+
 ### What the web server must do
 
 Locally, `python3 tool/serve_web.py` serves `build/web` at

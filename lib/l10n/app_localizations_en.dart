@@ -796,9 +796,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admSignIn => 'Sign in';
 
   @override
-  String get admSignInGoogle => 'Sign in with Google';
-
-  @override
   String get admMfaRequiredTitle => 'Set up two-step verification';
 
   @override
@@ -2779,7 +2776,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admImportProductsHelp =>
-      'Adds AliExpress best sellers that ship to Kenya, priced in US dollars. Runs by itself every day; products already in the shop keep your edits.';
+      'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.';
+
+  @override
+  String get admLoginResetNeedEmail =>
+      'Type your email above first, then press “Forgot password?”.';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'If $email has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.';
+  }
+
+  @override
+  String get admLoginCreate => 'Create an admin account';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.';
+
+  @override
+  String get admLoginConfirmPassword => 'Repeat password';
+
+  @override
+  String get admLoginCreateButton => 'Create account';
+
+  @override
+  String get admLoginBackToSignIn => 'Back to sign in';
+
+  @override
+  String get admLoginPasswordShort =>
+      'Use at least 8 characters for the password.';
+
+  @override
+  String get admLoginPasswordMismatch => 'The two passwords are not the same.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.';
+
+  @override
+  String get admLoginEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'An owner has to give this account access. After that, sign out and sign in again.';
 
   @override
   String get navHome => 'Home';
@@ -3287,6 +3327,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get infoAboutTurkeyBody =>
       'OnePress is based in Turkey and searches each store’s site for Turkey. Prices are shown in Turkish lira (₺).';
+
+  @override
+  String get infoAboutFounderHeading => 'One founder, one press';
+
+  @override
+  String get infoAboutFounderBody1 =>
+      'OnePress is the work of Saad, our founder and CEO: a young entrepreneur with a computer engineering degree and a simple idea. Shopping should take one press, not ten tabs.';
+
+  @override
+  String get infoAboutFounderBody2 =>
+      'He doesn’t just run the company, he codes it. As a full-stack developer, Saad builds both sides of OnePress: the backend that keeps every product and price fresh behind the scenes, and the frontend you’re pressing right now.';
 
   @override
   String get infoContactEyebrow => 'Contact';
@@ -4260,6 +4311,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productOutOfStock => 'Out of stock';
 
   @override
+  String get amazonAlsoTitle => 'Also look on Amazon.com';
+
+  @override
+  String amazonAlsoBody(String query) {
+    return 'See what Amazon.com has for “$query”. Prices and delivery are shown on Amazon. This is an affiliate link.';
+  }
+
+  @override
+  String get amazonAlsoButton => 'Search Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'Also look on AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'See what AliExpress has for “$query”. Prices and delivery are shown on AliExpress. This is an affiliate link.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'Search AliExpress';
+
+  @override
   String get reelRedSea => 'Red Sea';
 
   @override
@@ -4296,6 +4369,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reelEthiopia =>
       'Landlocked: most of its trade goes through the port of Djibouti.';
+
+  @override
+  String get eagleTurkeyTitle => 'Türkiye';
+
+  @override
+  String get eagleTurkeyBody =>
+      'Home. Trendyol and Türkiye’s own shops, right on your doorstep.';
+
+  @override
+  String get eagleEuropeTitle => 'Europe';
+
+  @override
+  String get eagleEuropeBody => 'The brands Europe loves, a short flight away.';
+
+  @override
+  String get eagleAmericaTitle => 'America';
+
+  @override
+  String get eagleAmericaBody => 'Amazon and the big American names.';
+
+  @override
+  String get eagleAfricaTitle => 'Africa';
+
+  @override
+  String get eagleAfricaBody =>
+      'Crafts, colour and new brands from a rising continent.';
+
+  @override
+  String get eagleChinaTitle => 'China';
+
+  @override
+  String get eagleChinaBody => 'Shein and the newest trends from Asia.';
+
+  @override
+  String get eagleWorldTitle => 'The whole world';
+
+  @override
+  String get eagleWorldBody =>
+      'One press brings the world’s shops home to you.';
 
   @override
   String get catWomen => 'Women';
@@ -4343,6 +4455,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subWomenBeauty => 'Beauty';
 
   @override
+  String get subWomenClothing => 'Clothing';
+
+  @override
+  String get subWomenAccessories => 'Jewelry & Accessories';
+
+  @override
   String get subMenJeans => 'Jeans';
 
   @override
@@ -4367,6 +4485,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenGrooming => 'Grooming';
 
   @override
+  String get subMenCoats => 'Coats & Jackets';
+
+  @override
+  String get subMenClothing => 'Clothing';
+
+  @override
   String get subTechAudio => 'Earbuds & Headphones';
 
   @override
@@ -4382,6 +4506,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subTechSpeakers => 'Speakers';
 
   @override
+  String get subTechGadgets => 'Projectors & Gadgets';
+
+  @override
   String get subHomeLamps => 'Lamps';
 
   @override
@@ -4395,6 +4522,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'Decor & Candles';
+
+  @override
+  String get subHomeOutdoor => 'Outdoor & Sports';
 
   @override
   String get sortRelevance => 'Best match';
