@@ -7,7 +7,7 @@ upload_products.mjs.
 Needs the `xlrd` package. Each product gets a shop group (Subcategory.name in
 lib/data/models/product.dart) from the words in its title; one that fits no
 group, or is something the shop shouldn't sell, is listed as skipped and left
-out. The sheet's name says the delivery country and currency (TR_TRY_en).
+out. The groups named here must exist in the app. The sheet's name says the delivery country and currency (TR_TRY_en).
 """
 import json
 import re
@@ -21,52 +21,90 @@ BLOCKED = [
     (r"distill|moonshine|brewing|\bvape|e-?cig|tobacco|hookah", "alcohol or tobacco equipment"),
     (r"\bknife\b(?! set)|dagger|stun gun|pepper spray|crossbow", "weapon"),
     (r"\bsex\b|adult toy|lingerie|nightgown|fetish|see[- ]through", "adult product"),
+    # Things for businesses, not shoppers: custom shop signs, label printing.
+    (r"label making|custom(ized)? (logo|label|sign)|clothes store|boutique .*(metal|rack|display)|\boem\b.*wholesale", "made for businesses, not shoppers"),
 ]
 
-WOMEN = r"\b(women|woman|ladies|lady|female|girls?)\b"
-MEN = r"\b(men|man|male|boys?)\b"
+WOMEN = r"\b(women|woman|womens|ladies|lady|female|girls?)\b"
+MEN = r"\b(men|man|mens|male|boys?)\b"
 
-# Shoes are sorted before everything else ("wedding dress shoes" are shoes,
-# "quilted boots" aren't bedding): men's only when the title says men and
-# not women, women's otherwise.
+# Shoes are sorted before clothing ("wedding dress shoes" are shoes).
 FOOTWEAR = (
-    r"\b(shoes?|heels?|pumps|sandals?|boots?|booties|slippers?|mules?|sneakers?|loafers?|flats"
-    r"|flip flops?|stilettos?|slingbacks?|mary janes?|wedges?|espadrilles?|oxfords?)\b"
+    r"\b(shoes?|heels?|pumps|sandals?|boots?|booties|slippers?|mules?|sneakers?|loafers?"
+    r"|flip flops?|stilettos?|slingbacks?|mary janes?|espadrilles?)\b"
 )
 
-# First match wins: (group, words that must appear, words that must also appear or None).
-RULES = [
-    ("techAudio", r"earbuds?|headphones?|earphones?|headset", None),
-    ("techSmartwatches", r"smart ?watch|fitness band|smart band", None),
-    ("techChargers", r"charger|power ?bank|charging cable|usb cable", None),
+# Checked before clothing, so a "coat rack" or a "phone case" isn't filed as
+# clothes. First match wins.
+BEFORE_CLOTHING = [
+    ("techAudio", r"earbuds?|headphones?|earphones?|headset"),
+    ("techSmartwatches", r"smart ?watch|fitness band|smart band"),
+    ("techChargers", r"charger|power ?bank|charging cable|usb cable"),
     (
         "techPhoneAccessories",
         r"phone case|case for (iphone|samsung|xiaomi|huawei)|iphone case|screen protector|selfie stick"
         r"|(phone|smartphone) (holder|stand|mount|cage|stabilizer|grip|tripod|video cage)|\bcable\b",
-        None,
     ),
-    ("techSpeakers", r"speaker|soundbar", None),
-    ("homeDecor", r"bouquet|eternal flower|preserved rose|candle|\bvase\b|wall art|home decor|\bdecor\b", None),
-    ("homeKitchen", r"thermal bottle|thermos|water bottle|\bmug\b|cookware|frying pan|kitchen|lunch box|tumbler", None),
-    ("homeLamps", r"\blamp\b|night light|led strip|chandelier", None),
-    ("homeBedding", r"bedding|duvet|pillow|bed sheet|blanket|\bquilt\b", None),
-    ("homeStorage", r"storage|organizer|shelf|drawer|basket", None),
-    ("womenSwimwear", r"bikini|swimsuit|swimwear", None),
-    ("womenBeauty", r"makeup|lipstick|skincare|serum|mascara|eyeshadow|perfume|nail polish", None),
-    ("womenDresses", r"\bdress\b|\bgown\b|abaya", None),
-    ("womenHandbags", r"handbag|shoulder bag|crossbody bag|\bpurse\b|clutch", None),
-    ("womenActivewear", r"yoga|leggings|sports bra|activewear", None),
-    ("womenJeans", r"jeans", WOMEN),
-    ("womenShoes", r"sandals?|heels|shoes|sneakers?|boots|slippers", WOMEN),
-    ("womenCoats", r"coat|jacket|blazer|cardigan", WOMEN),
-    ("menGrooming", r"shaver|trimmer|beard|razor", None),
-    ("menWatches", r"\bwatch(es)?\b", None),
-    ("menJeans", r"jeans", None),
-    ("menSportswear", r"tracksuit|sportswear|jogger|gym shorts", None),
-    ("menOvershirts", r"overshirt|shacket", None),
-    ("menShoes", r"sneakers?|shoes|boots|loafers", None),
-    ("menShirts", r"t-?shirt|\bshirt\b|\btee\b|polo|hoodie", None),
-    ("menAccessories", r"sunglasses|glasses|eyewear|eyeglass|wallet|\bbelt\b|\bcap\b|\bhat\b|backpack", None),
+    ("techSpeakers", r"speaker|soundbar"),
+    ("techGadgets", r"projector|drone|\bcamera\b|smart (plug|bulb|home)|vr headset|game ?pad|console|keyboard|\bmouse\b"),
+    ("homeStorage", r"\bracks?\b|hangers?|organizer|storage|wardrobe|closet|\bshelf\b|drawer"),
+]
+
+# Clothing, by kind: (kind, words). First match wins, so a "hooded denim
+# jacket" is a jacket.
+CLOTHING = [
+    ("coats", r"\b(coats?|jackets?|blazers?|windbreakers?|parkas?|bombers?|overcoats?|trench)\b|leatherjacket"),
+    ("dresses", r"\b(dress(es)?(?! shirts?)|gowns?|abaya)\b"),
+    ("jeans", r"\bjeans\b"),
+    ("swim", r"bikini|swimsuit|swimwear|swim trunks"),
+    ("active", r"yoga|leggings|sports bra|activewear|tracksuit|sportswear|joggers?|gym shorts"),
+    ("tops", r"t-?shirts?|\bshirts?\b|\btees?\b|\bpolos?\b|hoodies?|hooded|sweatshirts?|blouses?"),
+    (
+        "other",
+        r"sweaters?|pullovers?|cardigans?|knit(ted|wear)?|\bvests?\b|\bpants\b|trousers|\bshorts\b|jumpsuits?|overalls"
+        r"|rompers?|bodysuits?|\bsuits?\b|pieces? sets?|costumes?|cosplay|outfits?|uniforms?|clothes|clothing"
+        r"|pajamas?|skirts?|\btops?\b",
+    ),
+]
+# kind → the group for a women's piece, a men's piece, and one for both
+# (or that doesn't say).
+CLOTHING_GROUP = {
+    "coats": ("womenCoats", "menCoats", "menCoats"),
+    "dresses": ("womenDresses", "menClothing", "womenDresses"),
+    "jeans": ("womenJeans", "menJeans", "menJeans"),
+    "swim": ("womenSwimwear", "menClothing", "womenSwimwear"),
+    "active": ("womenActivewear", "menSportswear", "menSportswear"),
+    "tops": ("womenClothing", "menShirts", "menShirts"),
+    "other": ("womenClothing", "menClothing", "menClothing"),
+}
+
+# Worn but not clothing: (words, women's group, men's group, group for both).
+ACCESSORIES = [
+    (r"\bwigs?\b(?!.*(costume|outfit|uniform))", "womenAccessories", "menAccessories", "womenAccessories"),
+    (
+        r"bracelet|necklace|earrings?|\bring\b|jewel|anklet|brooch|badge|hair (clip|band|extension)|scarf|shawl|hijab",
+        "womenAccessories", "menAccessories", "womenAccessories",
+    ),
+    (r"handbag|shoulder bag|crossbody bag|\bpurse\b|clutch|tote bag", "womenHandbags", "menAccessories", "womenHandbags"),
+    (r"\bwatch(es)?\b", "womenAccessories", "menWatches", "menWatches"),
+    (
+        r"\bhats?\b|\bcaps?\b|beanie|gloves|sunglasses|glasses|eyewear|eyeglass|wallet|\bbelts?\b|backpack|\bties?\b",
+        "womenAccessories", "menAccessories", "menAccessories",
+    ),
+]
+
+# Everything else. First match wins.
+AFTER_CLOTHING = [
+    ("homeDecor", r"bouquet|eternal flower|preserved rose|candle|\bvase\b|wall art|home decor|\bdecor\b"),
+    ("homeKitchen", r"thermal bottle|thermos|water bottle|\bmug\b|cookware|frying pan|kitchen|lunch box|tumbler"),
+    ("homeLamps", r"\blamp\b|night light|led strip|chandelier"),
+    ("homeBedding", r"bedding|duvet|pillow|bed sheet|blanket|\bquilt\b"),
+    ("womenBeauty", r"makeup|lipstick|skincare|serum|mascara|eyeshadow|perfume|nail polish"),
+    ("menGrooming", r"shaver|trimmer|beard|razor"),
+    (
+        "homeOutdoor",
+        r"camping|\btent\b|\btarp\b|canopy|bicycle|\bbike\b|fishing|hiking|hunting|sleeping bag|picnic|bbq|dumbbell|fitness",
+    ),
 ]
 
 SECTION = lambda group: re.match(r"[a-z]+", group).group(0)  # womenDresses → women
@@ -78,34 +116,46 @@ def money(text):
     return float(m.group(0).replace(",", "")) if m else None
 
 
+def side_of(title):
+    """0 for a women's piece, 1 for a men's, 2 for both or unsaid."""
+    low = title.lower().replace("’", "'").replace("'s", "s")
+    women, men = re.search(WOMEN, low), re.search(MEN, low)
+    return 0 if women and not men else 1 if men and not women else 2
+
+
 def group_for(title):
+    """(shop group, None), or (None, why it is left out)."""
     low = title.lower()
     for words, why in BLOCKED:
         if re.search(words, low):
             return None, why
-    women, men = re.search(WOMEN, low), re.search(MEN, low)
+    side = side_of(title)
     if re.search(FOOTWEAR, low) and not re.search(r"phone|shoe (rack|cabinet|organizer|box)", low):
-        return ("menShoes" if men and not women else "womenShoes"), None
-    for group, words, also in RULES:
-        if re.search(words, low) and (also is None or re.search(also, low)):
-            # The shop has no women's accessories group: a women's hat
-            # doesn't belong in the men's section.
-            if SECTION(group) == "men" and women and not men:
-                return None, "fits no group of the shop"
+        return ("menShoes" if side == 1 else "womenShoes"), None
+    for group, words in BEFORE_CLOTHING:
+        if re.search(words, low):
+            return group, None
+    # A costume that comes with a wig is a costume; a wig alone, a hat or a
+    # brooch is an accessory even when its title says "clothes".
+    for words, *groups in ACCESSORIES:
+        if re.search(words, low) and not re.search(r"costume|outfit|uniform|\b(coats?|jackets?|shirts?|dress)\b", low):
+            return groups[side], None
+    for kind, words in CLOTHING:
+        if re.search(words, low):
+            return CLOTHING_GROUP[kind][side], None
+    for words, *groups in ACCESSORIES:
+        if re.search(words, low):
+            return groups[side], None
+    for group, words in AFTER_CLOTHING:
+        if re.search(words, low):
             return group, None
     return None, "fits no group of the shop"
 
 
 def gender_for(group, title):
-    low = title.lower()
-    women, men = re.search(WOMEN, low), re.search(MEN, low)
-    if SECTION(group) in ("tech", "home") or (women and men):
+    if SECTION(group) in ("tech", "home"):
         return "unisex"
-    if women:
-        return "women"
-    if men:
-        return "men"
-    return {"women": "women", "men": "men" if group == "menShoes" else "unisex"}[SECTION(group)]
+    return ("women", "men", "unisex")[side_of(title)]
 
 
 def rating(percent):

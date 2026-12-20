@@ -78,6 +78,9 @@ enum GarmentType {
   loafers(GarmentSlot.shoes),
   sandals(GarmentSlot.shoes),
 
+  /// Strappy sandals on a heel (stilettos, block heels, wedges).
+  heeledSandals(GarmentSlot.shoes),
+
   // Accessories.
   bag(GarmentSlot.accessory),
   watch(GarmentSlot.accessory),
@@ -102,6 +105,7 @@ enum GarmentType {
     'jeans': GarmentType.straightJeans,
     'tank': GarmentType.tankTop,
     'jacket': GarmentType.denimJacket,
+    'heeled_sandals': GarmentType.heeledSandals,
   };
 
   /// Reads a type name from the backend (`midiDress`), or an old name

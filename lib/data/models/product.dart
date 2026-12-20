@@ -46,6 +46,12 @@ enum Subcategory {
   womenCoats(ProductCategory.women, 'Coats & Jackets', 'coats-jackets'),
   womenSwimwear(ProductCategory.women, 'Swimwear', 'swimwear'),
   womenBeauty(ProductCategory.women, 'Beauty', 'beauty'),
+  womenClothing(ProductCategory.women, 'Clothing', 'clothing'),
+  womenAccessories(
+    ProductCategory.women,
+    'Jewelry & Accessories',
+    'jewelry-accessories',
+  ),
 
   menJeans(ProductCategory.men, 'Jeans', 'jeans'),
   menShirts(ProductCategory.men, 'Shirts & Tees', 'shirts-tees'),
@@ -59,6 +65,8 @@ enum Subcategory {
     'wallets-accessories',
   ),
   menGrooming(ProductCategory.men, 'Grooming', 'grooming'),
+  menCoats(ProductCategory.men, 'Coats & Jackets', 'coats-jackets'),
+  menClothing(ProductCategory.men, 'Clothing', 'clothing'),
 
   techAudio(ProductCategory.tech, 'Earbuds & Headphones', 'earbuds-headphones'),
   techSmartwatches(ProductCategory.tech, 'Smartwatches', 'smartwatches'),
@@ -73,12 +81,18 @@ enum Subcategory {
     'chargers-power-banks',
   ),
   techSpeakers(ProductCategory.tech, 'Speakers', 'speakers'),
+  techGadgets(
+    ProductCategory.tech,
+    'Projectors & Gadgets',
+    'projectors-gadgets',
+  ),
 
   homeLamps(ProductCategory.home, 'Lamps', 'lamps'),
   homeBedding(ProductCategory.home, 'Bedding', 'bedding'),
   homeKitchen(ProductCategory.home, 'Kitchen', 'kitchen'),
   homeStorage(ProductCategory.home, 'Storage', 'storage'),
-  homeDecor(ProductCategory.home, 'Decor & Candles', 'decor-candles');
+  homeDecor(ProductCategory.home, 'Decor & Candles', 'decor-candles'),
+  homeOutdoor(ProductCategory.home, 'Outdoor & Sports', 'outdoor-sports');
 
   const Subcategory(this.section, this.label, this.slug);
 

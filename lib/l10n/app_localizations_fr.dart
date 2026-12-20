@@ -4485,6 +4485,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subWomenBeauty => 'Beauté';
 
   @override
+  String get subWomenClothing => 'Vêtements';
+
+  @override
+  String get subWomenAccessories => 'Bijoux et accessoires';
+
+  @override
   String get subMenJeans => 'Jeans';
 
   @override
@@ -4509,6 +4515,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenGrooming => 'Soins';
 
   @override
+  String get subMenCoats => 'Manteaux et vestes';
+
+  @override
+  String get subMenClothing => 'Vêtements';
+
+  @override
   String get subTechAudio => 'Écouteurs et casques';
 
   @override
@@ -4524,6 +4536,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subTechSpeakers => 'Enceintes';
 
   @override
+  String get subTechGadgets => 'Projecteurs et gadgets';
+
+  @override
   String get subHomeLamps => 'Lampes';
 
   @override
@@ -4537,6 +4552,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'Déco et bougies';
+
+  @override
+  String get subHomeOutdoor => 'Plein air et sport';
 
   @override
   String get sortRelevance => 'Pertinence';

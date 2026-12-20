@@ -7699,6 +7699,18 @@ abstract class AppLocalizations {
   /// **'Beauty'**
   String get subWomenBeauty;
 
+  /// No description provided for @subWomenClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get subWomenClothing;
+
+  /// No description provided for @subWomenAccessories.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry & Accessories'**
+  String get subWomenAccessories;
+
   /// No description provided for @subMenJeans.
   ///
   /// In en, this message translates to:
@@ -7747,6 +7759,18 @@ abstract class AppLocalizations {
   /// **'Grooming'**
   String get subMenGrooming;
 
+  /// No description provided for @subMenCoats.
+  ///
+  /// In en, this message translates to:
+  /// **'Coats & Jackets'**
+  String get subMenCoats;
+
+  /// No description provided for @subMenClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get subMenClothing;
+
   /// No description provided for @subTechAudio.
   ///
   /// In en, this message translates to:
@@ -7777,6 +7801,12 @@ abstract class AppLocalizations {
   /// **'Speakers'**
   String get subTechSpeakers;
 
+  /// No description provided for @subTechGadgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Projectors & Gadgets'**
+  String get subTechGadgets;
+
   /// No description provided for @subHomeLamps.
   ///
   /// In en, this message translates to:
@@ -7806,6 +7836,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Decor & Candles'**
   String get subHomeDecor;
+
+  /// No description provided for @subHomeOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor & Sports'**
+  String get subHomeOutdoor;
 
   /// No description provided for @sortRelevance.
   ///

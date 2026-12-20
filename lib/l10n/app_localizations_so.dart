@@ -4484,6 +4484,12 @@ class AppLocalizationsSo extends AppLocalizations {
   String get subWomenBeauty => 'Qurxin';
 
   @override
+  String get subWomenClothing => 'Dharka';
+
+  @override
+  String get subWomenAccessories => 'Dahabka iyo qalabka qurxinta';
+
+  @override
   String get subMenJeans => 'Jiinis';
 
   @override
@@ -4508,6 +4514,12 @@ class AppLocalizationsSo extends AppLocalizations {
   String get subMenGrooming => 'Daryeelka ragga';
 
   @override
+  String get subMenCoats => 'Jaakado iyo koodh';
+
+  @override
+  String get subMenClothing => 'Dharka';
+
+  @override
   String get subTechAudio => 'Dhegaha iyo headphone';
 
   @override
@@ -4523,6 +4535,9 @@ class AppLocalizationsSo extends AppLocalizations {
   String get subTechSpeakers => 'Sameecado';
 
   @override
+  String get subTechGadgets => 'Borojektarro iyo qalab';
+
+  @override
   String get subHomeLamps => 'Laambado';
 
   @override
@@ -4536,6 +4551,9 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get subHomeDecor => 'Qurxinta guriga iyo shumacyo';
+
+  @override
+  String get subHomeOutdoor => 'Dibadda iyo isboortiga';
 
   @override
   String get sortRelevance => 'Kuwa ugu habboon';

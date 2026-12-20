@@ -54,22 +54,23 @@ abstract final class Model3D {
       GarmentType.miniDress ||
       GarmentType.midiDress ||
       GarmentType.shirtDress => woman ? 'dress' : null,
+      GarmentType.maxiDress => woman ? 'maxi_dress' : null,
+      // Abayas, kaftans, jalabiyas; kanzus and thobes on the man.
+      GarmentType.robe => 'robe',
       GarmentType.straightJeans => 'jeans_straight',
       GarmentType.skinnyJeans || GarmentType.leggings => 'jeans_skinny',
       GarmentType.wideLegJeans ||
       GarmentType.trousers ||
       GarmentType.joggers => 'trousers',
-      GarmentType.miniSkirt ||
-      GarmentType.pleatedSkirt ||
-      GarmentType.midiSkirt => woman ? 'skirt' : null,
+      GarmentType.miniSkirt || GarmentType.pleatedSkirt => woman ? 'skirt' : null,
+      GarmentType.midiSkirt => woman ? 'maxi_skirt' : null,
       GarmentType.shorts => 'shorts',
       GarmentType.sneakers || GarmentType.loafers => 'sneakers',
       GarmentType.heels => woman ? 'heels' : null,
       GarmentType.boots => 'boots',
-      // No 3D template yet.
-      GarmentType.maxiDress ||
-      GarmentType.robe ||
-      GarmentType.sandals ||
+      GarmentType.sandals => 'sandals',
+      GarmentType.heeledSandals => woman ? 'heeled_sandals' : 'sandals',
+      // No 3D template yet: the 2D model shows these.
       GarmentType.bag ||
       GarmentType.watch ||
       GarmentType.sunglasses ||

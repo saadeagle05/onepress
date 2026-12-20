@@ -2215,6 +2215,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subWomenBeauty => _o('subWomenBeauty') ?? _base.subWomenBeauty;
   @override
+  String get subWomenClothing => _o('subWomenClothing') ?? _base.subWomenClothing;
+  @override
+  String get subWomenAccessories => _o('subWomenAccessories') ?? _base.subWomenAccessories;
+  @override
   String get subMenJeans => _o('subMenJeans') ?? _base.subMenJeans;
   @override
   String get subMenShirts => _o('subMenShirts') ?? _base.subMenShirts;
@@ -2231,6 +2235,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subMenGrooming => _o('subMenGrooming') ?? _base.subMenGrooming;
   @override
+  String get subMenCoats => _o('subMenCoats') ?? _base.subMenCoats;
+  @override
+  String get subMenClothing => _o('subMenClothing') ?? _base.subMenClothing;
+  @override
   String get subTechAudio => _o('subTechAudio') ?? _base.subTechAudio;
   @override
   String get subTechSmartwatches => _o('subTechSmartwatches') ?? _base.subTechSmartwatches;
@@ -2241,6 +2249,8 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get subTechSpeakers => _o('subTechSpeakers') ?? _base.subTechSpeakers;
   @override
+  String get subTechGadgets => _o('subTechGadgets') ?? _base.subTechGadgets;
+  @override
   String get subHomeLamps => _o('subHomeLamps') ?? _base.subHomeLamps;
   @override
   String get subHomeBedding => _o('subHomeBedding') ?? _base.subHomeBedding;
@@ -2250,6 +2260,8 @@ class OverridableLocalizations extends AppLocalizations {
   String get subHomeStorage => _o('subHomeStorage') ?? _base.subHomeStorage;
   @override
   String get subHomeDecor => _o('subHomeDecor') ?? _base.subHomeDecor;
+  @override
+  String get subHomeOutdoor => _o('subHomeOutdoor') ?? _base.subHomeOutdoor;
   @override
   String get sortRelevance => _o('sortRelevance') ?? _base.sortRelevance;
   @override

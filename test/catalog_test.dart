@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/mock/mock_catalog.dart';
+
 import 'package:onepress/data/models/garment.dart';
 import 'package:onepress/data/models/outfit.dart';
 import 'package:onepress/data/models/product.dart';
@@ -13,6 +15,18 @@ void main() {
     expect(byId, hasLength(156));
   });
 
+  // Groups that only hold imported products (AliExpress exports): the sample
+  // catalogue has none for them.
+  const importOnly = {
+    Subcategory.womenClothing,
+    Subcategory.womenAccessories,
+    Subcategory.menCoats,
+    Subcategory.menClothing,
+    Subcategory.techGadgets,
+    Subcategory.homeOutdoor,
+  };
+  final sampled = Subcategory.values.where((s) => !importOnly.contains(s));
+
   test('every section has its subcategories, with 6 products in each', () {
     expect(ProductCategory.values.map((c) => c.label), [
       'Women',
@@ -20,7 +34,7 @@ void main() {
       'Tech',
       'Home',
     ]);
-    for (final sub in Subcategory.values) {
+    for (final sub in sampled) {
       expect(
         products.where((p) => p.subcategory == sub),
         hasLength(6),
@@ -77,7 +91,7 @@ void main() {
   });
 
   test('every subcategory has something trending', () {
-    for (final sub in Subcategory.values) {
+    for (final sub in sampled) {
       expect(
         products.where((p) => p.subcategory == sub && p.trending),
         isNotEmpty,
