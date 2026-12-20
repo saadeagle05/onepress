@@ -197,6 +197,7 @@ abstract final class ProductDocument {
             if (layerImage[f.name] case final String path) f: path,
       },
       imageUrl: _stringOrNull(data['imageUrl']),
+      images: [for (final u in _list(data['images'])) ?_stringOrNull(u)],
     );
   }
 

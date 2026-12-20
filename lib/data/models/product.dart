@@ -252,6 +252,7 @@ class Product {
     this.layer,
     this.layerImage = const {},
     this.imageUrl,
+    this.images = const [],
     this.translations = const {},
   }) : assert(offers.length > 0, 'A product needs at least one store offer');
 
@@ -289,6 +290,7 @@ class Product {
       layer: layer,
       layerImage: layerImage,
       imageUrl: imageUrl,
+      images: images,
       translations: translations,
     );
   }
@@ -342,6 +344,25 @@ class Product {
   /// The product picture's web address (`https://...`), from the backend.
   /// Anything else (or null) shows a plain placeholder.
   final String? imageUrl;
+
+  /// More pictures of it (`images` in the backend), main one first. Empty
+  /// when it only has [imageUrl].
+  final List<String> images;
+
+  /// Every picture to show on its page, as web addresses, main one first:
+  /// [images], or else [imageUrl] alone. Empty when it has no photo.
+  List<String> get photos {
+    bool web(String? u) =>
+        u != null &&
+        (Uri.tryParse(u)?.hasScheme ?? false) &&
+        u.startsWith('http');
+    final all = [
+      for (final u in images)
+        if (web(u)) u,
+    ];
+    if (all.isNotEmpty) return all;
+    return [if (web(imageUrl)) imageUrl!];
+  }
 
   /// The section it is shown in: Women, Men, Tech or Home.
   ProductCategory get section => subcategory.section;

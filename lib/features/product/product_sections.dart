@@ -20,9 +20,11 @@ import 'product_screen.dart';
 // Gallery
 // ---------------------------------------------------------------------------
 
-/// The product's photo from the backend, or a plain placeholder when it has
-/// none. The same picture as on every card.
-class ProductGallery extends StatelessWidget {
+/// The product's photos from the backend, or a plain placeholder when it has
+/// none. With several pictures, small ones sit under the main one and
+/// pressing one shows it. Pressing the main picture opens it full screen,
+/// where it can be zoomed (pinch, scroll or double tap) and swiped.
+class ProductGallery extends StatefulWidget {
   const ProductGallery({super.key, required this.product, required this.art});
 
   final Product product;
@@ -32,9 +34,45 @@ class ProductGallery extends StatelessWidget {
   final ProductArtSpec art;
 
   @override
+  State<ProductGallery> createState() => _ProductGalleryState();
+}
+
+class _ProductGalleryState extends State<ProductGallery> {
+  /// How much the main picture is magnified under the mouse.
+  static const _hoverZoom = 2.2;
+  static const _thumb = 72.0;
+
+  int _index = 0;
+
+  /// Where the mouse is over the main picture (the point that stays put
+  /// while it is magnified), or null when it isn't over it.
+  Alignment? _hover;
+
+  @override
+  void didUpdateWidget(ProductGallery old) {
+    super.didUpdateWidget(old);
+    if (old.product.id != widget.product.id) _index = 0;
+  }
+
+  Future<void> _open(List<String> photos) async {
+    final picked = await showDialog<int>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.92),
+      builder: (_) => _PhotoViewer(
+        product: widget.product,
+        photos: photos,
+        initial: _index,
+      ),
+    );
+    if (picked != null && mounted) setState(() => _index = picked);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final p = product;
-    return AspectRatio(
+    final p = widget.product;
+    final photos = p.photos;
+    final index = _index.clamp(0, photos.isEmpty ? 0 : photos.length - 1);
+    final main = AspectRatio(
       aspectRatio: 1,
       child: Hero(
         tag: 'product-art-${p.id}',
@@ -43,7 +81,50 @@ class ProductGallery extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              ProductPhoto(product: p, radius: 0, semanticLabel: p.title),
+              // Under the mouse the picture is magnified around the pointer,
+              // as shop sites do; touch screens zoom in the full-screen view.
+              LayoutBuilder(
+                builder: (context, box) => MouseRegion(
+                  onHover: photos.isEmpty
+                      ? null
+                      : (e) => setState(
+                          () => _hover = Alignment(
+                            (e.localPosition.dx / box.maxWidth * 2 - 1).clamp(
+                              -1,
+                              1,
+                            ),
+                            (e.localPosition.dy / box.maxHeight * 2 - 1).clamp(
+                              -1,
+                              1,
+                            ),
+                          ),
+                        ),
+                  onExit: (_) => setState(() => _hover = null),
+                  child: AnimatedScale(
+                    scale: _hover == null ? 1 : _hoverZoom,
+                    alignment: _hover ?? Alignment.center,
+                    duration: const Duration(milliseconds: 140),
+                    curve: Curves.easeOut,
+                    child: ProductPhoto(
+                      product: p,
+                      radius: 0,
+                      semanticLabel: p.title,
+                      url: photos.isEmpty ? null : photos[index],
+                      detail: _hoverZoom,
+                    ),
+                  ),
+                ),
+              ),
+              if (photos.isNotEmpty)
+                Positioned.fill(
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      mouseCursor: SystemMouseCursors.zoomIn,
+                      onTap: () => _open(photos),
+                    ),
+                  ),
+                ),
               if (p.priceDropped)
                 PositionedDirectional(
                   top: OPSpace.lg,
@@ -55,6 +136,243 @@ class ProductGallery extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+    if (photos.length < 2) return main;
+
+    Widget thumbs(Axis axis) => ListView.separated(
+      scrollDirection: axis,
+      itemCount: photos.length,
+      separatorBuilder: (_, _) =>
+          const SizedBox(width: OPSpace.sm, height: OPSpace.sm),
+      itemBuilder: (context, i) {
+        final selected = i == index;
+        return Semantics(
+          button: true,
+          selected: selected,
+          label: '${p.title} ${i + 1}/${photos.length}',
+          excludeSemantics: true,
+          child: MouseRegion(
+            // Like shop sites: pointing at a small picture shows it.
+            onEnter: (_) => setState(() => _index = i),
+            child: InkWell(
+              borderRadius: OPRadius.inputAll,
+              onTap: () => setState(() => _index = i),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: _thumb,
+                height: _thumb,
+                decoration: BoxDecoration(
+                  borderRadius: OPRadius.inputAll,
+                  border: Border.all(
+                    color: selected ? context.op.primary : context.op.border,
+                    width: selected ? 2 : 1,
+                  ),
+                ),
+                padding: const EdgeInsets.all(2),
+                child: ProductPhoto(product: p, radius: 6, url: photos[i]),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    // Wide screens: small pictures down the side of the main one. Phones:
+    // in a row under it.
+    if (context.isDesktop) {
+      return LayoutBuilder(
+        builder: (context, box) {
+          final side = box.maxWidth - _thumb - OPSpace.md;
+          return SizedBox(
+            height: side,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(width: _thumb, child: thumbs(Axis.vertical)),
+                const SizedBox(width: OPSpace.md),
+                SizedBox(width: side, child: main),
+              ],
+            ),
+          );
+        },
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        main,
+        const SizedBox(height: OPSpace.md),
+        SizedBox(height: _thumb, child: thumbs(Axis.horizontal)),
+      ],
+    );
+  }
+}
+
+/// A product's pictures full screen on a dark backdrop: swipe (or the
+/// arrows) between them, pinch, scroll or double tap to zoom. Closing
+/// returns the picture that was showing.
+class _PhotoViewer extends StatefulWidget {
+  const _PhotoViewer({
+    required this.product,
+    required this.photos,
+    required this.initial,
+  });
+
+  final Product product;
+  final List<String> photos;
+  final int initial;
+
+  @override
+  State<_PhotoViewer> createState() => _PhotoViewerState();
+}
+
+class _PhotoViewerState extends State<_PhotoViewer> {
+  late final _pages = PageController(initialPage: widget.initial);
+  late int _index = widget.initial;
+  final _zoom = TransformationController();
+
+  bool get _zoomed => _zoom.value.getMaxScaleOnAxis() > 1.01;
+
+  @override
+  void initState() {
+    super.initState();
+    // Swiping moves the zoomed picture, not the page.
+    _zoom.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  void _go(int i) {
+    _zoom.value = Matrix4.identity();
+    _pages.animateToPage(
+      i,
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+    );
+  }
+
+  void _toggleZoom(TapDownDetails at) {
+    if (_zoomed) {
+      _zoom.value = Matrix4.identity();
+      return;
+    }
+    const scale = 2.5;
+    final p = at.localPosition;
+    _zoom.value = Matrix4.identity()
+      ..translateByDouble(-p.dx * (scale - 1), -p.dy * (scale - 1), 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final many = widget.photos.length > 1;
+    Widget round(IconData icon, String label, VoidCallback onTap) => Material(
+      color: Colors.white.withValues(alpha: 0.14),
+      shape: const CircleBorder(),
+      child: IconButton(
+        icon: Icon(icon, color: Colors.white),
+        tooltip: label,
+        onPressed: onTap,
+      ),
+    );
+    return Dialog.fullscreen(
+      backgroundColor: Colors.transparent,
+      child: SafeArea(
+        child: Stack(
+          children: [
+            PageView.builder(
+              controller: _pages,
+              physics: _zoomed ? const NeverScrollableScrollPhysics() : null,
+              itemCount: widget.photos.length,
+              onPageChanged: (i) => setState(() {
+                _index = i;
+                _zoom.value = Matrix4.identity();
+              }),
+              itemBuilder: (context, i) => GestureDetector(
+                onDoubleTapDown: i == _index ? _toggleZoom : null,
+                onDoubleTap: () {},
+                child: InteractiveViewer(
+                  transformationController: i == _index ? _zoom : null,
+                  minScale: 1,
+                  maxScale: 5,
+                  child: Center(
+                    child: AspectRatio(
+                      aspectRatio: 1,
+                      child: ProductPhoto(
+                        product: widget.product,
+                        radius: 0,
+                        semanticLabel: widget.product.title,
+                        url: widget.photos[i],
+                        fit: BoxFit.contain,
+                        detail: 2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              top: OPSpace.md,
+              end: OPSpace.md,
+              child: round(
+                OPIcons.close,
+                l.commonClose,
+                () => Navigator.of(context).pop(_index),
+              ),
+            ),
+            if (many && _index > 0)
+              PositionedDirectional(
+                start: OPSpace.md,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: round(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? OPIcons.chevronRight
+                        : OPIcons.chevronLeft,
+                    l.commonBack,
+                    () => _go(_index - 1),
+                  ),
+                ),
+              ),
+            if (many && _index < widget.photos.length - 1)
+              PositionedDirectional(
+                end: OPSpace.md,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: round(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? OPIcons.chevronLeft
+                        : OPIcons.chevronRight,
+                    '${_index + 2}/${widget.photos.length}',
+                    () => _go(_index + 1),
+                  ),
+                ),
+              ),
+            if (many)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: OPSpace.lg,
+                child: Center(
+                  child: Text(
+                    '${_index + 1} / ${widget.photos.length}',
+                    style: context.text.bodySmall!.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );

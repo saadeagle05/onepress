@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:onepress/app/router.dart';
 import 'package:onepress/app/theme.dart';
 import 'package:onepress/l10n/app_localizations.dart';
+
 import 'support/mock/mock_catalog.dart';
+
 import 'package:onepress/data/models/product.dart';
 import 'package:onepress/data/search.dart';
 import 'package:onepress/services/product_service.dart';
@@ -156,11 +158,11 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      // Browsing shows a page of 20; "Show more" adds the next 20.
+      // Browsing shows a page of 20; scrolling down to "Show more" loads
+      // the next 20 by itself.
       expect(cards().length, ProductService.pageSize);
       final more = find.widgetWithText(OPButton, 'Show more');
       await tester.ensureVisible(more);
-      await tester.tap(more);
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
