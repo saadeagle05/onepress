@@ -72,35 +72,40 @@ class _ProductGalleryState extends State<ProductGallery> {
     final p = widget.product;
     final photos = p.photos;
     final index = _index.clamp(0, photos.isEmpty ? 0 : photos.length - 1);
+    // Under the mouse the picture is magnified around the pointer, as shop
+    // sites do; touch screens zoom in the full-screen view. The mouse is
+    // watched from outside the picture's stack: the press layer on top of
+    // the photo would otherwise keep the pointer from it.
     final main = AspectRatio(
       aspectRatio: 1,
       child: Hero(
         tag: 'product-art-${p.id}',
         child: ClipRRect(
           borderRadius: OPRadius.panelAll,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // Under the mouse the picture is magnified around the pointer,
-              // as shop sites do; touch screens zoom in the full-screen view.
-              LayoutBuilder(
-                builder: (context, box) => MouseRegion(
-                  onHover: photos.isEmpty
-                      ? null
-                      : (e) => setState(
-                          () => _hover = Alignment(
-                            (e.localPosition.dx / box.maxWidth * 2 - 1).clamp(
-                              -1,
-                              1,
-                            ),
-                            (e.localPosition.dy / box.maxHeight * 2 - 1).clamp(
-                              -1,
-                              1,
-                            ),
-                          ),
+          child: LayoutBuilder(
+            builder: (context, box) => MouseRegion(
+              cursor: photos.isEmpty
+                  ? MouseCursor.defer
+                  : SystemMouseCursors.zoomIn,
+              onHover: photos.isEmpty
+                  ? null
+                  : (e) => setState(
+                      () => _hover = Alignment(
+                        (e.localPosition.dx / box.maxWidth * 2 - 1).clamp(
+                          -1,
+                          1,
                         ),
-                  onExit: (_) => setState(() => _hover = null),
-                  child: AnimatedScale(
+                        (e.localPosition.dy / box.maxHeight * 2 - 1).clamp(
+                          -1,
+                          1,
+                        ),
+                      ),
+                    ),
+              onExit: (_) => setState(() => _hover = null),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedScale(
                     scale: _hover == null ? 1 : _hoverZoom,
                     alignment: _hover ?? Alignment.center,
                     duration: const Duration(milliseconds: 140),
@@ -113,28 +118,29 @@ class _ProductGalleryState extends State<ProductGallery> {
                       detail: _hoverZoom,
                     ),
                   ),
-                ),
-              ),
-              if (photos.isNotEmpty)
-                Positioned.fill(
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: InkWell(
-                      mouseCursor: SystemMouseCursors.zoomIn,
-                      onTap: () => _open(photos),
+                  if (photos.isNotEmpty)
+                    Positioned.fill(
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: InkWell(
+                          mouseCursor: SystemMouseCursors.zoomIn,
+                          onTap: () => _open(photos),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              if (p.priceDropped)
-                PositionedDirectional(
-                  top: OPSpace.lg,
-                  start: OPSpace.lg,
-                  child: OPBadge(
-                    label: context.l10n.commonPriceDropped,
-                    icon: OPIcons.priceDrop,
-                  ),
-                ),
-            ],
+                  // The badge leaves while the picture is magnified.
+                  if (p.priceDropped && _hover == null)
+                    PositionedDirectional(
+                      top: OPSpace.lg,
+                      start: OPSpace.lg,
+                      child: OPBadge(
+                        label: context.l10n.commonPriceDropped,
+                        icon: OPIcons.priceDrop,
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
