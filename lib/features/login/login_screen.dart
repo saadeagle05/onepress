@@ -223,7 +223,8 @@ class _StackedLayout extends StatelessWidget {
   }
 }
 
-/// Logo (on small screens), dark-mode toggle and "Skip for now".
+/// Logo (on small screens) and the dark-mode toggle. There is no way past
+/// this page without an account: shoppers sign in or create one.
 class _TopBar extends ConsumerWidget {
   const _TopBar({required this.showLogo});
 
@@ -256,22 +257,10 @@ class _TopBar extends ConsumerWidget {
             tooltip: dark ? l.loginSwitchToLightMode : l.loginSwitchToDarkMode,
             onPressed: () => ref.read(themeModeProvider.notifier).toggle(),
           ),
-          const SizedBox(width: OPSpace.xs),
-          OPButton(
-            label: context.isMobile ? l.loginSkip : l.loginSkipForNow,
-            variant: OPButtonVariant.ghost,
-            compact: true,
-            onPressed: () => _continueAsGuest(context, ref),
-          ),
         ],
       ),
     );
   }
-}
-
-void _continueAsGuest(BuildContext context, WidgetRef ref) {
-  ref.read(authProvider.notifier).continueAsGuest();
-  context.go(Routes.home);
 }
 
 // ---------------------------------------------------------------------------
@@ -591,13 +580,6 @@ class _AuthFormState extends ConsumerState<_AuthForm> {
           onPressed: _buttonState == OPButtonState.idle
               ? _signInWithGoogle
               : null,
-        ),
-        const SizedBox(height: OPSpace.md),
-        OPButton(
-          label: l.loginContinueAsGuest,
-          variant: OPButtonVariant.secondary,
-          expand: true,
-          onPressed: _busy ? null : () => _continueAsGuest(context, ref),
         ),
         const SizedBox(height: OPSpace.md),
         // The team's own sign-in (two-step code, roles) is a separate page;
