@@ -1,9 +1,7 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/painting.dart';
 
 import '../app/currency.dart';
-import '../data/garment_guess.dart';
 import '../data/models/garment.dart';
 import '../data/models/product.dart';
 import '../data/models/store.dart';
@@ -175,7 +173,7 @@ abstract final class ProductDocument {
                     f.key as String: f.value as String,
               },
       },
-      garment: _garmentOf(data) ?? GarmentGuess.of(_string(data['name']), sub),
+      garment: _garmentOf(data),
       colours: [for (final c in _list(data['colors'])) ?_namedColour(c)],
       sizes: [for (final s in _list(data['sizes'])) ?_stringOrNull(s)],
       highlights: [

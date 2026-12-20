@@ -32,21 +32,7 @@ GARMENTS = {
     "sneakers":      ("shoes",  ("woman", "man"), "#f4f4f2"),
     "heels":         ("shoes",  ("woman",),       "#1c1c1c"),
     "boots":         ("shoes",  ("woman", "man"), "#3b2a20"),
-    # Long pieces, for East Africa: maxi dresses and skirts, abayas,
-    # jalabiyas, kanzus and thobes.
-    "maxi_dress":    ("full",   ("woman",),       "#2f6b55"),
-    "maxi_skirt":    ("bottom", ("woman",),       "#c9a27e"),
-    "robe":          ("full",   ("woman", "man"), "#262626"),
-    # Open shoes: the bare foot shows between the straps.
-    "sandals":       ("shoes",  ("woman", "man"), "#7a5238"),
-    "heeled_sandals": ("shoes", ("woman",),       "#1c1c1c"),
 }
-
-# Shoes with a sole material, and shoes that leave the foot showing.
-SHOES = ("sneakers", "boots", "heels", "sandals", "heeled_sandals")
-OPEN_SHOES = ("sandals", "heeled_sandals")
-# Shoes worn in the heeled pose (feet tipped onto the balls).
-HEELED = ("heels", "heeled_sandals")
 
 
 def _top_sel(info, hem_z, sleeve_t, neck_drop=0.0, open_v=None):
@@ -233,31 +219,6 @@ def build(info, gid, gender):
         top = I.z_belly + 0.01
         parts.append((G.tube(I, top, I.z_knee - 0.20, offset=0.005, flare=0.30, flare_from=I.z_hip - 0.05,
                              extra=_hip_ease(I)), ("tube", top)))
-    elif gid == "maxi_dress":
-        # The dress bodice, with a skirt that falls to just above the ankle.
-        hem = I.z_hip - 0.02
-        bm, idx = G.shell(I, _top_sel(I, hem, 0.09, neck_drop=0.06), 0.0085, smooth_iter=5, min_offset=0.008,
-                          cuts=[("z", hem), ("arm_l", 0.09), ("arm_r", 0.09), NECK])
-        parts.append((bm, idx))
-        top = I.z_belly + 0.01
-        parts.append((G.tube(I, top, I.z_ankle + 0.045, offset=0.006, flare=0.16, flare_from=I.z_hip - 0.05,
-                             extra=_hip_ease(I, 0.018)), ("tube", top)))
-    elif gid == "robe":
-        # Abaya / kanzu: long sleeves to the wrist, loose from the chest down,
-        # hem just above the ankle.
-        hem = I.z_hip - 0.02
-        bm, idx = G.shell(I, _top_sel(I, hem, 0.985), 0.011, smooth_iter=8, min_offset=0.0095,
-                          cuts=[("z", hem), ("arm_l", 0.985), ("arm_r", 0.985), NECK],
-                          inflate=_inflate_arms(I, 0.064 if man else 0.058, from_t=0.15))
-        parts.append((bm, idx))
-        # The skirt part starts inside the bodice, so there's no ledge at the hips.
-        top = I.z_belly + 0.01
-        parts.append((G.tube(I, top, I.z_ankle + 0.035, offset=0.0075, flare=0.12, flare_from=I.z_hip - 0.05,
-                             extra=_hip_ease(I, 0.014)), ("tube", top)))
-    elif gid == "maxi_skirt":
-        top = I.z_belly + 0.005
-        parts.append((G.tube(I, top, I.z_ankle + 0.06, offset=0.006, flare=0.16, flare_from=I.z_hip - 0.05,
-                             extra=_hip_ease(I, 0.018)), ("tube", top)))
     elif gid == "skirt":
         top = I.z_belly + 0.005
         parts.append((G.tube(I, top, I.z_knee + 0.03, offset=0.006, flare=0.30, flare_from=I.z_hip - 0.05,
@@ -308,131 +269,9 @@ def build(info, gid, gender):
             bm, idx = G.shell(I, sel, 0.010, smooth_iter=10, cuts=[("z", shaft_top), ("z", I.z_ankle + 0.01)],
                               inflate=_inflate_legs(I, lambda zz: 0.056 if zz > I.z_ankle + 0.07 else 0.0))
             parts.append((bm, idx))
-    elif gid in OPEN_SHOES:
-        for s in ("l", "r"):
-            parts.append((_sandal(I, s, gid == "heeled_sandals"), ("nearest", s)))
     else:
         raise KeyError(gid)
     return parts
-
-
-def _sandal(info, s, heeled):
-    """One sandal, built around the real foot (which stays visible): a flat
-    sole cut to the footprint, a strap over the toes, one over the instep
-    and, on heeled ones, an ankle strap. Material 0 = straps, 1 = sole."""
-    from mathutils.bvhtree import BVHTree
-    I = info
-    co = I.co
-    foot = (I.leg[s] > 0.5) & (co[:, 2] < I.z_ankle + 0.02)
-    ids = set(np.where(foot)[0].tolist())
-    bvh = BVHTree.FromPolygons([Vector(c) for c in co],
-                               [p for p in I._polys if all(i in ids for i in p)])
-    pts = co[foot]
-    low = pts[pts[:, 2] < 0.035]
-    y0, y1 = float(low[:, 1].min()), float(low[:, 1].max())   # toe (-Y) .. heel (+Y)
-    bm = bmesh.new()
-
-    # Sole: the footprint outline, 4 mm wider, as a slab.
-    N = 48
-    cx, cy = float(low[:, 0].mean()), float(low[:, 1].mean())
-    ang = np.arctan2(low[:, 1] - cy, low[:, 0] - cx)
-    rad = np.hypot(low[:, 0] - cx, low[:, 1] - cy)
-    outline = []
-    for k in range(N):
-        a = -math.pi + 2 * math.pi * k / N
-        d = np.abs(np.angle(np.exp(1j * (ang - a))))
-        near = d < (2 * math.pi / N) * 1.5
-        r = float(rad[near].max()) if near.any() else float(rad.mean())
-        outline.append(r + 0.004)
-    outline = np.array(outline)
-    for _ in range(3):
-        outline = 0.5 * outline + 0.25 * (np.roll(outline, 1) + np.roll(outline, -1))
-    floor, top = (-0.002, 0.006) if heeled else (-0.008, 0.008)
-    rings = []
-    for z in (floor, top):
-        ring = []
-        for k in range(N):
-            a = -math.pi + 2 * math.pi * k / N
-            ring.append(bm.verts.new((cx + math.cos(a) * outline[k], cy + math.sin(a) * outline[k], z)))
-        rings.append(ring)
-    sole = [bm.faces.new(list(reversed(rings[0]))), bm.faces.new(rings[1])]
-    for k in range(N):
-        k2 = (k + 1) % N
-        sole.append(bm.faces.new((rings[0][k], rings[0][k2], rings[1][k2], rings[1][k])))
-    for f in sole:
-        f.material_index = 1
-
-    def strap_arc(y, width, lift=0.003):
-        """A band over the foot at depth y (side to side over the top)."""
-        rows = []
-        for dy in (-width / 2, 0.0, width / 2):
-            yy = y + dy
-            sec = pts[np.abs(pts[:, 1] - yy) < 0.006]
-            if len(sec) == 0:
-                return
-            mx = float(sec[:, 0].mean())
-            c = Vector((mx, yy, 0.004))
-            M = 18
-            # The foot's outline at this depth, seen from the toes: for each
-            # direction over the top, the farthest skin point near it. Like a
-            # hull, so the strap bridges the gaps between toes.
-            vx, vz = sec[:, 0] - mx, sec[:, 2] - 0.004
-            phi = np.arctan2(vz, vx)
-            dist = np.hypot(vx, vz)
-            dirs, rs = [], []
-            for k in range(M + 1):
-                th = math.pi * k / M                       # 0 = outer side .. pi = inner side
-                dirs.append(Vector((math.cos(th), 0.0, math.sin(th))))
-                near = np.abs(phi - th) < math.pi / M * 1.6
-                rs.append(float(dist[near].max()) if near.any() else 0.0)
-            r = np.array(rs)
-            if (r > 0).any():
-                ok = r > 0
-                r = np.interp(np.arange(len(r)), np.where(ok)[0], r[ok])
-            else:
-                r = np.full(len(r), 0.03)
-
-            def nb(arr):
-                pad = np.pad(arr, 1, mode="edge")
-                return pad[:-2], pad[2:]
-            for _ in range(3):
-                l1, r1 = nb(r)
-                r = np.maximum(r, 0.5 * r + 0.25 * (l1 + r1))
-            row = []
-            for d, rr in zip(dirs, r):
-                p = c + d * (rr + lift)
-                p.z = max(p.z, top - 0.001)
-                row.append(bm.verts.new(p))
-            rows.append(row)
-        for a, b in zip(rows, rows[1:]):
-            for k in range(len(a) - 1):
-                bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
-
-    span = y1 - y0
-    strap_arc(y0 + span * 0.20, 0.014)
-    strap_arc(y0 + span * 0.50, 0.018)
-    if heeled:
-        # Ankle strap: a ring round the ankle, just above the bone.
-        z = I.z_ankle - 0.012
-        ring_pts = co[(I.leg[s] > 0.5) & (np.abs(co[:, 2] - z) < 0.008)]
-        ax, ay = float(ring_pts[:, 0].mean()), float(ring_pts[:, 1].mean())
-        rows = []
-        for dz in (-0.006, 0.006):
-            row = []
-            M = 28
-            for k in range(M):
-                th = 2 * math.pi * k / M
-                d = Vector((math.cos(th), math.sin(th), 0.0))
-                origin = Vector((ax, ay, z + dz)) + d * 0.2
-                hit = I.bvh.ray_cast(origin, -d, 0.25)
-                p = (hit[0] + d * 0.003) if hit[0] is not None else Vector((ax, ay, z + dz)) + d * 0.04
-                row.append(bm.verts.new(p))
-            rows.append(row)
-        for k in range(len(rows[0])):
-            k2 = (k + 1) % len(rows[0])
-            bm.faces.new((rows[0][k], rows[0][k2], rows[1][k2], rows[1][k]))
-    bm.normal_update()
-    return bm
 
 
 def make_object(info, gid, gender, rig, colour):
@@ -496,11 +335,11 @@ def _materials(obj, gid, colour):
     bsdf.inputs["Roughness"].default_value = 0.85
     m.use_backface_culling = False
     obj.data.materials.append(m)
-    if gid in SHOES:
+    if gid in ("sneakers", "boots", "heels"):
         s = bpy.data.materials.new("G_%s_sole" % gid)
         s.use_nodes = True
         sb = s.node_tree.nodes["Principled BSDF"]
-        sc = {"sneakers": (0.92, 0.92, 0.9), "sandals": (0.45, 0.32, 0.22)}.get(gid, (0.03, 0.03, 0.03))
+        sc = (0.92, 0.92, 0.9) if gid == "sneakers" else (0.03, 0.03, 0.03)
         sb.inputs["Base Color"].default_value = (*sc, 1)
         sb.inputs["Roughness"].default_value = 0.7
         obj.data.materials.append(s)

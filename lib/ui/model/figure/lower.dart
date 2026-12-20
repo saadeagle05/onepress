@@ -518,7 +518,7 @@ void _shoes(Canvas canvas, Anatomy a, Cloth c, GarmentType type, Color skin) {
         _boot(canvas, a, c);
       case GarmentType.loafers:
         _loafer(canvas, a, c);
-      case GarmentType.sandals || GarmentType.heeledSandals:
+      case GarmentType.sandals:
         _sandal(canvas, a, c, skin);
       default:
         break;

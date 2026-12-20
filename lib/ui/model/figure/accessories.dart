@@ -75,8 +75,7 @@ void paintGarment(
         GarmentType.heels ||
         GarmentType.boots ||
         GarmentType.loafers ||
-        GarmentType.sandals ||
-        GarmentType.heeledSandals:
+        GarmentType.sandals:
       _shoes(canvas, a, c, type, skin);
     case GarmentType.bag:
       _bag(canvas, a, c, skin);
@@ -152,8 +151,7 @@ Rect garmentBounds(GarmentType type, [ModelFigure figure = ModelFigure.woman]) {
     GarmentType.sneakers ||
     GarmentType.heels ||
     GarmentType.loafers ||
-    GarmentType.sandals ||
-    GarmentType.heeledSandals => sym(a.foot.first.x - 18, a.ankleY - 12, a.soleY + 8),
+    GarmentType.sandals => sym(a.foot.first.x - 18, a.ankleY - 12, a.soleY + 8),
     GarmentType.boots => sym(a.foot.first.x - 18, a.ankleY - 56, a.soleY + 8),
     GarmentType.bag => Rect.fromLTRB(
       mx(a.handCentre.dx) - 36,

@@ -53,21 +53,21 @@ for gid, (slot, genders, colour) in catalog.GARMENTS.items():
 
 # Blazers and jackets sit clearly outside every top that can be worn under
 # them, so the shirt never shows through the sleeves or sides.
-inner_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress", "maxi_dress", "robe") if g in built]
+inner_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress") if g in built]
 for gid, obj in built.items():
     if catalog.GARMENTS[gid][0] == "outer" and inner_tops:
         n = G.layer_over(info, obj, inner_tops, margin=0.005, z_max=info.z_neck - 0.03)
         print("LAYER", gid, "pushed", n, "of", len(obj.data.vertices))
 
 # Softer skin weights on tops, so sleeves don't pinch when an arm goes up.
-for gid in ("base_top", "tshirt", "shirt", "hoodie", "blazer", "jacket", "dress", "maxi_dress", "robe"):
+for gid in ("base_top", "tshirt", "shirt", "hoodie", "blazer", "jacket", "dress"):
     if gid in built:
         G.smooth_weights(built[gid])
 
 # Long hair lies on the clothes: out of every top in the base model, and
 # out of blazers/jackets through the "over_outer" key (set by the viewer
 # while one is worn).
-hair_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress", "maxi_dress", "robe") if g in built]
+hair_tops = [built[g] for g in ("base_top", "tshirt", "shirt", "hoodie", "dress") if g in built]
 hair_outers = [built[g] for g in ("blazer", "jacket") if g in built]
 hair_keys = {}
 for style, h in parts["hairs"].items():
@@ -91,11 +91,9 @@ P = posing.key_poses(rig, gender, base, hip_info)
 # Heels: a raised heel under the shoe, and the pose the viewer puts the feet
 # in while they're worn (body lifted, feet tipped onto the balls).
 heel = None
-heeled = [g for g in catalog.HEELED if g in built]
-if heeled:
+if "heels" in built:
     lift = catalog.heel_pose(info, rig, base)
-    for g in heeled:
-        catalog.add_heels(info, rig, built[g], base, catalog.HEEL_ANGLE, lift)
+    catalog.add_heels(info, rig, built["heels"], base, catalog.HEEL_ANGLE, lift)
     heel = {"lift": round(lift, 4), "footAngle": catalog.HEEL_ANGLE}
     print("HEELS lift", round(lift, 3), "foot angle", catalog.HEEL_ANGLE)
     posing.apply(rig, base)
@@ -115,28 +113,18 @@ if "--preview" in a:
         looks += [("look1", ["tshirt", "jeans_straight", "sneakers"], "ponytail"),
                   ("look2", ["dress", "blazer", "heels"], "long"),
                   ("look3", ["hoodie", "skirt", "boots"], "bob"),
-                  ("look4", ["shirt", "trousers", "jacket", "sneakers"], "braid"),
-                  ("look5", ["robe", "sandals"], "long"),
-                  ("look6", ["maxi_dress", "heeled_sandals"], "bob"),
-                  ("look7", ["tshirt", "maxi_skirt", "sandals"], "ponytail")]
+                  ("look4", ["shirt", "trousers", "jacket", "sneakers"], "braid")]
     else:
         looks += [("look1", ["tshirt", "jeans_straight", "sneakers"], "short"),
                   ("look2", ["shirt", "trousers", "blazer", "boots"], "textured"),
                   ("look3", ["hoodie", "shorts", "sneakers"], "swept"),
-                  ("look4", ["base_top", "jeans_skinny", "jacket", "boots"], "afro"),
-                  ("look5", ["robe", "sandals"], "short")]
+                  ("look4", ["base_top", "jeans_skinny", "jacket", "boots"], "afro")]
     for name, ids, hair in looks:
         if only and not all(i in built or i.startswith("base") for i in ids):
             continue
         show(ids, hair)
         preview.frame(cam, height)
         preview.render(os.path.join(PREVIEW, "%s_%s.png" % (gender, name)))
-    # Open shoes up close: the straps against the bare foot.
-    for gid in catalog.OPEN_SHOES:
-        if gid in built:
-            show(["base_top", "base_bottom", gid])
-            preview.frame(cam, height, yaw=25, zoom=9, center_z=0.07)
-            preview.render(os.path.join(PREVIEW, "%s_%s_close.png" % (gender, gid)))
     show(["base_top", "base_bottom"])
     preview.frame(cam, height, zoom=4.5, center_z=height - 0.13)
     preview.render(os.path.join(PREVIEW, gender + "_face.png"))

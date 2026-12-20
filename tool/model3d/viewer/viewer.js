@@ -54,10 +54,9 @@ const HEAD_BUSY = { look_down: 0.15, over_shoulder: 0.1, hair_touch: 0.35, wave:
 const FABRIC = {
   base_top: 'knit', base_bottom: 'knit', tshirt: 'knit', hoodie: 'knit',
   shirt: 'weave', trousers: 'weave', blazer: 'weave', dress: 'weave', skirt: 'weave',
-  shorts: 'weave', jacket: 'weave', maxi_dress: 'weave', maxi_skirt: 'weave', robe: 'weave',
+  shorts: 'weave', jacket: 'weave',
   jeans_straight: 'denim', jeans_skinny: 'denim',
   sneakers: 'leather', heels: 'leather', boots: 'leather',
-  sandals: 'leather', heeled_sandals: 'leather',
 };
 const FABRIC_LOOK = {
   //        roughness sheen sheenRough normal  tile(m)
@@ -72,11 +71,7 @@ const LAYER = {
   base_bottom: 1, base_top: 2, jeans_skinny: 3, jeans_straight: 3, trousers: 3,
   shorts: 3, skirt: 4, dress: 4, tshirt: 5, shirt: 5, hoodie: 6, blazer: 7,
   jacket: 7, sneakers: 2, heels: 2, boots: 3,
-  maxi_skirt: 4, maxi_dress: 4, robe: 5, sandals: 2, heeled_sandals: 2,
 };
-// Shoes that leave the bare foot showing, and shoes worn on a heel.
-const OPEN_SHOES = ['sandals', 'heeled_sandals'];
-const HEELED = ['heels', 'heeled_sandals'];
 
 let gltfLoader = null;
 const modelCache = new Map();
@@ -639,15 +634,14 @@ class Viewer {
     if (!look || !this.model) return;
     const want = new Map((look.garments || []).map((g) => [g.template, g]));
     const has = (slotIds) => slotIds.some((id) => want.has(id));
-    const tops = ['tshirt', 'shirt', 'hoodie', 'dress', 'maxi_dress', 'robe'];
-    const bottoms = ['jeans_straight', 'jeans_skinny', 'trousers', 'skirt', 'shorts',
-      'maxi_skirt', 'dress', 'maxi_dress', 'robe'];
+    const tops = ['tshirt', 'shirt', 'hoodie', 'dress'];
+    const bottoms = ['jeans_straight', 'jeans_skinny', 'trousers', 'skirt', 'shorts', 'dress'];
     if (!has(tops)) want.set('base_top', { template: 'base_top' });
     if (!has(bottoms)) want.set('base_bottom', { template: 'base_bottom' });
     // Bare feet hide under shoes (no toes through the shoe).
-    const shod = has(['sneakers', 'heels', 'boots']) && !has(OPEN_SHOES);
+    const shod = has(['sneakers', 'heels', 'boots']);
     if (this.parts.feet) this.parts.feet.visible = !shod;
-    const heels = !!this.heel && has(HEELED) && this.footBones.length > 0;
+    const heels = !!this.heel && want.has('heels') && this.footBones.length > 0;
     if (heels !== this.heelsOn) {
       this.heelsOn = heels;
       this.model.position.y = heels ? this.heel.lift : 0;
