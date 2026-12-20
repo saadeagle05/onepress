@@ -117,5 +117,8 @@
   "productOutOfStock": "Stokta yok",
   "amazonAlsoTitle": "Amazon.com’a da bakın",
   "amazonAlsoBody": "Amazon.com’da “{query}” için neler olduğunu görün. Fiyatlar ve teslimat Amazon’da gösterilir. Bu bir satış ortaklığı bağlantısıdır.",
-  "amazonAlsoButton": "Amazon.com’da ara"
+  "amazonAlsoButton": "Amazon.com’da ara",
+  "aliexpressAlsoTitle": "AliExpress’e de bakın",
+  "aliexpressAlsoBody": "AliExpress’te “{query}” için neler olduğunu görün. Fiyatlar ve teslimat AliExpress’te gösterilir. Bu bir satış ortaklığı bağlantısıdır.",
+  "aliexpressAlsoButton": "AliExpress’te ara"
 }

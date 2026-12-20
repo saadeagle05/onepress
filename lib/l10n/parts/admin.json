@@ -133,7 +133,6 @@
   "admEmail": "Email",
   "admPassword": "Password",
   "admSignIn": "Sign in",
-  "admSignInGoogle": "Sign in with Google",
   "admMfaRequiredTitle": "Set up two-step verification",
   "admMfaIntro": "Owners and managers sign in with a password and a code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…). It keeps the shop safe even if a password leaks.",
   "admMfaStart": "Show the QR code",
@@ -1086,5 +1085,24 @@
   },
   "admImportProducts": "Import products",
   "admImportProductsDone": "New AliExpress products added",
-  "admImportProductsHelp": "Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits."
+  "admImportProductsHelp": "Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.",
+  "admLoginResetNeedEmail": "Type your email above first, then press “Forgot password?”.",
+  "admLoginResetSent": "If {email} has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.",
+  "@admLoginResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "admLoginCreate": "Create an admin account",
+  "admLoginCreateIntro": "Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.",
+  "admLoginConfirmPassword": "Repeat password",
+  "admLoginCreateButton": "Create account",
+  "admLoginBackToSignIn": "Back to sign in",
+  "admLoginPasswordShort": "Use at least 8 characters for the password.",
+  "admLoginPasswordMismatch": "The two passwords are not the same.",
+  "admLoginEmailInUse": "This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.",
+  "admLoginEmailInvalid": "Enter a valid email address.",
+  "admLoginNotAdminHint": "An owner has to give this account access. After that, sign out and sign in again."
 }

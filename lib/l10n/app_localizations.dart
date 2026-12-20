@@ -1514,12 +1514,6 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get admSignIn;
 
-  /// No description provided for @admSignInGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Google'**
-  String get admSignInGoogle;
-
   /// No description provided for @admMfaRequiredTitle.
   ///
   /// In en, this message translates to:
@@ -5090,6 +5084,78 @@ abstract class AppLocalizations {
   /// **'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.'**
   String get admImportProductsHelp;
 
+  /// No description provided for @admLoginResetNeedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email above first, then press “Forgot password?”.'**
+  String get admLoginResetNeedEmail;
+
+  /// No description provided for @admLoginResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.'**
+  String admLoginResetSent(String email);
+
+  /// No description provided for @admLoginCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an admin account'**
+  String get admLoginCreate;
+
+  /// No description provided for @admLoginCreateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.'**
+  String get admLoginCreateIntro;
+
+  /// No description provided for @admLoginConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat password'**
+  String get admLoginConfirmPassword;
+
+  /// No description provided for @admLoginCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get admLoginCreateButton;
+
+  /// No description provided for @admLoginBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get admLoginBackToSignIn;
+
+  /// No description provided for @admLoginPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters for the password.'**
+  String get admLoginPasswordShort;
+
+  /// No description provided for @admLoginPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are not the same.'**
+  String get admLoginPasswordMismatch;
+
+  /// No description provided for @admLoginEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.'**
+  String get admLoginEmailInUse;
+
+  /// No description provided for @admLoginEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get admLoginEmailInvalid;
+
+  /// No description provided for @admLoginNotAdminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An owner has to give this account access. After that, sign out and sign in again.'**
+  String get admLoginNotAdminHint;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -7386,6 +7452,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search Amazon.com'**
   String get amazonAlsoButton;
+
+  /// No description provided for @aliexpressAlsoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also look on AliExpress'**
+  String get aliexpressAlsoTitle;
+
+  /// No description provided for @aliexpressAlsoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what AliExpress has for “{query}”. Prices and delivery are shown on AliExpress. This is an affiliate link.'**
+  String aliexpressAlsoBody(String query);
+
+  /// No description provided for @aliexpressAlsoButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search AliExpress'**
+  String get aliexpressAlsoButton;
 
   /// No description provided for @reelRedSea.
   ///

@@ -122,6 +122,7 @@ describe("productDoc", () => {
     assert.equal(d.lowestStore, "aliexpress");
     assert.equal(d.onSale, true);
     assert.equal(d.rating, 4.8);
+    assert.equal(d.reviewCount, 0);
     assert.equal(d.trending, true);
     assert.deepEqual(d.images, ["https://ae-pic-a1.aliexpress-media.com/kf/S1.jpg"]);
     const entry = (d.prices as Record<string, Record<string, unknown>>).aliexpress;

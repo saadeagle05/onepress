@@ -796,9 +796,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admSignIn => 'Sign in';
 
   @override
-  String get admSignInGoogle => 'Sign in with Google';
-
-  @override
   String get admMfaRequiredTitle => 'Set up two-step verification';
 
   @override
@@ -2782,6 +2779,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'Adds AliExpress best sellers for Kenya, Djibouti, Somalia and Ethiopia, priced in US dollars, and refreshes prices. Runs by itself every night on GitHub; this button opens it there, where “Run workflow” starts it now. Products already in the shop keep your edits.';
 
   @override
+  String get admLoginResetNeedEmail =>
+      'Type your email above first, then press “Forgot password?”.';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'If $email has an admin account, we’ve emailed it a link to choose a password. Check the inbox and the spam folder.';
+  }
+
+  @override
+  String get admLoginCreate => 'Create an admin account';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Choose the email and password you will sign in with. An owner must give the account access before it can enter the admin.';
+
+  @override
+  String get admLoginConfirmPassword => 'Repeat password';
+
+  @override
+  String get admLoginCreateButton => 'Create account';
+
+  @override
+  String get admLoginBackToSignIn => 'Back to sign in';
+
+  @override
+  String get admLoginPasswordShort =>
+      'Use at least 8 characters for the password.';
+
+  @override
+  String get admLoginPasswordMismatch => 'The two passwords are not the same.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'This email already has an account. Go back to sign in and press “Forgot password?” to choose a password for it.';
+
+  @override
+  String get admLoginEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'An owner has to give this account access. After that, sign out and sign in again.';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -4280,6 +4320,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get amazonAlsoButton => 'Search Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'Also look on AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'See what AliExpress has for “$query”. Prices and delivery are shown on AliExpress. This is an affiliate link.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'Search AliExpress';
 
   @override
   String get reelRedSea => 'Red Sea';

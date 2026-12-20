@@ -92,7 +92,6 @@
   "admEmail": "E-mail",
   "admPassword": "Mot de passe",
   "admSignIn": "Se connecter",
-  "admSignInGoogle": "Se connecter avec Google",
   "admMfaRequiredTitle": "Configurer la validation en deux étapes",
   "admMfaIntro": "Les propriétaires et les gestionnaires se connectent avec un mot de passe et un code issu d'une application d'authentification (Google Authenticator, Microsoft Authenticator, 1Password…). La boutique reste protégée même si un mot de passe fuite.",
   "admMfaStart": "Afficher le QR code",
@@ -687,5 +686,17 @@
   "admSkipSignInNote": "Aperçu sur cet ordinateur uniquement, avec des données d'exemple. Le site en ligne demande toujours de se connecter.",
   "admImportProducts": "Importer des produits",
   "admImportProductsDone": "Nouveaux produits AliExpress ajoutés",
-  "admImportProductsHelp": "Ajoute les meilleures ventes AliExpress pour le Kenya, Djibouti, la Somalie et l'Éthiopie, en dollars américains, et met les prix à jour. S'exécute tout seul chaque nuit sur GitHub ; ce bouton l'ouvre là-bas, où « Run workflow » le lance tout de suite. Les produits déjà dans la boutique gardent vos modifications."
+  "admImportProductsHelp": "Ajoute les meilleures ventes AliExpress pour le Kenya, Djibouti, la Somalie et l'Éthiopie, en dollars américains, et met les prix à jour. S'exécute tout seul chaque nuit sur GitHub ; ce bouton l'ouvre là-bas, où « Run workflow » le lance tout de suite. Les produits déjà dans la boutique gardent vos modifications.",
+  "admLoginResetNeedEmail": "Saisissez d’abord votre e-mail ci-dessus, puis appuyez sur « Mot de passe oublié ? ».",
+  "admLoginResetSent": "Si {email} a un compte admin, nous lui avons envoyé un lien pour choisir un mot de passe. Vérifiez la boîte de réception et les spams.",
+  "admLoginCreate": "Créer un compte admin",
+  "admLoginCreateIntro": "Choisissez l’e-mail et le mot de passe de connexion. Un propriétaire doit donner l’accès au compte avant qu’il puisse entrer dans l’admin.",
+  "admLoginConfirmPassword": "Répétez le mot de passe",
+  "admLoginCreateButton": "Créer le compte",
+  "admLoginBackToSignIn": "Retour à la connexion",
+  "admLoginPasswordShort": "Le mot de passe doit contenir au moins 8 caractères.",
+  "admLoginPasswordMismatch": "Les deux mots de passe ne sont pas identiques.",
+  "admLoginEmailInUse": "Cet e-mail a déjà un compte. Revenez à la connexion et appuyez sur « Mot de passe oublié ? » pour lui choisir un mot de passe.",
+  "admLoginEmailInvalid": "Saisissez une adresse e-mail valide.",
+  "admLoginNotAdminHint": "Un propriétaire doit donner l’accès à ce compte. Ensuite, déconnectez-vous puis reconnectez-vous."
 }

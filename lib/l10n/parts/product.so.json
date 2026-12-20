@@ -116,5 +116,8 @@
   "productOutOfStock": "Wuu dhammaaday",
   "amazonAlsoTitle": "Sidoo kale ka eeg Amazon.com",
   "amazonAlsoBody": "Eeg waxa Amazon.com u hayso “{query}”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa Amazon. Kani waa xiriiriye affiliate ah.",
-  "amazonAlsoButton": "Ka raadi Amazon.com"
+  "amazonAlsoButton": "Ka raadi Amazon.com",
+  "aliexpressAlsoTitle": "Sidoo kale ka eeg AliExpress",
+  "aliexpressAlsoBody": "Eeg waxa AliExpress u hayso “{query}”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa AliExpress. Kani waa xiriiriye affiliate ah.",
+  "aliexpressAlsoButton": "Ka raadi AliExpress"
 }

@@ -811,9 +811,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get admSignIn => 'Se connecter';
 
   @override
-  String get admSignInGoogle => 'Se connecter avec Google';
-
-  @override
   String get admMfaRequiredTitle => 'Configurer la validation en deux étapes';
 
   @override
@@ -2806,6 +2803,50 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoute les meilleures ventes AliExpress pour le Kenya, Djibouti, la Somalie et l\'Éthiopie, en dollars américains, et met les prix à jour. S\'exécute tout seul chaque nuit sur GitHub ; ce bouton l\'ouvre là-bas, où « Run workflow » le lance tout de suite. Les produits déjà dans la boutique gardent vos modifications.';
 
   @override
+  String get admLoginResetNeedEmail =>
+      'Saisissez d’abord votre e-mail ci-dessus, puis appuyez sur « Mot de passe oublié ? ».';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'Si $email a un compte admin, nous lui avons envoyé un lien pour choisir un mot de passe. Vérifiez la boîte de réception et les spams.';
+  }
+
+  @override
+  String get admLoginCreate => 'Créer un compte admin';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Choisissez l’e-mail et le mot de passe de connexion. Un propriétaire doit donner l’accès au compte avant qu’il puisse entrer dans l’admin.';
+
+  @override
+  String get admLoginConfirmPassword => 'Répétez le mot de passe';
+
+  @override
+  String get admLoginCreateButton => 'Créer le compte';
+
+  @override
+  String get admLoginBackToSignIn => 'Retour à la connexion';
+
+  @override
+  String get admLoginPasswordShort =>
+      'Le mot de passe doit contenir au moins 8 caractères.';
+
+  @override
+  String get admLoginPasswordMismatch =>
+      'Les deux mots de passe ne sont pas identiques.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'Cet e-mail a déjà un compte. Revenez à la connexion et appuyez sur « Mot de passe oublié ? » pour lui choisir un mot de passe.';
+
+  @override
+  String get admLoginEmailInvalid => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'Un propriétaire doit donner l’accès à ce compte. Ensuite, déconnectez-vous puis reconnectez-vous.';
+
+  @override
   String get navHome => 'Accueil';
 
   @override
@@ -4308,6 +4349,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get amazonAlsoButton => 'Chercher sur Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'Voir aussi sur AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'Découvrez ce qu’AliExpress propose pour « $query ». Les prix et la livraison sont indiqués sur AliExpress. Ceci est un lien d’affiliation.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'Chercher sur AliExpress';
 
   @override
   String get reelRedSea => 'Mer Rouge';

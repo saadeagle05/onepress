@@ -21,9 +21,56 @@ class AmazonSearchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    return _SearchElsewhereCard(
+      title: l.amazonAlsoTitle,
+      body: l.amazonAlsoBody(query),
+      button: l.amazonAlsoButton,
+      onPressed: () => openAmazonUsSearch(context, query),
+    );
+  }
+}
+
+/// Sends the shopper to AliExpress's results for [query], through
+/// OnePress's affiliate link. It shows no price: those come only from the
+/// AliExpress API.
+class AliExpressSearchCard extends StatelessWidget {
+  const AliExpressSearchCard({super.key, required this.query});
+
+  /// What to search AliExpress for.
+  final String query;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return _SearchElsewhereCard(
+      title: l.aliexpressAlsoTitle,
+      body: l.aliexpressAlsoBody(query),
+      button: l.aliexpressAlsoButton,
+      onPressed: () => openAliexpressSearch(context, query),
+    );
+  }
+}
+
+/// The card both stores share: a store icon, two lines of words and a
+/// button that opens the other store. Stacked on a phone.
+class _SearchElsewhereCard extends StatelessWidget {
+  const _SearchElsewhereCard({
+    required this.title,
+    required this.body,
+    required this.button,
+    required this.onPressed,
+  });
+
+  final String title;
+  final String body;
+  final String button;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
     final op = context.op;
     final t = context.text;
-    final l = context.l10n;
     final narrow = context.isMobile;
 
     final words = Row(
@@ -44,21 +91,21 @@ class AmazonSearchCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(l.amazonAlsoTitle, style: t.titleSmall),
+              Text(title, style: t.titleSmall),
               const SizedBox(height: 4),
-              Text(l.amazonAlsoBody(query), style: t.bodySmall),
+              Text(body, style: t.bodySmall),
             ],
           ),
         ),
       ],
     );
-    final button = OPButton(
-      label: l.amazonAlsoButton,
+    final action = OPButton(
+      label: button,
       variant: OPButtonVariant.secondary,
       trailingIcon: OPIcons.external,
       compact: true,
       expand: narrow,
-      onPressed: () => openAmazonUsSearch(context, query),
+      onPressed: onPressed,
     );
 
     return DecoratedBox(
@@ -75,14 +122,14 @@ class AmazonSearchCard extends StatelessWidget {
                 children: [
                   words,
                   const SizedBox(height: OPSpace.lg),
-                  button,
+                  action,
                 ],
               )
             : Row(
                 children: [
                   Expanded(child: words),
                   const SizedBox(width: OPSpace.lg),
-                  button,
+                  action,
                 ],
               ),
       ),

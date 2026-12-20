@@ -23,8 +23,11 @@ enum Store {
     affiliateSuffix: '/?ref=onepress',
   ),
 
-  /// AliExpress products that ship to Kenya, in US dollars. Each imported
-  /// product carries its own affiliate link (`prices.aliexpress.url`).
+  /// AliExpress. In the East Africa shop: products that ship to the
+  /// shopper's country, in US dollars. In the Türkiye shop: products that
+  /// ship to Türkiye, in lira. Each product carries its own affiliate link
+  /// (`prices.aliexpress.url`) and its price's currency; a price in another
+  /// currency than the shop's is not shown (ProductDocument.decode).
   aliexpress(
     key: 'aliexpress',
     label: 'AliExpress',
@@ -49,7 +52,7 @@ enum Store {
   /// other stores are not shown.
   static const List<Store> shown = currentMarket == Market.eastAfrica
       ? [aliexpress]
-      : [amazonTr, trendyol, shein];
+      : [amazonTr, trendyol, shein, aliexpress];
 
   /// The store with database [key], if any.
   static Store? fromKey(Object? key) =>

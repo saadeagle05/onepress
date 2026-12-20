@@ -805,9 +805,6 @@ class AppLocalizationsSo extends AppLocalizations {
   String get admSignIn => 'Gal';
 
   @override
-  String get admSignInGoogle => 'Ku gal Google';
-
-  @override
   String get admMfaRequiredTitle => 'Diyaari xaqiijinta laba-tallaabada';
 
   @override
@@ -2805,6 +2802,49 @@ class AppLocalizationsSo extends AppLocalizations {
       'Waxay ku daraysaa alaabta ugu iibka badan AliExpress ee Kenya, Jabuuti, Soomaaliya iyo Itoobiya, qiimahooduna yahay doolarka Mareykanka, waxayna cusboonaysiisaa qiimaha. Si toos ah ayay ugu shaqaysaa GitHub habeen kasta; badhankani halkaas ayuu ka furaa, “Run workflow” ayaa hadda bilaabaya. Alaabta horey dukaanka ugu jirtay waxay haysaa wax ka beddelkaaga.';
 
   @override
+  String get admLoginResetNeedEmail =>
+      'Marka hore ku qor iimaylkaaga kor, kadibna taabo “Ma ilowday furaha sirta ah?”.';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'Haddii $email uu leeyahay akoon maamul, waxaan u dirnay xiriiriye uu ku doorto furaha sirta ah. Hubi sanduuqa iyo spam-ka.';
+  }
+
+  @override
+  String get admLoginCreate => 'Samee akoon maamul';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Dooro iimaylka iyo furaha sirta ah ee aad ku geli doonto. Milkiile waa inuu akoonka siiyo ogolaansho ka hor inta uusan gelin maamulka.';
+
+  @override
+  String get admLoginConfirmPassword => 'Ku celi furaha sirta ah';
+
+  @override
+  String get admLoginCreateButton => 'Samee akoon';
+
+  @override
+  String get admLoginBackToSignIn => 'Ku noqo gelitaanka';
+
+  @override
+  String get admLoginPasswordShort =>
+      'Furaha sirta ah ha noqdo ugu yaraan 8 xaraf.';
+
+  @override
+  String get admLoginPasswordMismatch => 'Labada furaha sirta ah isma laha.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'Iimaylkan hore ayuu akoon u leeyahay. Ku noqo gelitaanka oo taabo “Ma ilowday furaha sirta ah?” si aad ugu doorato fure sir ah.';
+
+  @override
+  String get admLoginEmailInvalid => 'Geli iimayl sax ah.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'Milkiile waa inuu akoonkan siiyo ogolaansho. Kadib ka bax oo mar kale gal.';
+
+  @override
   String get navHome => 'Hoyga';
 
   @override
@@ -4307,6 +4347,17 @@ class AppLocalizationsSo extends AppLocalizations {
 
   @override
   String get amazonAlsoButton => 'Ka raadi Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'Sidoo kale ka eeg AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'Eeg waxa AliExpress u hayso “$query”. Qiimaha iyo gaarsiinta waxaa lagu muujiyaa AliExpress. Kani waa xiriiriye affiliate ah.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'Ka raadi AliExpress';
 
   @override
   String get reelRedSea => 'Badda Cas';

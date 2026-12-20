@@ -441,5 +441,15 @@
       }
     }
   },
-  "amazonAlsoButton": "Search Amazon.com"
+  "amazonAlsoButton": "Search Amazon.com",
+  "aliexpressAlsoTitle": "Also look on AliExpress",
+  "aliexpressAlsoBody": "See what AliExpress has for “{query}”. Prices and delivery are shown on AliExpress. This is an affiliate link.",
+  "@aliexpressAlsoBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "aliexpressAlsoButton": "Search AliExpress"
 }

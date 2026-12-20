@@ -801,9 +801,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admSignIn => 'تسجيل الدخول';
 
   @override
-  String get admSignInGoogle => 'تسجيل الدخول باستخدام Google';
-
-  @override
   String get admMfaRequiredTitle => 'إعداد التحقق بخطوتين';
 
   @override
@@ -2779,6 +2776,48 @@ class AppLocalizationsAr extends AppLocalizations {
       'يضيف الأكثر مبيعًا من AliExpress لكينيا وجيبوتي والصومال وإثيوبيا بأسعار بالدولار الأمريكي ويحدّث الأسعار. يعمل تلقائيًا كل ليلة على GitHub؛ يفتحه هذا الزر هناك، و“Run workflow” يشغّله فورًا. تبقى تعديلاتك على المنتجات الموجودة في المتجر.';
 
   @override
+  String get admLoginResetNeedEmail =>
+      'اكتب بريدك الإلكتروني في الأعلى أولًا، ثم اضغط «نسيت كلمة المرور؟».';
+
+  @override
+  String admLoginResetSent(String email) {
+    return 'إذا كان للعنوان $email حساب إدارة، فقد أرسلنا إليه رابطًا لاختيار كلمة مرور. تحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.';
+  }
+
+  @override
+  String get admLoginCreate => 'إنشاء حساب إدارة';
+
+  @override
+  String get admLoginCreateIntro =>
+      'اختر البريد الإلكتروني وكلمة المرور اللذين ستسجّل الدخول بهما. يجب أن يمنح أحد المالكين الحساب صلاحية قبل أن يدخل الإدارة.';
+
+  @override
+  String get admLoginConfirmPassword => 'أعد كتابة كلمة المرور';
+
+  @override
+  String get admLoginCreateButton => 'إنشاء الحساب';
+
+  @override
+  String get admLoginBackToSignIn => 'العودة إلى تسجيل الدخول';
+
+  @override
+  String get admLoginPasswordShort => 'استخدم 8 أحرف على الأقل لكلمة المرور.';
+
+  @override
+  String get admLoginPasswordMismatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'لهذا البريد حساب بالفعل. عُد إلى تسجيل الدخول واضغط «نسيت كلمة المرور؟» لاختيار كلمة مرور له.';
+
+  @override
+  String get admLoginEmailInvalid => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'يجب أن يمنح أحد المالكين هذا الحساب صلاحية. بعد ذلك سجّل الخروج ثم سجّل الدخول من جديد.';
+
+  @override
   String get navHome => 'الرئيسية';
 
   @override
@@ -4340,6 +4379,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get amazonAlsoButton => 'ابحث في Amazon.com';
+
+  @override
+  String get aliexpressAlsoTitle => 'ابحث أيضًا في AliExpress';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'شاهد ما يعرضه AliExpress عن «$query». الأسعار والتوصيل تظهر على موقع AliExpress. هذا رابط تسويق بالعمولة.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'ابحث في AliExpress';
 
   @override
   String get reelRedSea => 'البحر الأحمر';

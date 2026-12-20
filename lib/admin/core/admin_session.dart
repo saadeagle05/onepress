@@ -209,6 +209,9 @@ enum AdminSignInError {
   wrongPassword,
   locked,
   notAdmin,
+  emailInUse,
+  weakPassword,
+  invalidEmail,
   mfaCode,
   network,
   cancelled,
@@ -278,20 +281,38 @@ class AdminAuth {
     }
   }
 
-  Future<void> signInWithGoogle() async {
+  /// Creates a login with [email] and [password] and signs it in. The new
+  /// account has no role, so it can't enter the admin until an owner gives
+  /// it one. Its address is emailed a link to confirm it: two-step
+  /// verification can only be set up on a confirmed address.
+  Future<void> createAccount(String email, String password) async {
     try {
-      await _auth.signInWithPopup(
-        fb.GoogleAuthProvider()
-          ..setCustomParameters({'prompt': 'select_account'}),
+      final cred = await _auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
       );
-    } on fb.FirebaseAuthMultiFactorException catch (e) {
-      throw MfaChallenge(e.resolver);
+      try {
+        await cred.user?.sendEmailVerification();
+      } catch (_) {}
     } on fb.FirebaseAuthException catch (e) {
-      if (e.code == 'popup-closed-by-user' ||
-          e.code == 'cancelled-popup-request') {
-        throw const AdminSignInException(AdminSignInError.cancelled);
-      }
-      throw await _failed(e.email ?? '', e);
+      throw AdminSignInException(switch (e.code) {
+        'email-already-in-use' => AdminSignInError.emailInUse,
+        'weak-password' => AdminSignInError.weakPassword,
+        'invalid-email' => AdminSignInError.invalidEmail,
+        _ => _errorFor(e.code),
+      });
+    }
+  }
+
+  /// Emails [email] a link to choose a password, if it has an account. An
+  /// account made with Google has no password until its owner sets one this
+  /// way. Says nothing about whether the address has an account.
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email.trim());
+    } on fb.FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') return;
+      throw AdminSignInException(_errorFor(e.code));
     }
   }
 

@@ -801,9 +801,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get admSignIn => 'Giriş yap';
 
   @override
-  String get admSignInGoogle => 'Google ile giriş yap';
-
-  @override
   String get admMfaRequiredTitle => 'İki adımlı doğrulamayı ayarlayın';
 
   @override
@@ -2794,6 +2791,48 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kenya, Cibuti, Somali ve Etiyopya için çok satan AliExpress ürünlerini ABD doları fiyatlarıyla ekler ve fiyatları günceller. Her gece GitHub\'da kendiliğinden çalışır; bu düğme onu orada açar, “Run workflow” hemen başlatır. Mağazadaki ürünlerde yaptığınız düzenlemeler korunur.';
 
   @override
+  String get admLoginResetNeedEmail =>
+      'Önce yukarıya e-postanızı yazın, sonra “Şifrenizi mi unuttunuz?” düğmesine basın.';
+
+  @override
+  String admLoginResetSent(String email) {
+    return '$email adresinin bir yönetim hesabı varsa, şifre belirleme bağlantısını e-postayla gönderdik. Gelen kutusuna ve spam klasörüne bakın.';
+  }
+
+  @override
+  String get admLoginCreate => 'Yönetim hesabı oluştur';
+
+  @override
+  String get admLoginCreateIntro =>
+      'Giriş yapacağınız e-postayı ve şifreyi seçin. Hesabın yönetime girebilmesi için bir sahibin erişim vermesi gerekir.';
+
+  @override
+  String get admLoginConfirmPassword => 'Şifreyi tekrar yazın';
+
+  @override
+  String get admLoginCreateButton => 'Hesap oluştur';
+
+  @override
+  String get admLoginBackToSignIn => 'Girişe dön';
+
+  @override
+  String get admLoginPasswordShort => 'Şifre en az 8 karakter olmalı.';
+
+  @override
+  String get admLoginPasswordMismatch => 'İki şifre aynı değil.';
+
+  @override
+  String get admLoginEmailInUse =>
+      'Bu e-postanın zaten bir hesabı var. Girişe dönün ve şifre belirlemek için “Şifrenizi mi unuttunuz?” düğmesine basın.';
+
+  @override
+  String get admLoginEmailInvalid => 'Geçerli bir e-posta adresi girin.';
+
+  @override
+  String get admLoginNotAdminHint =>
+      'Bir sahibin bu hesaba erişim vermesi gerekir. Sonra çıkış yapıp yeniden giriş yapın.';
+
+  @override
   String get navHome => 'Ana sayfa';
 
   @override
@@ -4295,6 +4334,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get amazonAlsoButton => 'Amazon.com’da ara';
+
+  @override
+  String get aliexpressAlsoTitle => 'AliExpress’e de bakın';
+
+  @override
+  String aliexpressAlsoBody(String query) {
+    return 'AliExpress’te “$query” için neler olduğunu görün. Fiyatlar ve teslimat AliExpress’te gösterilir. Bu bir satış ortaklığı bağlantısıdır.';
+  }
+
+  @override
+  String get aliexpressAlsoButton => 'AliExpress’te ara';
 
   @override
   String get reelRedSea => 'Kızıldeniz';

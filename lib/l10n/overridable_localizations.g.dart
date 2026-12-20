@@ -451,8 +451,6 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admSignIn => _base.admSignIn;
   @override
-  String get admSignInGoogle => _base.admSignInGoogle;
-  @override
   String get admMfaRequiredTitle => _base.admMfaRequiredTitle;
   @override
   String get admMfaIntro => _base.admMfaIntro;
@@ -1551,6 +1549,28 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get admImportProductsHelp => _base.admImportProductsHelp;
   @override
+  String get admLoginResetNeedEmail => _base.admLoginResetNeedEmail;
+  @override
+  String get admLoginCreate => _base.admLoginCreate;
+  @override
+  String get admLoginCreateIntro => _base.admLoginCreateIntro;
+  @override
+  String get admLoginConfirmPassword => _base.admLoginConfirmPassword;
+  @override
+  String get admLoginCreateButton => _base.admLoginCreateButton;
+  @override
+  String get admLoginBackToSignIn => _base.admLoginBackToSignIn;
+  @override
+  String get admLoginPasswordShort => _base.admLoginPasswordShort;
+  @override
+  String get admLoginPasswordMismatch => _base.admLoginPasswordMismatch;
+  @override
+  String get admLoginEmailInUse => _base.admLoginEmailInUse;
+  @override
+  String get admLoginEmailInvalid => _base.admLoginEmailInvalid;
+  @override
+  String get admLoginNotAdminHint => _base.admLoginNotAdminHint;
+  @override
   String get navHome => _o('navHome') ?? _base.navHome;
   @override
   String get navSearch => _o('navSearch') ?? _base.navSearch;
@@ -2115,6 +2135,10 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String get amazonAlsoButton => _o('amazonAlsoButton') ?? _base.amazonAlsoButton;
   @override
+  String get aliexpressAlsoTitle => _o('aliexpressAlsoTitle') ?? _base.aliexpressAlsoTitle;
+  @override
+  String get aliexpressAlsoButton => _o('aliexpressAlsoButton') ?? _base.aliexpressAlsoButton;
+  @override
   String get reelRedSea => _o('reelRedSea') ?? _base.reelRedSea;
   @override
   String get reelGulfOfAden => _o('reelGulfOfAden') ?? _base.reelGulfOfAden;
@@ -2567,6 +2591,8 @@ class OverridableLocalizations extends AppLocalizations {
   @override
   String admChangedFields(String fields) => _base.admChangedFields(fields);
   @override
+  String admLoginResetSent(String email) => _base.admLoginResetSent(email);
+  @override
   String navSubcategorySemantic(String section, String subcategory) => _o('navSubcategorySemantic', {'section': section, 'subcategory': subcategory}) ?? _base.navSubcategorySemantic(section, subcategory);
   @override
   String navFooterCommission(String amazonDisclosure) => _o('navFooterCommission', {'amazonDisclosure': amazonDisclosure}) ?? _base.navFooterCommission(amazonDisclosure);
@@ -2771,6 +2797,8 @@ class OverridableLocalizations extends AppLocalizations {
   String productPriceUpdated(String time) => _o('productPriceUpdated', {'time': time}) ?? _base.productPriceUpdated(time);
   @override
   String amazonAlsoBody(String query) => _o('amazonAlsoBody', {'query': query}) ?? _base.amazonAlsoBody(query);
+  @override
+  String aliexpressAlsoBody(String query) => _o('aliexpressAlsoBody', {'query': query}) ?? _base.aliexpressAlsoBody(query);
   @override
   String siteCouponEnds(String date) => _o('siteCouponEnds', {'date': date}) ?? _base.siteCouponEnds(date);
 }

@@ -412,6 +412,9 @@ class StoreComparison extends StatelessWidget {
             ],
           ),
         ),
+        // The same thing on AliExpress, through OnePress's affiliate link.
+        const SizedBox(height: OPSpace.lg),
+        AliExpressSearchCard(query: amazonQueryFor(p.title)),
         // The East Africa shop has no Amazon products of its own, so it
         // offers a way to look for the same thing on Amazon.com.
         if (currentMarket == Market.eastAfrica) ...[

@@ -324,13 +324,22 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         toolbar,
         const SizedBox(height: OPSpace.xl),
         grid,
+        // A search also offers the same words on AliExpress, through
+        // OnePress's affiliate link.
+        if (_typed.isNotEmpty && !loading && !failed) ...[
+          SizedBox(height: mobile ? OPSpace.xl : OPSpace.xxl),
+          AliExpressSearchCard(
+            key: ValueKey('aliexpress-$_typed'),
+            query: _typed,
+          ),
+        ],
         // The East Africa shop has no Amazon products of its own, so a
         // search also offers the same words on Amazon.com.
         if (currentMarket == Market.eastAfrica &&
             _typed.isNotEmpty &&
             !loading &&
             !failed) ...[
-          SizedBox(height: mobile ? OPSpace.xl : OPSpace.xxl),
+          const SizedBox(height: OPSpace.lg),
           AmazonSearchCard(key: ValueKey('amazon-$_typed'), query: _typed),
         ],
       ],

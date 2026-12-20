@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/theme.dart';
 import '../../app/tokens.dart';
 import '../../l10n/l10n.dart';
-import '../../ui/art/google_mark.dart';
 import '../../ui/components/components.dart';
 import '../core/admin_session.dart';
 import '../core/format.dart';
@@ -27,8 +26,15 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _code = TextEditingController();
+  final _confirm = TextEditingController();
   MfaChallenge? _challenge;
   String? _error;
+
+  /// A message that isn't an error ("we've emailed you a link").
+  String? _notice;
+
+  /// Showing the form that creates a login, not the one that signs in.
+  bool _creating = false;
   bool _busy = false;
 
   @override
@@ -36,6 +42,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
     _email.dispose();
     _password.dispose();
     _code.dispose();
+    _confirm.dispose();
     super.dispose();
   }
 
@@ -50,6 +57,9 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                 AdminFormat.of(context).time(e.lockedUntil),
               ),
       AdminSignInError.notAdmin => l.admLoginNotAdmin,
+      AdminSignInError.emailInUse => l.admLoginEmailInUse,
+      AdminSignInError.weakPassword => l.admLoginPasswordShort,
+      AdminSignInError.invalidEmail => l.admLoginEmailInvalid,
       AdminSignInError.mfaCode => l.admLoginBadCode,
       AdminSignInError.network => l.admLoginNetwork,
       AdminSignInError.cancelled => '',
@@ -61,6 +71,7 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
     setState(() {
       _busy = true;
       _error = null;
+      _notice = null;
     });
     try {
       await action();
@@ -74,6 +85,54 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _forgotPassword() async {
+    final l = context.l10n;
+    final email = _email.text.trim();
+    if (!email.contains('@')) {
+      setState(() {
+        _notice = null;
+        _error = l.admLoginResetNeedEmail;
+      });
+      return;
+    }
+    await _run(() async {
+      await ref.read(adminAuthProvider).sendPasswordReset(email);
+      if (mounted) setState(() => _notice = l.admLoginResetSent(email));
+    });
+  }
+
+  void _showCreate(bool creating) => setState(() {
+    _creating = creating;
+    _error = null;
+    _notice = null;
+    _password.clear();
+    _confirm.clear();
+  });
+
+  Future<void> _createAccount() async {
+    final l = context.l10n;
+    final email = _email.text.trim();
+    final problem = !email.contains('@')
+        ? l.admLoginEmailInvalid
+        : _password.text.length < 8
+        ? l.admLoginPasswordShort
+        : _password.text != _confirm.text
+        ? l.admLoginPasswordMismatch
+        : null;
+    if (problem != null) {
+      setState(() {
+        _notice = null;
+        _error = problem;
+      });
+      return;
+    }
+    // On success the new account is signed in, and this page shows that it
+    // has no admin access yet.
+    await _run(
+      () => ref.read(adminAuthProvider).createAccount(email, _password.text),
+    );
   }
 
   @override
@@ -101,6 +160,10 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
             s.email,
             style: context.text.bodySmall!.copyWith(color: op.muted),
           ),
+          if (!s.locked) ...[
+            const SizedBox(height: OPSpace.md),
+            Text(l.admLoginNotAdminHint, style: context.text.bodySmall),
+          ],
           const SizedBox(height: OPSpace.xl),
           OPButton(label: l.admSignOut, expand: true, onPressed: auth.signOut),
         ],
@@ -135,6 +198,56 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
             Text(l.admMfaNoApp, style: context.text.bodySmall),
           ],
         ],
+      );
+    } else if (_creating) {
+      content = AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.admLoginCreateIntro, style: context.text.bodyMedium),
+            const SizedBox(height: OPSpace.lg),
+            OPTextField(
+              label: l.admEmail,
+              controller: _email,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              prefixIcon: OPIcons.mail,
+              textInputAction: TextInputAction.next,
+            ),
+            const SizedBox(height: OPSpace.lg),
+            OPTextField(
+              label: l.admPassword,
+              controller: _password,
+              password: true,
+              autofillHints: const [AutofillHints.newPassword],
+              prefixIcon: OPIcons.lock,
+              textInputAction: TextInputAction.next,
+            ),
+            const SizedBox(height: OPSpace.lg),
+            OPTextField(
+              label: l.admLoginConfirmPassword,
+              controller: _confirm,
+              password: true,
+              autofillHints: const [AutofillHints.newPassword],
+              prefixIcon: OPIcons.lock,
+              onSubmitted: (_) => _createAccount(),
+            ),
+            const SizedBox(height: OPSpace.xl),
+            OPButton(
+              label: l.admLoginCreateButton,
+              expand: true,
+              state: _busy ? OPButtonState.loading : OPButtonState.idle,
+              onPressed: _busy ? null : _createAccount,
+            ),
+            const SizedBox(height: OPSpace.sm),
+            OPButton(
+              label: l.admLoginBackToSignIn,
+              variant: OPButtonVariant.ghost,
+              expand: true,
+              onPressed: _busy ? null : () => _showCreate(false),
+            ),
+          ],
+        ),
       );
     } else {
       content = AutofillGroup(
@@ -176,15 +289,20 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                           auth.signInWithPassword(_email.text, _password.text),
                     ),
             ),
-            const SizedBox(height: OPSpace.md),
-            const OrDivider(),
-            const SizedBox(height: OPSpace.md),
+            const SizedBox(height: OPSpace.sm),
+            // Email and password only: the admin has no Google sign-in.
+            // This is also how an account made with Google gets a password.
             OPButton(
-              label: l.admSignInGoogle,
-              leading: const GoogleMark(size: 18),
-              variant: OPButtonVariant.secondary,
+              label: l.loginForgotPassword,
+              variant: OPButtonVariant.ghost,
               expand: true,
-              onPressed: _busy ? null : () => _run(auth.signInWithGoogle),
+              onPressed: _busy ? null : _forgotPassword,
+            ),
+            OPButton(
+              label: l.admLoginCreate,
+              variant: OPButtonVariant.ghost,
+              expand: true,
+              onPressed: _busy ? null : () => _showCreate(true),
             ),
             // Local preview only (see adminSkipSignInProvider).
             if (ref.watch(adminSkipSignInProvider) case final skip?) ...[
@@ -256,6 +374,32 @@ class _AdminLoginPageState extends ConsumerState<AdminLoginPage> {
                             Expanded(
                               child: Text(
                                 _error!,
+                                style: context.text.bodySmall,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: OPSpace.lg),
+                  ],
+                  if (_notice != null) ...[
+                    Semantics(
+                      liveRegion: true,
+                      child: Container(
+                        padding: const EdgeInsets.all(OPSpace.md),
+                        decoration: BoxDecoration(
+                          color: op.background,
+                          borderRadius: OPRadius.mediumAll,
+                          border: Border.all(color: op.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(OPIcons.mail, color: op.ink, size: 18),
+                            const SizedBox(width: OPSpace.sm),
+                            Expanded(
+                              child: Text(
+                                _notice!,
                                 style: context.text.bodySmall,
                               ),
                             ),

@@ -117,5 +117,8 @@
   "productOutOfStock": "غير متوفر",
   "amazonAlsoTitle": "ابحث أيضًا في Amazon.com",
   "amazonAlsoBody": "شاهد ما يعرضه Amazon.com عن «{query}». الأسعار والتوصيل تظهر على موقع Amazon. هذا رابط تسويق بالعمولة.",
-  "amazonAlsoButton": "ابحث في Amazon.com"
+  "amazonAlsoButton": "ابحث في Amazon.com",
+  "aliexpressAlsoTitle": "ابحث أيضًا في AliExpress",
+  "aliexpressAlsoBody": "شاهد ما يعرضه AliExpress عن «{query}». الأسعار والتوصيل تظهر على موقع AliExpress. هذا رابط تسويق بالعمولة.",
+  "aliexpressAlsoButton": "ابحث في AliExpress"
 }

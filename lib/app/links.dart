@@ -104,6 +104,52 @@ Future<void> openAmazonUsSearch(BuildContext context, String query) async {
   }
 }
 
+/// OnePress's AliExpress affiliate short key (AliExpress Portals → Tools →
+/// Link Generator). Not a secret: it is the end of the public tracking link
+/// https://s.click.aliexpress.com/e/_c3WatsFL.
+const aliexpressShortKey = '_c3WatsFL';
+
+/// AliExpress's search results for [query], credited to OnePress; its
+/// home page when [query] is empty.
+///
+/// A plain link, with no price beside it: prices come only from the
+/// AliExpress API, once OnePress has its keys.
+String aliexpressSearchUrl(String query) {
+  final words = query.trim();
+  if (words.isEmpty) {
+    return 'https://s.click.aliexpress.com/e/$aliexpressShortKey';
+  }
+  final target = Uri.https('www.aliexpress.com', '/wholesale', {
+    'SearchText': words,
+  });
+  return Uri.https('s.click.aliexpress.com', '/deep_link.htm', {
+    'aff_short_key': aliexpressShortKey,
+    'dl_target_url': target.toString(),
+  }).toString();
+}
+
+/// Opens AliExpress's results for [query] in a new tab (web) or the browser
+/// (mobile). Shows a toast if it can't be opened.
+Future<void> openAliexpressSearch(BuildContext context, String query) async {
+  var opened = false;
+  try {
+    opened = await launchUrl(
+      Uri.parse(aliexpressSearchUrl(query)),
+      mode: LaunchMode.externalApplication,
+      webOnlyWindowName: '_blank',
+    );
+  } catch (_) {
+    opened = false;
+  }
+  if (!opened && context.mounted) {
+    showOPToast(
+      context,
+      'Couldn’t open AliExpress. Please try again.',
+      icon: OPIcons.info,
+    );
+  }
+}
+
 /// [url] with the built-in tracking suffix swapped for [code] (Admin →
 /// Stores). Links without the built-in suffix are left as they are.
 String withTrackingCode(String url, String builtIn, String? code) {
